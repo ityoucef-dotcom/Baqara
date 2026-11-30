@@ -21,7 +21,8 @@ import org.json.JSONObject;
 
 /** Same interface as the iOS RafiqAlarms plugin: status, requestPermissions, schedule, cancelAll, test. */
 @CapacitorPlugin(name = "RafiqAlarms", permissions = {
-        @Permission(alias = "notifications", strings = {Manifest.permission.POST_NOTIFICATIONS})
+        @Permission(alias = "notifications", strings = {Manifest.permission.POST_NOTIFICATIONS}),
+        @Permission(alias = "bluetooth", strings = {Manifest.permission.BLUETOOTH_CONNECT})
 })
 public class RafiqAlarmsPlugin extends Plugin {
 
@@ -117,5 +118,62 @@ public class RafiqAlarmsPlugin extends Plugin {
         } catch (Exception e) {
             call.reject(e.getMessage());
         }
+    }
+
+    /* ----- riding du'a in the car ----- */
+    private boolean btGranted() {
+        return Build.VERSION.SDK_INT < 31 || getPermissionState("bluetooth") == PermissionState.GRANTED;
+    }
+
+    @PluginMethod
+    public void carPermission(PluginCall call) {
+        if (btGranted()) { carDevices(call); return; }
+        requestPermissionForAlias("bluetooth", call, "carPermCallback");
+    }
+
+    @PermissionCallback
+    private void carPermCallback(PluginCall call) { carDevices(call); }
+
+    @PluginMethod
+    public void carDevices(PluginCall call) {
+        JSObject r = new JSObject();
+        JSArray list = new JSArray();
+        if (!btGranted()) { r.put("permission", "denied"); r.put("devices", list); call.resolve(r); return; }
+        try {
+            android.bluetooth.BluetoothManager bm = getContext().getSystemService(android.bluetooth.BluetoothManager.class);
+            android.bluetooth.BluetoothAdapter a = bm == null ? null : bm.getAdapter();
+            if (a != null) for (android.bluetooth.BluetoothDevice d : a.getBondedDevices()) {
+                JSObject o = new JSObject();
+                o.put("name", d.getName());
+                o.put("address", d.getAddress());
+                list.put(o);
+            }
+        } catch (SecurityException e) { r.put("permission", "denied"); r.put("devices", list); call.resolve(r); return; }
+        r.put("permission", "granted");
+        r.put("devices", list);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void carConfig(PluginCall call) {
+        android.content.SharedPreferences.Editor e = getContext().getSharedPreferences(CarReceiver.PREFS, Context.MODE_PRIVATE).edit();
+        e.putBoolean("on", Boolean.TRUE.equals(call.getBoolean("on", false)));
+        e.putString("addr", call.getString("addr", ""));
+        e.putString("name", call.getString("name", ""));
+        JSArray parts = call.getArray("parts", new JSArray());
+        e.putString("parts", parts.toString());
+        e.apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void carSpeak(PluginCall call) {
+        Context c = getContext();
+        java.util.ArrayList<String> parts = new java.util.ArrayList<>();
+        try { JSArray a = call.getArray("parts", new JSArray()); for (int k = 0; k < a.length(); k++) parts.add(a.getString(k)); } catch (Exception ignored) {}
+        Intent s = new Intent(c, CarDuaService.class);
+        if (!parts.isEmpty()) s.putStringArrayListExtra("parts", parts);
+        if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);
+        call.resolve();
     }
 }

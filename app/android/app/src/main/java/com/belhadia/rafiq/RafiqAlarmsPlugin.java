@@ -176,4 +176,95 @@ public class RafiqAlarmsPlugin extends Plugin {
         if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);
         call.resolve();
     }
+
+    /* ----- text-to-speech for listening to the adhkar (the WebView has no speechSynthesis) ----- */
+    private android.speech.tts.TextToSpeech tts;
+    private boolean ttsReady = false;
+    private final java.util.Map<String, PluginCall> ttsCalls = new java.util.HashMap<>();
+    private final java.util.List<Runnable> ttsWaiting = new java.util.ArrayList<>();
+
+    private void withTts(Runnable r) {
+        if (ttsReady) { r.run(); return; }
+        ttsWaiting.add(r);
+        if (tts != null) return;
+        tts = new android.speech.tts.TextToSpeech(getContext(), status -> {
+            ttsReady = status == android.speech.tts.TextToSpeech.SUCCESS;
+            if (ttsReady) {
+                tts.setLanguage(new java.util.Locale("ar"));
+                tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                    @Override public void onStart(String id) {}
+                    @Override public void onDone(String id) { finish(id, null); }
+                    @Override public void onError(String id) { finish(id, "error"); }
+                    @Override public void onStop(String id, boolean interrupted) { finish(id, null); }
+                });
+            }
+            java.util.List<Runnable> w = new java.util.ArrayList<>(ttsWaiting); ttsWaiting.clear();
+            for (Runnable x : w) x.run();
+        });
+    }
+
+    private void finish(String id, String err) {
+        PluginCall c; synchronized (ttsCalls) { c = ttsCalls.remove(id); }
+        if (c == null) return;
+        if (err == null) c.resolve(); else c.reject(err);
+    }
+
+    @PluginMethod
+    public void ttsVoices(PluginCall call) {
+        withTts(() -> {
+            JSArray list = new JSArray();
+            if (ttsReady && tts.getVoices() != null) {
+                java.util.List<android.speech.tts.Voice> vs = new java.util.ArrayList<>(tts.getVoices());
+                vs.sort((a, b) -> a.getName().compareTo(b.getName()));
+                int n = 0;
+                for (android.speech.tts.Voice v : vs) {
+                    if (!"ar".equals(v.getLocale().getLanguage())) continue;
+                    if (v.isNetworkConnectionRequired()) continue;
+                    java.util.Set<String> f = v.getFeatures();
+                    if (f != null && f.contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                    n++;
+                    JSObject o = new JSObject();
+                    o.put("name", v.getName());
+                    o.put("label", "صوت " + n + (v.getLocale().getCountry().isEmpty() ? "" : " (" + v.getLocale().getDisplayCountry(new java.util.Locale("ar")) + ")"));
+                    o.put("lang", v.getLocale().toLanguageTag());
+                    list.put(o);
+                }
+            }
+            JSObject r = new JSObject();
+            r.put("voices", list);
+            call.resolve(r);
+        });
+    }
+
+    @PluginMethod
+    public void ttsSpeak(PluginCall call) {
+        String text = call.getString("text", "");
+        String voice = call.getString("voice", "");
+        float rate = call.getFloat("rate", 0.85f);
+        withTts(() -> {
+            if (!ttsReady) { call.reject("no tts"); return; }
+            int lr = tts.isLanguageAvailable(new java.util.Locale("ar"));
+            if (lr < android.speech.tts.TextToSpeech.LANG_AVAILABLE) { call.reject("no arabic"); return; }
+            if (voice != null && !voice.isEmpty() && tts.getVoices() != null)
+                for (android.speech.tts.Voice v : tts.getVoices()) if (v.getName().equals(voice)) { tts.setVoice(v); break; }
+            tts.setSpeechRate(rate);
+            String id = "u" + System.nanoTime();
+            synchronized (ttsCalls) { ttsCalls.put(id, call); }
+            tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_ADD, new android.os.Bundle(), id);
+        });
+    }
+
+    @PluginMethod
+    public void ttsStop(PluginCall call) {
+        if (tts != null) tts.stop();
+        java.util.List<PluginCall> cs; synchronized (ttsCalls) { cs = new java.util.ArrayList<>(ttsCalls.values()); ttsCalls.clear(); }
+        for (PluginCall c : cs) c.resolve();
+        call.resolve();
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        if (tts != null) { tts.shutdown(); tts = null; ttsReady = false; }
+        super.handleOnDestroy();
+    }
 }

@@ -1329,6 +1329,65 @@ a.lb-ms .btn{align-self:flex-start}
 @media (max-width:760px){ .adabar{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:10px;border-radius:18px 18px 0 0} .adabar .pbtn{width:36px;height:36px} }
 body.ada-on .wrap{padding-bottom:90px}
 /*<</adkaudio-css>>*/
+/*<<colors-css>>*/
+/* palettes: accent + hero gradient */
+:root{ --hg1:#1f8a67; --hg2:#0d5c45; --hg3:#083d2f }
+:root[data-pal="sapphire"]{ --accent:#1d4fa8; --accent-2:#173f86; --accent-soft:#dce6f8; --hero-1:#13336e; --hero-2:#1d4fa8; --hg1:#3a73d6; --hg2:#1d4fa8; --hg3:#0f2b5e }
+:root[data-pal="turquoise"]{ --accent:#0e7c86; --accent-2:#0b636b; --accent-soft:#d3eef0; --hero-1:#0a4d54; --hero-2:#0e7c86; --hg1:#1fa3ad; --hg2:#0e7c86; --hg3:#08474d }
+:root[data-pal="amethyst"]{ --accent:#6b3fa0; --accent-2:#563282; --accent-soft:#e8def5; --hero-1:#3f2463; --hero-2:#6b3fa0; --hg1:#9161cc; --hg2:#6b3fa0; --hg3:#36204f }
+:root[data-pal="ruby"]{ --accent:#9b2342; --accent-2:#7e1c36; --accent-soft:#f6dde3; --hero-1:#5e1428; --hero-2:#9b2342; --hg1:#c9405f; --hg2:#9b2342; --hg3:#4d1022 }
+:root[data-pal="amber"]{ --accent:#a0610d; --accent-2:#844f0a; --accent-soft:#f6e6cf; --hero-1:#5f3a08; --hero-2:#a0610d; --hg1:#d48a22; --hg2:#a0610d; --hg3:#563405 }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-pal="sapphire"]{ --accent:#6ea0ff; --accent-2:#8cb4ff; --accent-ink:#06152f; --accent-soft:#172a4d; --hg1:#2d5fb8; --hg2:#173f86; --hg3:#0a1d40 }
+  :root:not([data-theme="light"])[data-pal="turquoise"]{ --accent:#41c6cf; --accent-2:#68d6dd; --accent-ink:#04262a; --accent-soft:#133a3e; --hg1:#16838c; --hg2:#0b5d64; --hg3:#053236 }
+  :root:not([data-theme="light"])[data-pal="amethyst"]{ --accent:#b48cf0; --accent-2:#c6a6f5; --accent-ink:#1d0c35; --accent-soft:#2e2245; --hg1:#7448ad; --hg2:#4f2f7c; --hg3:#24143b }
+  :root:not([data-theme="light"])[data-pal="ruby"]{ --accent:#f07a96; --accent-2:#f597ad; --accent-ink:#33060f; --accent-soft:#3e1823; --hg1:#a52a4a; --hg2:#7a1a35; --hg3:#3a0a18 }
+  :root:not([data-theme="light"])[data-pal="amber"]{ --accent:#f0b04f; --accent-2:#f5c370; --accent-ink:#2e1a00; --accent-soft:#3b2b12; --hg1:#a8680f; --hg2:#7a4a08; --hg3:#3b2302 }
+}
+:root[data-theme="dark"][data-pal="sapphire"]{ --accent:#6ea0ff; --accent-2:#8cb4ff; --accent-ink:#06152f; --accent-soft:#172a4d; --hg1:#2d5fb8; --hg2:#173f86; --hg3:#0a1d40 }
+:root[data-theme="dark"][data-pal="turquoise"]{ --accent:#41c6cf; --accent-2:#68d6dd; --accent-ink:#04262a; --accent-soft:#133a3e; --hg1:#16838c; --hg2:#0b5d64; --hg3:#053236 }
+:root[data-theme="dark"][data-pal="amethyst"]{ --accent:#b48cf0; --accent-2:#c6a6f5; --accent-ink:#1d0c35; --accent-soft:#2e2245; --hg1:#7448ad; --hg2:#4f2f7c; --hg3:#24143b }
+:root[data-theme="dark"][data-pal="ruby"]{ --accent:#f07a96; --accent-2:#f597ad; --accent-ink:#33060f; --accent-soft:#3e1823; --hg1:#a52a4a; --hg2:#7a1a35; --hg3:#3a0a18 }
+:root[data-theme="dark"][data-pal="amber"]{ --accent:#f0b04f; --accent-2:#f5c370; --accent-ink:#2e1a00; --accent-soft:#3b2b12; --hg1:#a8680f; --hg2:#7a4a08; --hg3:#3b2302 }
+.isl-hero{ background:radial-gradient(120% 70% at 50% 0%, var(--hg1) 0%, var(--hg2) 55%, var(--hg3) 100%) }
+.pal-row{flex-wrap:wrap;gap:8px}
+.pal-sw{display:flex;gap:8px;flex-wrap:wrap}
+.pal{width:30px;height:30px;border-radius:50%;border:2px solid var(--raised);background:radial-gradient(circle at 35% 30%, color-mix(in oklab,var(--c) 55%,#fff), var(--c));box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.pal.on{box-shadow:0 0 0 2px var(--c),0 0 0 4px color-mix(in oklab,var(--c) 30%,transparent)}
+
+/* section colours */
+.adkseg [data-adkseg]{--c:var(--accent)}
+.adkseg [data-adkseg="m"]{--c:#e8930c} .adkseg [data-adkseg="e"]{--c:#6a4fd0} .adkseg [data-adkseg="p"]{--c:#0f8a6a}
+.adkseg [data-adkseg="y"]{--c:#2b6fd6} .adkseg [data-adkseg="f"]{--c:#0e9384} .adkseg [data-adkseg="w"]{--c:#d2671c}
+.adkseg [data-adkseg="s"]{--c:#1f87c4} .adkseg [data-adkseg="r"]{--c:#7a4bc4} .adkseg [data-adkseg="g"]{--c:#1aa37a}
+.adkseg [data-adkseg="k"]{--c:#4e6fb8} .adkseg [data-adkseg="j"]{--c:#d2416a} .adkseg [data-adkseg="t"]{--c:#a7791c}
+.adkseg [data-adkseg] svg{color:var(--c)}
+.adkseg [data-adkseg].on{background:color-mix(in oklab,var(--c) 16%,var(--raised));color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--c) 55%,transparent)}
+.wrap[data-adkc]{--c:var(--accent)}
+.wrap[data-adkc="m"]{--c:#e8930c} .wrap[data-adkc="e"]{--c:#6a4fd0} .wrap[data-adkc="p"]{--c:#0f8a6a} .wrap[data-adkc="y"]{--c:#2b6fd6}
+.wrap[data-adkc="f"]{--c:#0e9384} .wrap[data-adkc="w"]{--c:#d2671c} .wrap[data-adkc="s"]{--c:#1f87c4} .wrap[data-adkc="r"]{--c:#7a4bc4}
+.wrap[data-adkc="g"]{--c:#1aa37a} .wrap[data-adkc="k"]{--c:#4e6fb8} .wrap[data-adkc="j"]{--c:#d2416a}
+.wrap[data-adkc] .adk{border-inline-start:4px solid var(--c);background:linear-gradient(180deg,color-mix(in oklab,var(--c) 7%,var(--raised)),var(--raised) 60%)}
+.wrap[data-adkc] .adk.done{border-inline-start-color:var(--good)}
+.wrap[data-adkc] .adk h3{color:color-mix(in oklab,var(--c) 80%,var(--ink))}
+.wrap[data-adkc] .stepbar .bar i{background:linear-gradient(90deg,var(--c),color-mix(in oklab,var(--c) 50%,var(--gold)))}
+.wrap[data-adkc] .adk-play{color:var(--c)}
+.wrap[data-adkc] .adk-play.on{background:var(--c);border-color:var(--c);color:#fff}
+.wrap[data-adkc] .cnt .cf{stroke:var(--c)}
+
+/* prayer times: one colour per prayer */
+.pt{--c:var(--accent)}
+.pt:nth-child(1){--c:#4a5bd0} .pt:nth-child(2){--c:#e3a21a} .pt:nth-child(3){--c:#e07b12}
+.pt:nth-child(4){--c:#d0602a} .pt:nth-child(5){--c:#c43d6b} .pt:nth-child(6){--c:#6a3fb8}
+.pt{background:linear-gradient(160deg,color-mix(in oklab,var(--c) 13%,var(--raised)),var(--raised));border-top:3px solid var(--c)}
+.pt svg{color:var(--c)}
+
+/* bottom bar: each tab its colour */
+.bn[data-bn="home"]{--c:#0f8a6a} .bn[data-bn="mushaf"],.bn[data-bn="surahs"]{--c:#2b6fd6} .bn[data-bn="today"]{--c:#a7791c}
+.bn[data-bn="prayer"]{--c:#d0602a} .bn[data-bn="adhkar"]{--c:#6a4fd0} #bnMore{--c:#d2416a}
+.bn.on{color:var(--c,var(--accent))}
+.bn.on svg{color:var(--c,var(--accent))}
+/*<</colors-css>>*/
 </style>
 
 <div class="wrap">
@@ -4431,6 +4490,93 @@ renderPrayer = function(){
 // home quick links to sections that now sit inside collapsible panels
 const _openPanel = id => { const x = $(id); if (!x) return; const d = x.querySelector("details.accd"); if (d) d.open = true; x.scrollIntoView({behavior:"smooth", block:"start"}); };
 document.addEventListener("click", e=>{ const b = e.target.closest('[data-hgo="fast"]'); if (b) setTimeout(()=>_openPanel("#fastPanel"), 120); }, true);
+/*<<colors>>*/
+/* ----- ألوان البرنامج: لوحات ألوان يختارها المستخدم، وألوان مميزة لكل قسم ----- */
+const PALETTES = [["emerald","الزمرّدي","#0d6a50"],["sapphire","الياقوتي الأزرق","#1d4fa8"],["turquoise","الفيروزي","#0e7c86"],["amethyst","البنفسجي","#6b3fa0"],["ruby","العنّابي","#9b2342"],["amber","الكهرماني","#a0610d"]];
+function applyPalette(){ const p = (S.prefs && S.prefs.palette) || "emerald"; document.documentElement.dataset.pal = p;
+  const m = document.querySelector('meta[name="theme-color"]'); const c = (PALETTES.find(x=>x[0]===p)||PALETTES[0])[2]; if (m) m.setAttribute("content", c); }
+applyPalette();
+const _osCol = openSettings;
+openSettings = function(){ _osCol();
+  const set = document.querySelector(".set"); if (!set) return;
+  const cur = (S.prefs && S.prefs.palette) || "emerald";
+  set.insertAdjacentHTML("afterbegin", `<div class="set-r pal-row"><span>ألوان البرنامج</span><div class="pal-sw">${PALETTES.map(([k,n,c])=>`<button class="pal ${k===cur?"on":""}" data-pal="${k}" style="--c:${c}" aria-label="${n}" title="${n}"></button>`).join("")}</div></div>`);
+  set.querySelectorAll("[data-pal]").forEach(b=>b.onclick = ()=>{ S.prefs = S.prefs || {}; S.prefs.palette = b.dataset.pal; save(); applyPalette(); buzz && buzz();
+    set.querySelectorAll("[data-pal]").forEach(x=>x.classList.toggle("on", x===b)); toast("اللون: " + (PALETTES.find(x=>x[0]===b.dataset.pal)||[])[1]); });
+};
+// each adhkar section has its own colour
+const _raCol = renderAdhkar;
+renderAdhkar = function(){ _raCol(); const v = document.querySelector("#view .wrap"); if (v) v.dataset.adkc = adkTab;
+  if (adkTab==="g" || adkTab==="k"){ const sb = document.querySelector(".panel .stepbar"); const p = sb && sb.nextElementSibling;
+    const txt = adkTab==="g" ? "«والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» (البخاري). أكثِر من الاستغفار في كل وقت، وخاصة في السَّحَر، وبعد الذنب مباشرة."
+                             : "أدعية علّمها النبي ﷺ لمن أصابه همّ أو كرب أو مصيبة. ادعُ بها موقناً بالإجابة، فإن الله قريب.";
+    if (p && p.tagName==="P") p.textContent = txt; else if (sb) sb.insertAdjacentHTML("afterend", `<p class="small muted">${txt}</p>`); }
+};
+/*<</colors>>*/
+/*<<adhkar2>>*/
+/* ----- أذكار إضافية: الاستغفار والتوبة، الهم والكرب، والأذان. النصوص مطابقة لكتب الحديث المضمّنة في المكتبة ----- */
+ADHKAR.g = [
+  {n:"سيد الاستغفار", t:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", c:1,
+   s:"«من قالها من النهار موقناً بها فمات من يومه قبل أن يمسي فهو من أهل الجنة، ومن قالها من الليل وهو موقن بها فمات قبل أن يصبح فهو من أهل الجنة». رواه البخاري (6306) عن شداد بن أوس رضي الله عنه"},
+  {n:"الاستغفار مائة مرة في اليوم", t:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.", c:100,
+   s:"قال النبي ﷺ: «إنه لَيُغانُ على قلبي، وإني لأستغفر الله في اليوم مائة مرة». رواه مسلم (2702). وفي البخاري (6307): «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة»"},
+  {n:"يُغفر له وإن كان فرّ من الزحف", t:"أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ.", c:3,
+   s:"«من قال: أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه، غُفر له وإن كان فرّ من الزحف». رواه أبو داود (1517) وصححه الألباني"},
+  {n:"كان يُعدّ للنبي ﷺ في المجلس الواحد مائة مرة", t:"رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ.", c:100,
+   s:"قال ابن عمر رضي الله عنهما: «إن كنا لنعدّ لرسول الله ﷺ في المجلس الواحد مائة مرة». رواه أبو داود (1516) والترمذي (3434) وصححه الألباني"},
+  {n:"دعاء آدم وحواء عليهما السلام", q:["7:23"], pre:"", c:1, s:"دعاء التوبة الذي تلقّاه آدم من ربه"},
+  {n:"دعوة ذي النون", q:["21:87"], pre:"", c:3, s:"«لم يدعُ بها رجل مسلم في شيء قط إلا استجاب الله له». رواه الترمذي (3505) وصححه الألباني"},
+  {n:"اغفر لي ذنبي كله", t:"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ.", c:1,
+   s:"كان النبي ﷺ يقوله في سجوده. رواه مسلم (483) عن أبي هريرة رضي الله عنه"},
+  {n:"دعاء جامع في المغفرة", t:"اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي. اللَّهُمَّ اغْفِرْ لِي جِدِّي وَهَزْلِي، وَخَطَئِي وَعَمْدِي، وَكُلُّ ذَلِكَ عِنْدِي. اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", c:1,
+   s:"كان النبي ﷺ يدعو به. رواه البخاري (6399) ومسلم (2719) عن أبي موسى الأشعري رضي الله عنه"},
+  {n:"في الركوع والسجود", t:"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي.", c:3,
+   s:"كان النبي ﷺ يكثر أن يقوله في ركوعه وسجوده. رواه البخاري (817) ومسلم (484) عن عائشة رضي الله عنها"},
+  {n:"تُحطّ الخطايا ولو كانت مثل زبد البحر", t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", c:100,
+   s:"«من قال: سبحان الله وبحمده، في يوم مائة مرة حُطّت خطاياه وإن كانت مثل زبد البحر». رواه البخاري (6405) ومسلم (2691) عن أبي هريرة رضي الله عنه"},
+  {n:"إذا سمعت المؤذن: يُغفر لك ذنبك", t:"وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا.", c:1,
+   s:"«من قال حين يسمع المؤذن… غُفر له ذنبه». رواه مسلم (386) عن سعد بن أبي وقاص رضي الله عنه"},
+  {n:"كفارة المجلس", t:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.", c:1,
+   s:"«إلا غُفر له ما كان في مجلسه ذلك». رواه الترمذي (3433) وأبو داود (4859)، وصححه الألباني"},
+  {n:"دعاء أولي الألباب", q:["3:193"], pre:"", c:1},
+  {n:"ولا تقنطوا من رحمة الله", q:["39:53"], pre:"أعوذ بالله من الشيطان الرجيم", c:1, s:"أرجى آية في كتاب الله للتائبين"},
+  {n:"صفة المتقين إذا أذنبوا", q:["3:135"], pre:"أعوذ بالله من الشيطان الرجيم", c:1},
+];
+ADHKAR.k = [
+  {n:"دعاء الكرب", t:"لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ.", c:1,
+   s:"كان النبي ﷺ يدعو به عند الكرب. رواه البخاري (6346) ومسلم (2730) عن ابن عباس رضي الله عنهما"},
+  {n:"دعوة ذي النون", q:["21:87"], pre:"", c:3, s:"«لم يدعُ بها رجل مسلم في شيء قط إلا استجاب الله له». رواه الترمذي (3505) وصححه الألباني"},
+  {n:"دعوات المكروب", t:"اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ.", c:1,
+   s:"قال النبي ﷺ: «دعوات المكروب…». رواه أبو داود (5090) وحسّنه الألباني"},
+  {n:"علّمه النبي ﷺ أسماء بنت عميس عند الكرب", t:"اللَّهُ اللَّهُ رَبِّي، لَا أُشْرِكُ بِهِ شَيْئًا.", c:1,
+   s:"«ألا أعلّمك كلمات تقولينهن عند الكرب أو في الكرب». رواه أبو داود (1525) وابن ماجه (3882)، وصححه الألباني"},
+  {n:"من الهم والحزن", t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.", c:1,
+   s:"كان النبي ﷺ يكثر أن يقوله. رواه البخاري (2893) عن أنس رضي الله عنه"},
+  {n:"إذا أصابتك مصيبة", t:"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرًا مِنْهَا.", c:1,
+   s:"«ما من مسلم تصيبه مصيبة فيقول… إلا أخلف الله له خيراً منها». قالتها أم سلمة لما مات أبو سلمة فأخلف الله لها رسول الله ﷺ. رواه مسلم (918)"},
+  {n:"حسبنا الله ونعم الوكيل", t:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ.", c:7,
+   s:"«قالها إبراهيم عليه السلام حين أُلقي في النار، وقالها محمد ﷺ حين قالوا: إن الناس قد جمعوا لكم». رواه البخاري (4563) عن ابن عباس رضي الله عنهما"},
+  {n:"كنز من كنوز الجنة", t:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.", c:10,
+   s:"«قل: لا حول ولا قوة إلا بالله، فإنها كنز من كنوز الجنة». رواه البخاري (6384) عن أبي موسى رضي الله عنه"},
+  {n:"إذا رأيت مبتلى", t:"الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ، وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلًا.", c:1,
+   s:"تقوله في نفسك ولا تُسمعه المبتلى. رواه الترمذي (3432) وصححه الألباني"},
+  {n:"يا حي يا قيوم", t:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", c:1,
+   s:"علّمه النبي ﷺ فاطمة رضي الله عنها. رواه النسائي في السنن الكبرى (10405)، وحسّنه الألباني"},
+];
+// adhan: after the call to prayer
+if (ADHKAR.y && !ADHKAR.y.some(x=>x.n==="بعد الأذان")){
+  const at = ADHKAR.y.findIndex(x=>/دخول المسجد/.test(x.n));
+  ADHKAR.y.splice(at<0?0:at, 0,
+    {n:"عند سماع الأذان", t:"تقول مثل ما يقول المؤذن، إلا عند «حيّ على الصلاة» و«حيّ على الفلاح» فتقول: لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.", c:1, s:"«إذا سمعتم النداء فقولوا مثل ما يقول المؤذن». رواه البخاري (611) ومسلم (383)، والحوقلة عند الحيعلتين في مسلم (385)"},
+    {n:"بعد الأذان", t:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ.", c:1, s:"«حلّت له شفاعتي يوم القيامة». رواه البخاري (614) عن جابر رضي الله عنه"});
+}
+Object.assign(ICONS, {drop:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>', cloud:'<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/>'});
+const _adkSeg2 = adkSeg;
+adkSeg = function(){
+  return _adkSeg2().replace(/(<button[^>]*data-adkseg="j"[^>]*>)/, (m)=>
+    `<button class="${adkTab==="g"?"on":""}" data-adkseg="g">${ic("drop")}الاستغفار</button><button class="${adkTab==="k"?"on":""}" data-adkseg="k">${ic("cloud")}الهم والكرب</button>` + m);
+};
+/*<</adhkar2>>*/
 /*<<adkaudio>>*/
 /* ----- الاستماع إلى الأذكار: الآيات بصوت القارئ المختار، والأدعية بأصوات الجهاز العربية ----- */
 function ADA(){ S.adka = S.adka || {}; const a = S.adka; if (!a.rec) a.rec = reciter().id; if (!a.rep) a.rep = "3"; if (!a.rate) a.rate = 0.85; return a; }

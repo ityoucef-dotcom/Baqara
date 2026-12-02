@@ -1,0 +1,36 @@
+{
+  "name": "rafiq-desktop",
+  "productName": "Rafiq",
+  "version": "1.0.0",
+  "description": "رفيق المسلم: حفظ القرآن، الصلاة، الأذكار، والمكتبة",
+  "author": "Belhadia Youcef",
+  "license": "GPL-3.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.3.9"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.belhadia.rafiq",
+    "productName": "Rafiq",
+    "copyright": "© Belhadia Youcef",
+    "files": ["main.js", "offline.html", "tray.png", "package.json"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "رفيق المسلم",
+      "artifactName": "Rafiq-Setup.exe",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [{ "provider": "generic", "url": "https://github.com/ityoucef-dotcom/Baqara/releases/download/windows/" }]
+  }
+}

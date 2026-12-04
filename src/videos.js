@@ -1,0 +1,61 @@
+/* ----- مواعظ مرئية لعلماء معروفين (روابط يوتيوب تحققنا من عناوينها وقنواتها) ----- */
+const VIDEOS = [
+  {c:"khalawat", id:"_g1W7VAHRDs", t:"من أعجب ما قيل عن ذنوب الخلوات", by:"الشيخ عبد الرزاق البدر"},
+  {c:"khalawat", id:"Yv77tws2nco", t:"علاج ذنوب الخلوات والوقاية منها", by:"الشيخ عبد الرزاق البدر"},
+  {c:"khalawat", id:"dpQub9HH5DY", t:"ذنوب الخلوات", by:"الشيخ خالد الراشد"},
+  {c:"khawf", id:"PKZ3TBndHjk", t:"وجل القلوب من علّام الغيوب", by:"الشيخ صالح المغامسي"},
+  {c:"khawf", id:"LH4gXj5yaW8", t:"الخوف من الله وأثره في حياة المسلم", by:"الهيئة العامة للعناية بشؤون الحرمين"},
+  {c:"khawf", id:"9ydAV2mrHF8", t:"من حياة القلوب", by:"الشيخ صالح المغامسي"},
+  {c:"azama", id:"DuYCYh48QEM", t:"عظمة الله سبحانه (خطبة)", by:"الشيخ صالح آل طالب، إمام المسجد الحرام"},
+  {c:"azama", id:"w2YXXJnblvA", t:"التفكّر في آيات الله", by:"الشيخ عبد الرزاق البدر"},
+  {c:"tawba", id:"crkvjlB_aCY", t:"لا تقنطوا من رحمة الله", by:"الشيخ صالح المغامسي"},
+  {c:"tawba", id:"5Ib6OEIU6JM", t:"بواعث الخلاص من الذنوب", by:"الشيخ عبد الرزاق البدر"},
+  {c:"tawba", id:"cWrmtZMH5hY", t:"الأسباب المعينة على الخلاص من الذنوب", by:"الشيخ عبد الرزاق البدر"},
+  {c:"tawba", id:"9MSCEFMOjPg", t:"آثار الذنوب والمعاصي", by:"الشيخ عبد الرزاق البدر"},
+  {c:"akhira", id:"VSSxM3QxZhU", t:"الغفلة والموت", by:"الشيخ محمد بن صالح العثيمين"},
+  {c:"akhira", id:"bmjckxwunv4", t:"فكّر يا أخي في نفسك", by:"الشيخ محمد بن صالح العثيمين"},
+  {c:"akhira", id:"fgsPy6g04c0", t:"موعظة بليغة", by:"الشيخ محمد بن صالح العثيمين"},
+  {c:"akhira", id:"1zjc0KmQ6og", t:"في القبر", by:"الشيخ بدر المشاري"},
+  {c:"akhira", id:"B2V43HTq66w", t:"إذا وقعت الواقعة", by:"الشيخ صالح المغامسي"},
+  {c:"salah", id:"epX_CcbJuLw", t:"أهمية المحافظة على الصلاة وخطر التهاون فيها", by:"الشيخ عبد العزيز بن باز"},
+  {c:"salah", id:"fNHN2fYU400", t:"الطمأنينة في الصلاة والمحافظة على خشوعها", by:"الشيخ عبد العزيز بن باز"},
+  {c:"walidayn", id:"fa1d0Ck7XEw", t:"بر الوالدين", by:"الشيخ صالح المغامسي"},
+  {c:"walidayn", id:"TKp4IZ0w-fA", t:"فضل بر الأم", by:"الشيخ صالح المغامسي"},
+  {c:"nasiha", id:"mMfORBWOpXA", t:"نصيحة من الشيخين", by:"الشيخ ابن عثيمين والشيخ ابن باز"},
+];
+const VCATS = [["all","الكل"],["khalawat","ذنوب الخلوات"],["khawf","الخوف من الله"],["azama","عظمة الله"],["tawba","التوبة"],["akhira","الموت والآخرة"],["salah","الصلاة"],["walidayn","بر الوالدين"],["nasiha","نصائح"]];
+let vCat = "all";
+function videosHTML(){
+  const L = VIDEOS.filter(v=>vCat==="all"||v.c===vCat);
+  return `<div class="chips-x vcats">${VCATS.map(([k,n])=>`<button class="chip ${vCat===k?"on":""}" data-vcat="${k}">${n}</button>`).join("")}</div>
+    <div class="vgrid">${L.map(v=>`<article class="vcard" data-vid="${v.id}">
+      <button class="vthumb" data-vplay="${v.id}" aria-label="تشغيل: ${esc(v.t)}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="vplay">${ic("play")}</span></button>
+      <div class="vmeta"><b>${esc(v.t)}</b><small>${esc(v.by)}</small>
+      <a class="small" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${ic("ext")}فتح في يوتيوب</a></div></article>`).join("")}</div>
+    <p class="note">مقاطع منشورة على يوتيوب لعلماء ودعاة معروفين، تحتاج إلى إنترنت. تحقّقنا من عنوان كل مقطع واسم قناته، وقد يحذف ناشرٌ مقطعاً فيتعذّر تشغيله.</p>`;
+}
+function bindVideos(){
+  document.querySelectorAll("[data-vcat]").forEach(b=>b.onclick = ()=>{ vCat = b.dataset.vcat; renderSermons(); });
+  document.querySelectorAll("[data-vplay]").forEach(b=>b.onclick = ()=>{
+    document.querySelectorAll(".vthumb iframe").forEach(f=>{ const p = f.parentElement; p.innerHTML = `<img src="https://i.ytimg.com/vi/${p.dataset.vplay}/hqdefault.jpg" alt=""><span class="vplay">${ic("play")}</span>`; });
+    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.vplay}?autoplay=1&rel=0&playsinline=1" title="فيديو" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    try { PL.el && !PL.el.paused && PL.el.pause(); } catch(e){}
+  });
+}
+const _rsVid = renderSermons;
+renderSermons = function(){
+  const vid = sermonFocus === "videos";
+  if (vid) sermonFocus = SERMONS[0].id;
+  _rsVid();
+  if (vid) sermonFocus = "videos";
+  const nav = document.querySelector(".sec-nav"); if (!nav) return;
+  nav.insertAdjacentHTML("afterbegin", `<button class="${vid?"on":""}" data-secv="1">${ic("play")}مواعظ مرئية</button>`);
+  if (vid){
+    nav.querySelectorAll("[data-sec]").forEach(b=>b.classList.remove("on"));
+    const lead = nav.nextElementSibling; if (lead) lead.textContent = "مواعظ ومحاضرات مرئية لعلماء ومشايخ معروفين: ذنوب الخلوات، والخوف من الله، وعظمته، والتوبة، والموت والآخرة.";
+    const secs = document.querySelector(".sections"); if (secs) secs.outerHTML = `<div class="vwrap">${videosHTML()}</div>`;
+    const note = document.querySelector("#view .wrap > p.note:last-child"); if (note) note.remove();
+    bindVideos();
+  }
+  nav.querySelector("[data-secv]").onclick = ()=>{ sermonFocus = "videos"; renderSermons(); window.scrollTo({top:0}); };
+};

@@ -1,5 +1,5 @@
 /* offline cache for the Baqarah companion: app shell precached, recitations cached on demand or by "download all" */
-const SHELL = "shell-fb6ef96c", AUDIO = "audio-v1", LIB = "lib-v1";
+const SHELL = "shell-83d46b1f", AUDIO = "audio-v1", LIB = "lib-v1";
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "adhan/madinah.mp3"];
 
 self.addEventListener("install", e => {

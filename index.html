@@ -4608,8 +4608,19 @@ const VIDEOS = [
   {c:"zaman", id:"AHoXPGDoBzs", t:"شرح حديث عظيم في فتن آخر الزمان", by:"الشيخ صالح الفوزان"},
   {c:"zaman", id:"4yAMNNUQ3-w", t:"لماذا خشي النبي ﷺ علينا الغنى لا الفقر", by:"الشيخ صالح الفوزان"},
   {c:"zaman", id:"GJmA3p2zgyE", t:"أشراط الساعة (الدرس الأول)", by:"الشيخ سليمان الرحيلي"},
+  {c:"hifz", id:"bsdhyY-pbk8", t:"خذ الكتاب بقوة: أفضل طريقة لحفظ القرآن وتثبيته", by:"الشيخ أيمن سويد"},
+  {c:"hifz", id:"jHO0wgvhR8M", t:"الحفظ باستخدام جميع حواس الحفظ", by:"الشيخ أيمن سويد"},
+  {c:"hifz", id:"zHRHiyO0w1k", t:"أقوى طريقة للحفظ والمراجعة", by:"الشيخ أيمن سويد"},
+  {c:"hifz", id:"OdGTLxRqWKY", t:"كيف وصل إلى مراجعة 5 أجزاء في اليوم", by:"الشيخ أيمن سويد"},
+  {c:"hifz", id:"84CESVHFQMY", t:"كيف أتخلص من النسيان بعد الحفظ والمراجعة؟", by:"الشيخ أيمن سويد"},
+  {c:"hifz", id:"dAt0BtTrT04", t:"نصيحة من القلب لمن يحفظ القرآن", by:"الشيخ أيمن سويد"},
+  {c:"hifz", id:"GblOYF4rVwE", t:"طريقة حفظ القرآن خلال سنة", by:"الشيخ عبد المحسن القاسم، إمام المسجد النبوي"},
+  {c:"hifz", id:"I2_MOgWoPxM", t:"طريقة الشيخ في حفظ القرآن", by:"الشيخ عبد المحسن القاسم، إمام المسجد النبوي"},
+  {c:"hifz", id:"_E3XQZ9xfwk", t:"طرق لحفظ القرآن الكريم", by:"الشيخ عبد العزيز بن باز"},
+  {c:"hifz", id:"UVlS_XClXJE", t:"مراجعة المحفوظ القديم مع حفظ الجديد", by:"الشيخ محمد فؤاد عبد المجيد"},
+  {c:"hifz", id:"pWl0GGlLsPQ", t:"كيف أتقن حفظ القرآن؟", by:"الشيخ أحمد النفيس"},
 ];
-const VCATS = [["all","الكل"],["khalawat","ذنوب الخلوات"],["khawf","الخوف من الله"],["azama","عظمة الله"],["athar","آثار الذنوب"],["tawba","التوبة"],["rahma","رحمة الله بالمذنبين"],["akhira","الموت والآخرة"],["zaman","آخر الزمان"],["salah","الصلاة"],["walidayn","بر الوالدين"],["nasiha","نصائح"]];
+const VCATS = [["all","الكل"],["hifz","طريقة الحفظ والمراجعة"],["khalawat","ذنوب الخلوات"],["khawf","الخوف من الله"],["azama","عظمة الله"],["athar","آثار الذنوب"],["tawba","التوبة"],["rahma","رحمة الله بالمذنبين"],["akhira","الموت والآخرة"],["zaman","آخر الزمان"],["salah","الصلاة"],["walidayn","بر الوالدين"],["nasiha","نصائح"]];
 let vCat = "all";
 function videosHTML(){
   const L = VIDEOS.filter(v=>vCat==="all"||v.c===vCat);
@@ -4645,6 +4656,20 @@ renderSermons = function(){
     bindVideos();
   }
   nav.querySelector("[data-secv]").onclick = ()=>{ sermonFocus = "videos"; renderSermons(); window.scrollTo({top:0}); };
+};
+
+// short lessons on the memorization method, at the top of the «طريقة الحفظ» tab
+const HIFZ_FB = "https://www.facebook.com/share/1EUuWQyZAe/";
+const _aarVid = appAfterRender;
+appAfterRender = function(){ _aarVid();
+  if (tab!=="method") return; const w = $("#view .wrap"); if (!w || $("#hifzVids")) return;
+  const L = VIDEOS.filter(v=>v.c==="hifz");
+  w.insertAdjacentHTML("afterbegin", `<section class="panel" id="hifzVids"><div class="ph"><span class="badge">${ic("play")}</span><h2>دروس مرئية في الحفظ والمراجعة</h2></div>
+    <p class="small muted">مقاطع قصيرة لمشايخ ومقرئين معروفين عن الطريقة الصحيحة للحفظ وتثبيته ومراجعته.</p>
+    <div class="vgrid">${L.map(v=>`<article class="vcard"><button class="vthumb" data-vplay="${v.id}" aria-label="تشغيل: ${esc(v.t)}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="vplay">${ic("play")}</span></button>
+      <div class="vmeta"><b>${esc(v.t)}</b><small>${esc(v.by)}</small><a class="small" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${ic("ext")}فتح في يوتيوب</a></div></article>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><a class="btn" href="${HIFZ_FB}" target="_blank" rel="noopener">${ic("ext")}مقاطع أخرى على فيسبوك</a></div></section>`);
+  bindVideos();
 };
 /*<</videos>>*/
 /*<<colors>>*/

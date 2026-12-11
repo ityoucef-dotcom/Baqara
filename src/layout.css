@@ -1,0 +1,7 @@
+/* laptop: the top menu wraps onto two rows instead of scrolling out of sight */
+@media (min-width:761px){
+  .tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:4px 2px}
+  .tab{flex:0 0 auto;padding:8px 12px}
+  /* the Baqarah banner belongs to the memorisation pages only */
+  body:not([data-tab="today"]):not([data-tab="stats"]) .hero{display:none}
+}

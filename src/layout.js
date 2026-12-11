@@ -11,3 +11,5 @@ renderNav = function(){
 function navFromHash(){ const h = (location.hash||"").slice(1); if (h && h!==tab && NAV_ALL.some(x=>x[0]===h)) setTab(h); }
 window.addEventListener("hashchange", navFromHash);
 setTimeout(navFromHash, 0);
+// page titles match the names in the menus
+Object.assign(TAB_TITLE, {adhkar:"الأذكار", surahs:"السور", plan:"خطة الحفظ"});

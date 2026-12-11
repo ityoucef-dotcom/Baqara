@@ -1,5 +1,5 @@
 /* offline cache for the Baqarah companion: app shell precached, recitations cached on demand or by "download all" */
-const SHELL = "shell-35ee418b", AUDIO = "audio-v1", LIB = "lib-v1";
+const SHELL = "shell-53bc92f5", AUDIO = "audio-v1", LIB = "lib-v1";
 const QURAN = "data/quran-9894c6d4.js"; // Quran text, kept apart from the page so updates stay small
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "adhan/madinah.mp3"];
 

@@ -1412,6 +1412,15 @@ body.ada-on .wrap{padding-bottom:90px}
   /* the Baqarah banner belongs to the memorisation pages only */
   body:not([data-tab="today"]):not([data-tab="stats"]) .hero{display:none}
 }
+/* stage 2: readable titles, no text under 13px, tap targets of at least 36px */
+/* one UI font for titles and numbers (the Kufi display font broke letters and joined words) */
+:root{--f-d:"Readex Pro","Noto Sans Arabic",Tahoma,system-ui,sans-serif}
+h1,h2,h3,.ab-t b{font-weight:700;letter-spacing:0}
+.hero h1{font-family:var(--f-cal)}
+#view h2{font-size:1.15rem;line-height:1.45}
+#view small,#view .small,#view .note,#view .d,.sheet small,.sheet .small{font-size:max(.82rem,13px)}
+#view .chip,.sheet .chip{min-height:36px}
+.mh-q{width:32px;height:32px;top:0;inset-inline-end:0}
 /*<</layout-css>>*/
 </style>
 
@@ -4529,6 +4538,8 @@ renderNav = function(){
 function navFromHash(){ const h = (location.hash||"").slice(1); if (h && h!==tab && NAV_ALL.some(x=>x[0]===h)) setTab(h); }
 window.addEventListener("hashchange", navFromHash);
 setTimeout(navFromHash, 0);
+// page titles match the names in the menus
+Object.assign(TAB_TITLE, {adhkar:"الأذكار", surahs:"السور", plan:"خطة الحفظ"});
 /*<</layout>>*/
 /*<<update>>*/
 /* ----- زر «تحديث البرنامج»: يجلب آخر نسخة منشورة ----- */

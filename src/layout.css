@@ -14,3 +14,21 @@ h1,h2,h3,.ab-t b{font-weight:700;letter-spacing:0}
 #view small,#view .small,#view .note,#view .d,.sheet small,.sheet .small{font-size:max(.82rem,13px)}
 #view .chip,.sheet .chip{min-height:36px}
 .mh-q{width:32px;height:32px;top:0;inset-inline-end:0}
+/* stage 3: calmer colours — neutral tiles, the section colour stays on icons and a thin edge */
+.adkseg [data-adkseg].on{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.wrap[data-adkc] .adk{background:var(--raised);border-inline-start-width:3px}
+.wrap[data-adkc] .adk h3{color:var(--ink)}
+.wrap[data-adkc] .stepbar .bar i{background:var(--accent)}
+.wrap[data-adkc] .adk-play{color:var(--accent)}
+.wrap[data-adkc] .adk-play.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.wrap[data-adkc] .cnt .cf{stroke:var(--accent)}
+.pt{background:var(--raised);border-top:1px solid var(--line)}
+.pt.cur{background:var(--accent-soft);border-color:var(--accent)}
+.pt.next{background:var(--gold-soft);border-color:var(--gold)}
+.bn.on,.bn.on svg{color:var(--accent)}
+/* adhkar sections: 4 per row on phones (3 even rows), 6 on wider screens */
+.seg.adkseg{grid-template-columns:repeat(4,1fr)}
+@media (min-width:761px){.seg.adkseg{grid-template-columns:repeat(6,1fr)}}
+/* home banner: the mosque picture no longer leaves a tall empty block */
+.isl-hero .sky{height:150px}
+.vthumb .voff{position:absolute;inset:auto 8px 8px 8px;background:rgb(0 0 0 / .6);color:#fff;font-size:13px;border-radius:8px;padding:4px 8px;text-align:center}

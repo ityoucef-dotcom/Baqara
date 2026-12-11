@@ -13,3 +13,14 @@ window.addEventListener("hashchange", navFromHash);
 setTimeout(navFromHash, 0);
 // page titles match the names in the menus
 Object.assign(TAB_TITLE, {adhkar:"الأذكار", surahs:"السور", plan:"خطة الحفظ"});
+// keep the mosque skyline cropped to the bottom of the home banner
+const _aarLay = appAfterRender;
+appAfterRender = function(){ _aarLay(); const sk = document.querySelector(".isl-hero .sky"); if (sk) sk.setAttribute("preserveAspectRatio","xMidYMax slice"); };
+// stage 4: videos without internet show a clear message instead of a black box
+function vidOffline(img){ const b = img.closest(".vthumb"); if (b && !b.querySelector(".voff")) b.insertAdjacentHTML("beforeend", `<span class="voff">يحتاج المقطع إلى اتصال بالإنترنت</span>`); img.style.visibility = "hidden"; }
+document.addEventListener("error", e=>{ const t = e.target; if (t && t.matches && t.matches(".vthumb img")) vidOffline(t); }, true);
+const _aarVidOff = appAfterRender;
+appAfterRender = function(){ _aarVidOff();
+  setTimeout(()=>document.querySelectorAll(".vthumb img").forEach(i=>{ if (i.complete && !i.naturalWidth) vidOffline(i); }), 1500);
+};
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-vplay]"); if (b && !navigator.onLine){ e.stopImmediatePropagation(); e.preventDefault(); toast("لا يوجد اتصال بالإنترنت. المقاطع تحتاج إلى الإنترنت"); } }, true);

@@ -32,10 +32,11 @@
 
 ## للمطورين
 
-- الموقع كله في `index.html` (يعمل بلا خادم وبلا إطار عمل)، و`sw.js` للعمل بدون إنترنت.
+- الموقع في `index.html` (يعمل بلا خادم وبلا إطار عمل)، ونص القرآن الموثّق في `data/quran-*.js` (ملف مستقل يُحفظ مرة واحدة)، و`sw.js` للعمل بدون إنترنت.
 - الإضافات الجديدة في `src/NAME.js` و`src/NAME.css`، وتُدمج بالأمر:
   `python3 tools/inject.py index.html muhasaba islamic android`
   ثم يُحدَّث رقم النسخة في `sw.js`.
+- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` (تحتاج Playwright).
 - تطبيقا الهاتف (Capacitor) في الفرع `ios-app` داخل المجلد `app/`:
   - أندرويد: `cd app && npm ci && npm run android` ثم `cd android && ./gradlew assembleDebug`
   - iOS: `npm run sync` ثم Xcode.

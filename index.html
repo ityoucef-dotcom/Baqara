@@ -1404,6 +1404,15 @@ body.ada-on .wrap{padding-bottom:90px}
 .vmeta a{display:inline-flex;align-items:center;gap:4px;color:var(--accent);text-decoration:none;margin-top:4px}
 .vmeta a svg{width:14px;height:14px}
 /*<</videos-css>>*/
+/*<<layout-css>>*/
+/* laptop: the top menu wraps onto two rows instead of scrolling out of sight */
+@media (min-width:761px){
+  .tabs{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:4px 2px}
+  .tab{flex:0 0 auto;padding:8px 12px}
+  /* the Baqarah banner belongs to the memorisation pages only */
+  body:not([data-tab="today"]):not([data-tab="stats"]) .hero{display:none}
+}
+/*<</layout-css>>*/
 </style>
 
 <div class="wrap">
@@ -4506,6 +4515,21 @@ renderPrayer = function(){
 // home quick links to sections that now sit inside collapsible panels
 const _openPanel = id => { const x = $(id); if (!x) return; const d = x.querySelector("details.accd"); if (d) d.open = true; x.scrollIntoView({behavior:"smooth", block:"start"}); };
 document.addEventListener("click", e=>{ const b = e.target.closest('[data-hgo="fast"]'); if (b) setTimeout(()=>_openPanel("#fastPanel"), 120); }, true);
+/*<<layout>>*/
+/* ----- مراجعة الواجهة (المرحلة 1): قائمة كاملة على الحاسوب، وروابط مباشرة لكل الصفحات ----- */
+const NAV_ALL = [["home","الرئيسية","home"],["mushaf","المصحف","quran"],["today","الحفظ","book"],["prayer","الصلاة","mosque"],["adhkar","الأذكار","beads"],
+  ["khatma","الختمة","book"],["surahs","السور","list"],["plan","الخطة","cal"],["stats","إحصائياتي","chart"],["sermons","دروس ومواعظ","heart"],
+  ["rules","الأحكام","palette"],["method","طريقة الحفظ","compass"],["library","المكتبة","library"],["muhasaba","المحاسبة","check"]];
+renderNav = function(){
+  const el = $("#tabs"); if (!el) return;
+  el.innerHTML = NAV_ALL.map(([k,n,i])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab===k}">${ic(i)}<span class="tl">${n}</span></button>`).join("");
+  el.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+};
+// open the page named in the link (#library, #muhasaba …), also when the hash changes later
+function navFromHash(){ const h = (location.hash||"").slice(1); if (h && h!==tab && NAV_ALL.some(x=>x[0]===h)) setTab(h); }
+window.addEventListener("hashchange", navFromHash);
+setTimeout(navFromHash, 0);
+/*<</layout>>*/
 /*<<update>>*/
 /* ----- زر «تحديث البرنامج»: يجلب آخر نسخة منشورة ----- */
 const UPD_SITE = "https://ityoucef-dotcom.github.io/Baqara/";

@@ -1,12 +1,16 @@
 /* offline cache for the Baqarah companion: app shell precached, recitations cached on demand or by "download all" */
-const SHELL = "shell-a98c8677", AUDIO = "audio-v1", LIB = "lib-v1";
+const SHELL = "shell-35ee418b", AUDIO = "audio-v1", LIB = "lib-v1";
+const QURAN = "data/quran-9894c6d4.js"; // Quran text, kept apart from the page so updates stay small
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "adhan/madinah.mp3"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.all([caches.open(SHELL).then(c => c.addAll(SHELL_FILES)),
+    caches.open(LIB).then(async c => { if (!(await c.match(QURAN))) await c.add(QURAN); })]).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== AUDIO && k !== LIB).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== AUDIO && k !== LIB).map(k => caches.delete(k))))
+    .then(() => caches.open(LIB)).then(c => c.keys().then(rs => Promise.all(rs.filter(r => /\/data\/quran-/.test(r.url) && !r.url.endsWith(QURAN)).map(r => c.delete(r)))))
+    .then(() => self.clients.claim()));
 });
 
 // Safari's <audio> asks for byte ranges; answer them from the cached full file
@@ -44,7 +48,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   // library books and hadith collections: kept once downloaded (page asks via the "lib-v1" cache too)
-  if (/\/data\/(library|hadith)\//.test(url.pathname)){
+  if (/\/data\/(library|hadith)\//.test(url.pathname) || /\/data\/quran-[0-9a-f]+\.js$/.test(url.pathname)){
     e.respondWith(caches.open(LIB).then(async c => (await c.match(url.pathname, {ignoreSearch:true})) || fetch(req).then(r => { if (r.ok) c.put(url.pathname, r.clone()); return r; })));
     return;
   }

@@ -25,3 +25,6 @@ for m in mods:
         t = t[:k] + ca + '\n' + css + '\n' + cb + '\n' + t[k:]
 open(page, 'w', encoding='utf-8').write(t)
 print('injected', mods, len(t))
+# keep the Content-Security-Policy hashes in step with the scripts just changed
+import subprocess
+subprocess.run([sys.executable, os.path.join(root, 'tools', 'csp.py'), page], check=True)

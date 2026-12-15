@@ -36,7 +36,8 @@
 - الإضافات الجديدة في `src/NAME.js` و`src/NAME.css`، وتُدمج بالأمر:
   `python3 tools/inject.py index.html muhasaba islamic android`
   ثم يُحدَّث رقم النسخة في `sw.js`.
-- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` (تحتاج Playwright).
+- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` و`node tests/security.js` (تحتاج Playwright).
+- سياسة أمان المحتوى (CSP) تُكتب تلقائياً بعد كل دمج عبر `tools/csp.py`.
 - تطبيقا الهاتف (Capacitor) في الفرع `ios-app` داخل المجلد `app/`:
   - أندرويد: `cd app && npm ci && npm run android` ثم `cd android && ./gradlew assembleDebug`
   - iOS: `npm run sync` ثم Xcode.

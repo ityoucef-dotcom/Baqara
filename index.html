@@ -1,4 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-hVBP5EyOoBPrnEOYIoDXsajaGOA/MaCgDtV688zQVmM=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
 <script>
@@ -4627,6 +4628,26 @@ appAfterRender = function(){ _aarOrd();
   if (nx){ b.innerHTML = `${ic("play")}السورة التالية: ${QALL.surahs[nx].name}`; b.onclick = e=>{ e.stopImmediatePropagation(); openSurah(nx); }; }
 };
 /*<</order>>*/
+/*<<security>>*/
+/* ----- الأمان: تنظيف البيانات المحفوظة والمستوردة (رمز النقل) حتى لا تحمل أكواداً ----- */
+const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+function cleanData(o, depth){
+  if (depth > 12 || o === null || typeof o !== "object") return;
+  for (const k of Object.keys(o)){
+    if (BAD_KEYS.has(k)){ delete o[k]; continue; }
+    const v = o[k];
+    if (typeof v === "string") o[k] = v.replace(/[<>]/g, "");
+    else if (typeof v === "object") cleanData(v, depth + 1);
+  }
+}
+function cleanCity(){ const c = S.pr && S.pr.city; if (c && typeof c.name === "string") c.name = c.name.replace(/[<>"'`&]/g, "").slice(0, 40);
+  if (c && (typeof c.lat !== "number" || typeof c.lng !== "number" || !isFinite(c.lat) || !isFinite(c.lng))) delete S.pr.city; }
+cleanData(S, 0); cleanCity();
+const _loadSec = load;
+load = function(obj){ if (obj && typeof obj === "object"){ obj = JSON.parse(JSON.stringify(obj)); cleanData(obj, 0); } _loadSec(obj); cleanData(S, 0); cleanCity(); };
+const _saveSec = save;
+save = function(){ cleanCity(); return _saveSec.apply(this, arguments); };
+/*<</security>>*/
 /*<<update>>*/
 /* ----- زر «تحديث البرنامج»: يجلب آخر نسخة منشورة ----- */
 const UPD_SITE = "https://ityoucef-dotcom.github.io/Baqara/";

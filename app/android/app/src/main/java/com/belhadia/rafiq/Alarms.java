@@ -64,8 +64,10 @@ final class Alarms {
         return id;
     }
 
-    static PendingIntent fireIntent(Context c, JSONObject it) {
-        Intent i = new Intent(c, AlarmReceiver.class);
+    static PendingIntent fireIntent(Context c, JSONObject it) { return fireIntent(c, it, FireReceiver.class); }
+
+    static PendingIntent fireIntent(Context c, JSONObject it, Class<?> target) {
+        Intent i = new Intent(c, target);
         i.setAction(ACTION_FIRE);
         String id = it.optString("id");
         i.setData(Uri.parse("rafiq://alarm/" + Uri.encode(id)));
@@ -96,7 +98,7 @@ final class Alarms {
         JSONArray old = stored(c);
         for (int k = 0; k < old.length(); k++) {
             JSONObject it = old.optJSONObject(k);
-            if (it != null) am.cancel(fireIntent(c, it));
+            if (it != null) { am.cancel(fireIntent(c, it)); am.cancel(fireIntent(c, it, AlarmReceiver.class)); } // second: alarms set by older versions
         }
         prefs(c).edit().putString("items", "[]").apply();
     }

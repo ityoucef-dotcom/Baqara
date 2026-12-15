@@ -20,11 +20,6 @@ public class CarReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        if (ACTION_READ.equals(i.getAction())) {
-            Intent s = new Intent(c, CarDuaService.class);
-            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);
-            return;
-        }
         if (!BluetoothDevice.ACTION_ACL_CONNECTED.equals(i.getAction())) return;
         if (!p.getBoolean("on", false)) return;
         BluetoothDevice d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
@@ -33,7 +28,7 @@ public class CarReceiver extends BroadcastReceiver {
         long now = System.currentTimeMillis();
         if (now - p.getLong("last", 0) < COOLDOWN) return;
         p.edit().putLong("last", now).apply();
-        Intent r = new Intent(c, CarReceiver.class).setAction(ACTION_READ);
+        Intent r = new Intent(c, FireReceiver.class).setAction(ACTION_READ);
         PendingIntent pi = PendingIntent.getBroadcast(c, 77, r, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         AlarmManager am = c.getSystemService(AlarmManager.class);
         long at = now + 4000;

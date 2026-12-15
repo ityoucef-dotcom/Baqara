@@ -5,6 +5,7 @@ const path = require("path");
 const { autoUpdater } = require("electron-updater");
 
 const SITE = "https://ityoucef-dotcom.github.io/Baqara/";
+const OFFLINE_URL = require("url").pathToFileURL(path.join(__dirname, "offline.html")).href;
 app.setAppUserModelId("com.belhadia.rafiq");
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required"); // الأذان يُرفع في وقته
 let win = null, tray = null, quitting = false;
@@ -18,14 +19,17 @@ function create() {
   win = new BrowserWindow({
     width: 1200, height: 840, minWidth: 380, minHeight: 560,
     title: "رفيق المسلم", icon: path.join(__dirname, "tray.png"), backgroundColor: "#0f2a22", autoHideMenuBar: true,
-    webPreferences: { backgroundThrottling: false, spellcheck: false }
+    webPreferences: { backgroundThrottling: false, spellcheck: false, contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   Menu.setApplicationMenu(null);
   win.loadURL(SITE);
+  win.webContents.session.setPermissionRequestHandler((wc, perm, cb) => cb(["notifications", "media", "geolocation", "fullscreen"].includes(perm)));
   win.webContents.on("did-fail-load", (e, code, desc, url, isMain) => { if (isMain && code !== -3) win.loadFile(path.join(__dirname, "offline.html")); });
   win.webContents.on("will-navigate", (e, url) => {
     if (url.startsWith("rafiq://retry")) { e.preventDefault(); win.loadURL(SITE); return; }
-    if (!url.startsWith(SITE) && !url.startsWith("file:")) { e.preventDefault(); shell.openExternal(url); }
+    if (url.startsWith(SITE) || url === OFFLINE_URL) return;
+    e.preventDefault();
+    if (/^(https?|mailto|tel):/i.test(url)) shell.openExternal(url); // never hand other schemes (file:, custom handlers) to the system
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^(https?|mailto|tel):/.test(url)) shell.openExternal(url);

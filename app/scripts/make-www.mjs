@@ -11,5 +11,8 @@ let html = readFileSync(out+"index.html","utf8");
 // build stamp = same hash as the service worker cache name, so the update button can compare with the site
 writeFileSync(out+"build.json", JSON.stringify({v: createHash("md5").update(readFileSync(root+"index.html")).digest("hex").slice(0,8)}));
 html = html.replace("window.OFFLINE=true", "window.OFFLINE=true;window.NATIVE_APP=true");
+// Capacitor adds its own inline bridge script to the page at run time, which a hash list cannot know in advance,
+// so the native build allows inline scripts; everything else in the policy (sources, frames, objects) stays
+html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, m => m.replace(/script-src [^;]*/, "script-src 'self' 'unsafe-inline'"));
 writeFileSync(out+"index.html", html);
 console.log("www ready");

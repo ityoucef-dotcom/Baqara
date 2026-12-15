@@ -18,7 +18,12 @@ public class AlarmReceiver extends BroadcastReceiver {
             Alarms.reschedule(c);
             return;
         }
-        if (!Alarms.ACTION_FIRE.equals(action)) return;
+        // anything else is ignored here: this receiver is exported for the system broadcasts above,
+        // so the app's own alarms arrive through FireReceiver, which other apps cannot reach
+    }
+
+    /** Shows the reminder or starts the adhan. Called only by FireReceiver (not exported). */
+    static void fire(Context c, Intent i) {
         String title = i.getStringExtra("title"), body = i.getStringExtra("body"), sound = i.getStringExtra("sound");
         if (i.getBooleanExtra("alarm", false)) {
             // ring the whole adhan through the alarm stream, stoppable from the notification

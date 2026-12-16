@@ -31,7 +31,7 @@ function renderHifz(){
     <section class="fc-hero">
       <div class="fc-top"><span>${fcGreet()}</span><span class="fc-streak">${ic("flame")}${T.streak ? `${AR(T.streak)} ${T.streak===1?"يوم":T.streak<11?"أيام":"يوماً"} بلا انقطاع` : "ابدأ سلسلتك اليوم"}</span></div>
       <div class="fc-ring" style="--p:${pct}"><div><b>${AR(pct)}٪</b><span>سورة ${DATA.name}</span></div></div>
-      <p class="fc-sub">${S.start ? `اليوم ${AR(day)} من ${AR(PLAN.length)} · ${what}` : `خطة ${AR(PLAN.length)} يوماً · ${paceName ? paceName(S.pace) : ""}`}</p>
+      <p class="fc-sub">${S.start ? `اليوم ${AR(day)} من ${AR(PLAN.length)} · ${what}` : `خطة ${AR(PLAN.length)} يوماً · ${paceName(S.sur[SUR].pace)} يومياً`}</p>
     </section>
     ${doneToday ? `<p class="fc-done">${ic("check")}أحسنت، أنهيت ورد اليوم. بارك الله في حفظك.</p>` : ""}
     <button class="fc-go ${doneToday?"soft":""}" id="fcGo">${ic("play")}<span>${btn}</span></button>
@@ -71,7 +71,7 @@ openMore = function(){
   b.querySelectorAll('[data-go2="surahs"],[data-go2="plan"],[data-go2="stats"]').forEach(x=>x.remove());
 }; }, 0);
 const _aarFc = appAfterRender;
-appAfterRender = function(){ _aarFc(); const ps = $("#pstrip"); if (ps && tab==="hifz") ps.hidden = true; };
+appAfterRender = function(){ _aarFc(); document.body.dataset.tab = tab; const ps = $("#pstrip"); if (ps && tab==="hifz") ps.hidden = true; };
 // computer: the same three pages + «المزيد» across the top, instead of every page at once
 renderNav = function(){
   const el = $("#tabs"); if (!el) return;

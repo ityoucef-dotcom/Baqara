@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-8ZuHSw9nMjCAD+veWOixoIGgTvTVRhAY8RV0dzNwIhQ=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-RgQLkSqN/lxOXnzs88qKu4am70Bzc96eIrSpU2Ay7DU=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -1573,6 +1573,9 @@ body.fs-open{overflow:hidden}
 @keyframes fcPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @media (min-width:900px){.fc{max-width:620px;margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.fc-done,.fc-go{animation:none;transition:none}}
+
+/* reminders stay small on «اليوم» so they never cover the start button */
+body[data-tab=hifz] .alertbox .al-b{display:none}
 /*<</focus-css>>*/
 /*<<layout-css>>*/
 /* laptop: the top menu wraps onto two rows instead of scrolling out of sight */
@@ -4788,7 +4791,7 @@ function renderHifz(){
     <section class="fc-hero">
       <div class="fc-top"><span>${fcGreet()}</span><span class="fc-streak">${ic("flame")}${T.streak ? `${AR(T.streak)} ${T.streak===1?"يوم":T.streak<11?"أيام":"يوماً"} بلا انقطاع` : "ابدأ سلسلتك اليوم"}</span></div>
       <div class="fc-ring" style="--p:${pct}"><div><b>${AR(pct)}٪</b><span>سورة ${DATA.name}</span></div></div>
-      <p class="fc-sub">${S.start ? `اليوم ${AR(day)} من ${AR(PLAN.length)} · ${what}` : `خطة ${AR(PLAN.length)} يوماً · ${paceName ? paceName(S.pace) : ""}`}</p>
+      <p class="fc-sub">${S.start ? `اليوم ${AR(day)} من ${AR(PLAN.length)} · ${what}` : `خطة ${AR(PLAN.length)} يوماً · ${paceName(S.sur[SUR].pace)} يومياً`}</p>
     </section>
     ${doneToday ? `<p class="fc-done">${ic("check")}أحسنت، أنهيت ورد اليوم. بارك الله في حفظك.</p>` : ""}
     <button class="fc-go ${doneToday?"soft":""}" id="fcGo">${ic("play")}<span>${btn}</span></button>
@@ -4828,7 +4831,7 @@ openMore = function(){
   b.querySelectorAll('[data-go2="surahs"],[data-go2="plan"],[data-go2="stats"]').forEach(x=>x.remove());
 }; }, 0);
 const _aarFc = appAfterRender;
-appAfterRender = function(){ _aarFc(); const ps = $("#pstrip"); if (ps && tab==="hifz") ps.hidden = true; };
+appAfterRender = function(){ _aarFc(); document.body.dataset.tab = tab; const ps = $("#pstrip"); if (ps && tab==="hifz") ps.hidden = true; };
 // computer: the same three pages + «المزيد» across the top, instead of every page at once
 renderNav = function(){
   const el = $("#tabs"); if (!el) return;

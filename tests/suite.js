@@ -2,7 +2,7 @@
 // Checks every page on phone and laptop, the Quran data, and the main features. Exits 1 on any failure.
 const {chromium, devices} = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
-const TABS = ['home','mushaf','today','prayer','adhkar','khatma','surahs','plan','stats','sermons','rules','method','library','muhasaba'];
+const TABS = ['hifz','home','mushaf','today','prayer','adhkar','khatma','surahs','plan','stats','sermons','rules','method','library','muhasaba'];
 let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 (async () => {
   const b = await chromium.launch();
@@ -20,7 +20,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + 
       const r = await p.evaluate(() => ({len: document.querySelector('#view').innerText.length,
         over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         latin: (document.body.innerText.match(/[0-9]/g) || []).length, tab: document.body.dataset.tab || ''}));
-      ok(r.len > 200 && r.over <= 1, `${t}: content ${r.len} chars, overflow ${r.over}px`);
+      ok(r.len > (t === 'hifz' ? 120 : 200) && r.over <= 1, `${t}: content ${r.len} chars, overflow ${r.over}px`);
     }
     await p.goto('about:blank'); await p.goto(BASE + '#mushaf'); await p.waitForTimeout(1500);
     ok(await p.evaluate(() => { const t = document.querySelector('#view').innerText; return t.includes('الفاتحة') && t.includes('الناس'); }), 'mushaf index lists all surahs');

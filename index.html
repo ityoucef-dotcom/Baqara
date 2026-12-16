@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-RgQLkSqN/lxOXnzs88qKu4am70Bzc96eIrSpU2Ay7DU=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-SdUwqU2DRUBaHSjsHESsl6HmIRJgV8OvW9hoyaG1vV8=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -1410,6 +1410,35 @@ body.ada-on .wrap{padding-bottom:90px}
 .qtext.riwq,.qtext.riwq .basm{font-family:var(--rf),var(--f-q),serif}
 .qtext.riwq{line-height:2.3}
 /*<</riwayat-css>>*/
+/*<<extras-css>>*/
+/* إضافات: الخطة الذكية، المشاركة، استمع وردّد */
+.ex-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-2px 0 4px}
+.ex-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--pline,#e6dfcc);background:var(--paper,#fbf7ec);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.ex-chip svg{width:18px;height:18px;opacity:.8}
+.pg .ex-row{margin-top:12px}
+.ex-smart{border-radius:18px;padding:12px 14px;border:1px solid #e2bf6a;background:linear-gradient(180deg,rgba(226,191,106,.16),rgba(226,191,106,.05))}
+.ex-smart.fast{border-color:#0f6b5c;background:linear-gradient(180deg,rgba(15,107,92,.12),rgba(15,107,92,.03))}
+.ex-sh{display:flex;align-items:center;gap:8px}.ex-sh b{flex:1}.ex-sh svg{width:20px;height:20px}
+.ex-smart p{margin:6px 0 10px;font-size:14px;line-height:1.7}
+.ex-dis{width:36px;height:36px;border:0;background:none;color:inherit;opacity:.6;display:grid;place-items:center;cursor:pointer}.ex-dis svg{width:16px;height:16px}
+.ex-sb{display:flex;gap:8px;flex-wrap:wrap}
+.ex-b{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--pline,#e6dfcc);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.ex-b.pri{background:#0f6b5c;border-color:#0f6b5c;color:#fff}
+/* hands-free */
+.lr-b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:12px 20px;overflow:auto;text-align:center}
+.lr-ph{align-self:center;font-weight:700;font-size:20px;padding:8px 18px;border-radius:999px;background:var(--soft);transition:background .3s,color .3s}
+.lr-ph.say{background:var(--gold);color:#3a2a05;animation:lrPulse 1.2s ease-in-out infinite}
+.lr-ph.listen{background:var(--fg1);color:#fff}
+@keyframes lrPulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.lr-ph.say{animation:none}}
+.lr-q{line-height:2.2}
+.lr-meta{opacity:.7;font-size:14px}
+.lr-bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden}.lr-bar i{display:block;height:100%;background:var(--gold2);transition:width .3s}
+.lr-ctl{display:flex;align-items:center;justify-content:center;gap:28px;padding:16px 16px 28px}
+.lr-p{width:96px;height:96px;border-radius:50%;border:0;background:var(--fg1);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(15,107,92,.35)}
+.lr-p svg{width:40px;height:40px}
+.lr-s{width:64px;height:64px;border-radius:50%;border:1px solid var(--pline);background:var(--card);color:inherit;display:grid;place-items:center;cursor:pointer}.lr-s svg{width:26px;height:26px}
+/*<</extras-css>>*/
 /*<<progress-css>>*/
 /* «تقدّمي» */
 .pg{--fg1:#0f6b5c;--gold2:#c79a36;--card:var(--surface,#fffdf6);margin-bottom:18px}
@@ -1535,6 +1564,15 @@ body.fs-open{overflow:hidden}
 .fs-mwc{font-family:var(--f-q);font-size:20px;border:1px solid rgba(192,71,42,.35);background:rgba(192,71,42,.06);color:inherit;border-radius:12px;padding:2px 10px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .fs-mwc small{font-family:var(--f-ui,inherit);font-size:11px;opacity:.6}
 @media (prefers-reduced-motion:reduce){.fs-chip.rec.on{animation:none}}
+.fs-chip.on{background:var(--fg1);border-color:var(--fg1);color:#fff}.fs-chip.on svg{opacity:1}
+.fs-card.link{background:linear-gradient(180deg,var(--card),rgba(226,191,106,.12))}
+.fs-prev{opacity:.6}
+.fs-pgt{margin:0 0 10px}
+.fs-page{background:linear-gradient(#fffaf0,#f8efdc);border:2px solid #c9a96b;border-radius:8px;padding:8px 12px 12px;margin-bottom:12px;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #e0cfa4}
+:root[data-theme=dark] .fs-page{background:#1a2120;border-color:#6b5b38;box-shadow:inset 0 0 0 4px #1a2120,inset 0 0 0 5px #3b3524}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fs-page{background:#1a2120;border-color:#6b5b38;box-shadow:inset 0 0 0 4px #1a2120,inset 0 0 0 5px #3b3524}}
+.fs-pgh{display:flex;justify-content:space-between;font-size:12px;opacity:.7;border-bottom:1px solid rgba(201,169,107,.5);padding-bottom:4px;margin-bottom:6px}
+.fs-pq{text-align:justify;text-align-last:center}
 /*<</session-css>>*/
 /*<<focus-css>>*/
 /* التصميم المدمج: شاشة «اليوم» */
@@ -4866,9 +4904,9 @@ function fsSave(){ S.fsess = {s:SUR, day:FS.p.day, step:FS.step, i:FS.i, lvl:FS.
 
 /* audio: each verse `reps` times, then the next */
 function fsStop(){ FS.au.pause(); FS.playing = false; FS.q = []; fsUI(); }
-function fsPlay(list, reps, mode, onDone){
+function fsPlay(list, reps, mode, onDone, seq){
   try { if (PL.el && !PL.el.paused) PL.el.pause(); } catch(e){}
-  FS.q = list.slice(); FS.qi = 0; FS.k = 0; FS.reps = reps; FS.mode = mode; FS.onDone = onDone || null; fsLoad();
+  FS.q = list.slice(); FS.qi = 0; FS.k = 0; FS.reps = reps; FS.mode = mode; FS.seq = !!seq; FS.onDone = onDone || null; fsLoad();
 }
 function fsLoad(){
   const a = FS.q[FS.qi]; if (!a) return;
@@ -4879,6 +4917,10 @@ function fsLoad(){
   fsUI();
 }
 FS.au.addEventListener("ended", ()=>{
+  if (FS.seq){ if (FS.qi < FS.q.length-1){ FS.qi++; fsLoad(); return; }
+    FS.k++; if (FS.mode==="repeat"){ logAdd("reps", 1); save(); }
+    if (FS.k < FS.reps){ FS.qi = 0; fsLoad(); return; }
+    FS.playing = false; const cb = FS.onDone; FS.onDone = null; fsUI(); if (cb) cb(); return; }
   FS.k++;
   if (FS.mode==="repeat"){ logAdd("reps", 1); save(); }
   if (FS.k < FS.reps){ fsLoad(); return; }
@@ -4899,6 +4941,12 @@ function fsWord(a, wi, w){
   if (!hid || seen) return `<span class="w${seen?" peek":""}${mx}" data-a="${a}" data-i="${wi}">${fsPlain(w)}</span>`;
   if (FS.lvl==="first"){ const t = fsPlain(w), m = t.match(/^.[ً-ٰٟۖ-ۭ]*/); return `<span class="w fl" data-a="${a}" data-i="${wi}"><b>${m?m[0]:""}</b>ـــ</span>`; }
   return `<span class="w h" data-a="${a}" data-i="${wi}">${fsPlain(w)}</span>`;
+}
+// the test laid out page by page, framed like the printed mushaf, so the page itself is remembered
+function fsPages(vs){
+  const pages = []; for (const a of vs){ const pg = V[a-1].p; if (!pages.length || pages[pages.length-1].p !== pg) pages.push({p:pg, j:V[a-1].j, a:[]}); pages[pages.length-1].a.push(a); }
+  return pages.map(g=>`<div class="fs-page"><div class="fs-pgh"><span>الجزء ${AR(g.j)}</span><span>صفحة ${AR(g.p)}</span></div>
+    <div class="qtext fs-t fs-pq" style="--qsize:${S.prefs.size}rem">${g.a.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div></div>`).join("");
 }
 const fsAya = a => `<span class="fs-am">${AR(a)}</span>`;
 
@@ -4940,15 +4988,18 @@ function fsBody(){
   if (st==="listen") return `<p class="fs-hint">استمع إلى الورد كاملاً وتابع بعينك. الآية التي تُتلى تظهر بلون مختلف.</p>
     <div class="qtext fs-q" style="--qsize:${S.prefs.size}rem">${vs.map(a=>`<span class="fs-v" data-v="${a}">${fsVerseHTML(a)}</span>`).join(" ")}</div>`;
   if (st==="repeat"){ const a = vs[FS.i], weak = isWeak(a);
+    if (FS.link) return `<p class="fs-hint"><b>اربط:</b> اقرأ الآية ${AR(vs[FS.i-1])} ثم ${AR(a)} متصلتين ${AR(LINKR)} مرات، حتى لا تنقطع بينهما.</p>
+    <div class="fs-card link"><div class="qtext fs-q one" style="--qsize:${Math.max(S.prefs.size,1.5)}rem"><span class="fs-prev">${fsVerseHTML(vs[FS.i-1])}</span> ${fsVerseHTML(a)}</div></div>`;
     return `<p class="fs-hint">الآية ${AR(FS.i+1)} من ${AR(vs.length)}. ردّدها مع القارئ حتى تمتلئ الحلقة، ثم اقرأها وحدك.</p>
     <div class="fs-card"><div class="qtext fs-q one" style="--qsize:${Math.max(S.prefs.size,1.7)}rem">${fsVerseHTML(a)}</div>
       <button class="fs-weak ${weak?"on":""}" id="fsWeak">${ic("target")}${weak?"معلَّمة للتثبيت":"علّمها للتثبيت"}</button></div>`; }
   if (st==="test") return `<div class="fs-seg" role="tablist">${FS_LVLS.map(([k,n])=>`<button class="${FS.lvl===k?"on":""}" data-lvl="${k}">${n}</button>`).join("")}</div>
     <p class="fs-hint">اقرأ من حفظك. المس الكلمة المخفية لتكشفها فتُعلَّم بالأحمر وتعود لك في المراجعة. المس أي كلمة ظاهرة لتعلّمها أو تلغي علامتها.</p>
-    <div class="qtext fs-q fs-t" style="--qsize:${S.prefs.size}rem">${vs.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div>`;
+    <button class="fs-chip fs-pgt ${S.prefs.fsPage?"on":""}" id="fsPgView" aria-pressed="${!!S.prefs.fsPage}">${ic("book")}على شكل صفحة المصحف</button>
+    ${S.prefs.fsPage ? fsPages(vs) : `<div class="qtext fs-q fs-t" style="--qsize:${S.prefs.size}rem">${vs.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div>`}`;
   // review
   const rv = p.type==="new" ? reviewsFor(p) : [], f = typeof farToday==="function" ? farToday() : null;
-  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s])=>s===SUR).sort((x,y)=>x[1]-y[1]||x[2]-y[2]);
+  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s,a,wi])=>s===SUR && V[a-1] && V[a-1].w[wi] != null).sort((x,y)=>x[1]-y[1]||x[2]-y[2]);
   const mwHTML = mw.length ? `<div class="fs-mw"><b>كلمات علّمتها (${AR(mw.length)})</b><div>${mw.slice(0,24).map(([,a,wi])=>`<button class="fs-mwc" data-mwa="${a}">${fsPlain(V[a-1].w[wi])}<small>${AR(a)}</small></button>`).join("")}</div><small>المس كلمة لتسمع آيتها. تعود آياتها في المراجعة حتى تثبت.</small></div>` : "";
   return `${mwHTML}<p class="fs-hint">${rv.length || (f && !f.done) ? "استمع إلى كل ورد قديم واقرأه من حفظك، ثم علّمه." : "لا مراجعة مقرّرة اليوم. أحسنت!"}</p>
     <div class="fs-rv">${rv.map(r=>{ const q = NEWS[r.n], on = FS.rv.has(r.n); return `<div class="fs-r ${on?"on":""}">
@@ -4965,11 +5016,11 @@ function fsFoot(){
     <label class="fs-chip">${ic("repeat")}<select id="fsReps" aria-label="عدد التكرار">${[1,3,5,7,10,15,20].map(n=>`<option value="${n}" ${n===S.prefs.rep?"selected":""}>${AR(n)}×</option>`).join("")}</select></label>
     <label class="fs-chip">${ic("clock")}<select id="fsRate" aria-label="السرعة">${[.75,1,1.25,1.5].map(n=>`<option value="${n}" ${n===(S.prefs.rate||1)?"selected":""}>${AR(String(n))}×</option>`).join("")}</select></label></div>`;
   if (st==="listen") return `${opts}<div class="fs-ctl"><span></span><button class="fs-play" id="fsPlay" aria-label="تشغيل">${playIc}</button><button class="fs-nx" data-fsnext>${nextLab} ›</button></div>`;
-  if (st==="repeat"){ const reps = Math.max(1, S.prefs.rep), k = FS.mode==="repeat" ? Math.min(FS.k, reps) : 0, full = k >= reps;
-    return `${opts}<div class="fs-ctl">
+  if (st==="repeat"){ const reps = FS.link ? LINKR : Math.max(1, S.prefs.rep), k = FS.mode==="repeat" ? Math.min(FS.k, reps) : 0, full = k >= reps;
+    return `${opts.replace('</div>', `<button class="fs-chip ${linkOn()?"on":""}" id="fsLink" aria-pressed="${linkOn()}">${ic("repeat")}ربط الآيات</button></div>`)}<div class="fs-ctl">
       <button class="fs-sec" id="fsAgain">أعِدها</button>
       <button class="fs-ring ${full?"full":""}" id="fsPlay" style="--p:${Math.round(k/reps*100)}" aria-label="تشغيل التكرار"><span>${FS.playing?ic("pause"):`${AR(k)}<small>/${AR(reps)}</small>`}</span></button>
-      <button class="fs-pri ${full?"pulse":""}" id="fsGot">${FS.i < vs.length-1 ? "حفظتها ›" : "حفظتها، اختبر ›"}</button></div>`; }
+      <button class="fs-pri ${full?"pulse":""}" id="fsGot">${FS.link ? (FS.i < vs.length-1 ? "اتصلتا ›" : "اتصلتا، اختبر ›") : FS.i < vs.length-1 || (linkOn() && FS.i>0) ? "حفظتها ›" : "حفظتها، اختبر ›"}</button></div>`; }
   if (st==="test") return `${recBar()}<div class="fs-ctl"><button class="fs-sec" id="fsShow">أظهر الكل</button><span class="fs-cnt">${FS.seen.size ? `كشفت ${AR(FS.seen.size)}` : ""}</span><button class="fs-pri" data-fsnext>${nextLab} ›</button></div>`;
   return `<div class="fs-ctl"><button class="fs-done" id="fsFinish">${ic("check")}أنهيت ورد اليوم</button></div>`;
 }
@@ -4993,8 +5044,11 @@ function fsMark(){
   const el = document.querySelector(`#fcS .fs-v[data-v="${FS.q[FS.qi]}"]`);
   if (el){ el.classList.add("on"); const r = el.getBoundingClientRect(), b = $("#fsB").getBoundingClientRect(); if (r.top < b.top+20 || r.bottom > b.bottom-20) el.scrollIntoView({behavior:"smooth", block:"center"}); }
 }
-function fsGo(i){ fsStop(); recStop(true); FS.step = Math.max(0, Math.min(FS.steps.length-1, i)); if (FS.steps[FS.step]==="repeat") FS.k = 0; fsSave(); fsRender(); $("#fsB").scrollTop = 0; }
-function fsRepeatNow(){ const a = fsVerses(FS.p)[FS.i]; fsPlay([a], Math.max(1, S.prefs.rep), "repeat", ()=>{ fsPop(); }); }
+function fsGo(i){ fsStop(); recStop(true); FS.link = false; FS.step = Math.max(0, Math.min(FS.steps.length-1, i)); if (FS.steps[FS.step]==="repeat") FS.k = 0; fsSave(); fsRender(); $("#fsB").scrollTop = 0; }
+const LINKR = 3, linkOn = () => S.prefs.link !== false;
+function fsRepeatNow(){ const vs = fsVerses(FS.p), a = vs[FS.i];
+  if (FS.link) fsPlay([vs[FS.i-1], a], LINKR, "repeat", ()=>{ fsPop(); }, true);
+  else fsPlay([a], Math.max(1, S.prefs.rep), "repeat", ()=>{ fsPop(); }); }
 function fsPop(){ const r = document.querySelector("#fcS .fs-ring"); if (r){ r.classList.remove("pop"); void r.offsetWidth; r.classList.add("pop"); } buzz(); }
 function fsBindFoot(){
   const o = $("#fcS"), st = FS.steps[FS.step], vs = fsVerses(FS.p);
@@ -5006,12 +5060,15 @@ function fsBindFoot(){
     if (st==="listen") fsPlay(vs, 1, "listen"); else fsRepeatNow();
   };
   const ag = $("#fsAgain"); if (ag) ag.onclick = ()=>{ buzz(); fsRepeatNow(); };
+  const lk = $("#fsLink"); if (lk) lk.onclick = ()=>{ buzz(); S.prefs.link = !linkOn(); save(); fsUI(); };
   const got = $("#fsGot"); if (got) got.onclick = ()=>{ buzz(); fsStop();
+    if (!FS.link && FS.i > 0 && linkOn()){ FS.link = true; FS.k = 0; FS.mode = ""; fsRender(); const c = document.querySelector("#fcS .fs-card"); if (c) c.classList.add("in"); fsRepeatNow(); return; }
+    FS.link = false;
     if (FS.i < vs.length-1){ FS.i++; FS.k = 0; FS.mode = ""; fsSave(); fsRender(); const c = document.querySelector("#fcS .fs-card"); if (c) c.classList.add("in"); fsRepeatNow(); }
     else { FS.i = 0; fsGo(FS.step+1); } };
   const sh = $("#fsShow"); if (sh) sh.onclick = ()=>{ vs.forEach(a=>V[a-1].w.forEach((w,wi)=>{ if (!isMark(w)) FS.seen.add(a+":"+wi); })); fsRender(); };
   const rc = $("#fsRec"); if (rc) rc.onclick = ()=>{ fsStop(); openReciters(()=>{ closeSheet(); fsRender(); }); };
-  const rp = $("#fsReps"); if (rp) rp.onchange = ()=>{ S.prefs.rep = +rp.value; save(); if (FS.mode==="repeat") FS.reps = S.prefs.rep; fsUI(); };
+  const rp = $("#fsReps"); if (rp) rp.onchange = ()=>{ S.prefs.rep = +rp.value; save(); if (FS.mode==="repeat" && !FS.link) FS.reps = S.prefs.rep; fsUI(); };
   const rt = $("#fsRate"); if (rt) rt.onchange = ()=>{ S.prefs.rate = +rt.value; FS.au.playbackRate = S.prefs.rate; save(); };
   const fin = $("#fsFinish"); if (fin) fin.onclick = fsFinish;
   const rg = $("#fsRecGo"), rn = $("#fsRecNew"), rs = $("#fsRecStop"), rm = $("#fsRecMine"), rcmp = $("#fsRecCmp");
@@ -5029,11 +5086,11 @@ function fsBind(){
   o.querySelectorAll("[data-fsgo]").forEach(b=>b.onclick = ()=>{ buzz(); fsGo(+b.dataset.fsgo); });
   o.querySelectorAll("[data-lvl]").forEach(b=>b.onclick = ()=>{ buzz(); FS.lvl = b.dataset.lvl; FS.seen = new Set(); fsSave(); fsRender(); });
   const wk = $("#fsWeak"); if (wk) wk.onclick = ()=>{ buzz(); toggleWeak(vs[FS.i]); fsRender(); };
-  const t = o.querySelector(".fs-t");
-  if (t) t.onclick = e=>{ const w = e.target.closest(".w[data-a]"); if (!w) return; const a = +w.dataset.a, wi = +w.dataset.i; buzz();
+  const pv = $("#fsPgView"); if (pv) pv.onclick = ()=>{ buzz(); S.prefs.fsPage = !S.prefs.fsPage; save(); fsRender(); };
+  o.querySelectorAll(".fs-t").forEach(t=>t.onclick = e=>{ const w = e.target.closest(".w[data-a]"); if (!w) return; const a = +w.dataset.a, wi = +w.dataset.i; buzz();
     if (w.matches(".h,.fl")){ FS.seen.add(a+":"+wi); markWord(a, wi, true); w.outerHTML = `<span class="w peek mx" data-a="${a}" data-i="${wi}">${fsPlain(V[a-1].w[wi])}</span>`; }
     else { const on = !w.classList.contains("mx"); markWord(a, wi, on); w.classList.toggle("mx", on); }
-    fsUI(); };
+    fsUI(); });
   o.querySelectorAll("[data-rvp]").forEach(b=>b.onclick = ()=>{ buzz(); const q = NEWS[+b.dataset.rvp]; fsPlay(q.verses, 1, "review"); });
   o.querySelectorAll("[data-rvc]").forEach(b=>b.onclick = ()=>{ buzz(); const n = +b.dataset.rvc; if (FS.rv.has(n)) FS.rv.delete(n); else FS.rv.add(n); b.closest(".fs-r").classList.toggle("on"); });
   o.querySelectorAll("[data-mwa]").forEach(b=>b.onclick = ()=>{ buzz(); fsPlay([+b.dataset.mwa], 1, "review"); });
@@ -5120,7 +5177,7 @@ function progressData(){
 }
 function progressHTML(){
   const D = progressData(), T = totals(), JT = juzTotals();
-  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s,a,wi])=>QALL.surahs[s] && QALL.surahs[s].verses[a-1]);
+  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s,a,wi])=>QALL.surahs[s] && QALL.surahs[s].verses[a-1] && QALL.surahs[s].verses[a-1].w[wi] != null);
   const wv = Object.keys(W()).length;
   const cell = j => { const p = JT[j] ? D.juz[j]/JT[j] : 0, pc = Math.round(p*100); const lv = pc>=100?4:pc>=60?3:pc>=25?2:pc>0?1:0;
     return `<button class="pg-j l${lv}" data-juz="${j}" aria-label="الجزء ${AR(j)}: ${AR(pc)}٪"><b>${AR(j)}</b>${pc?`<small>${AR(pc)}٪</small>`:""}</button>`; };
@@ -5197,6 +5254,150 @@ renderHifz = function(){
   $("#fcRem").onclick = ()=>{ buzz(); hifzRemSheet(); };
 };
 /*<</progress>>*/
+/*<<extras>>*/
+/* Extras: smart plan hint, share progress, hands-free «استمع وردّد» */
+
+/* ---------- 3. smart plan: suggest, never change on its own ---------- */
+function recentMarks(days=7){
+  const d = new Date(); d.setDate(d.getDate()-days); const from = ymd(d);
+  return Object.values(S.weakW||{}).filter(v=>v && v.at && v.at >= from).length;
+}
+function smartHint(){
+  if (!S.start) return null;
+  const dis = S.smartDis || ""; if (dis && dis >= todayStr()) return null;
+  const n = recentMarks(), T = totals(), day = currentDay(), left = PLAN.slice(day).some(p=>p.type==="new");
+  if (n >= 8) return {k:"slow", n, title:"خذ يوم تثبيت", body:`علّمت ${AR(n)} ${n<11?"كلمات":"كلمة"} أخطأت فيها هذا الأسبوع. راجعها اليوم قبل الجديد، أو خفّف مقدار الحفظ اليومي.`, go:"راجع أخطائي", alt:"خفّف الخطة"};
+  if (n === 0 && T.streak >= 7 && left) return {k:"fast", n, title:"حفظك ثابت، ما شاء الله", body:`${AR(T.streak)} يوماً بلا انقطاع وبلا أخطاء معلَّمة هذا الأسبوع. إن شئت زِد مقدار الحفظ اليومي.`, go:"زِد مقدار الحفظ", alt:""};
+  return null;
+}
+function smartHTML(){ const h = smartHint(); if (!h) return "";
+  return `<div class="ex-smart ${h.k}" id="exSmart"><div class="ex-sh">${ic(h.k==="slow"?"target":"star")}<b>${h.title}</b><button class="ex-dis" id="exDis" aria-label="إخفاء">${ic("x")}</button></div>
+    <p>${h.body}</p><div class="ex-sb"><button class="ex-b pri" id="exGo">${h.go}</button>${h.alt?`<button class="ex-b" id="exAlt">${h.alt}</button>`:""}</div></div>`; }
+function bindSmart(){
+  const h = smartHint(); if (!h) return;
+  const dis = $("#exDis"); if (dis) dis.onclick = ()=>{ buzz(); const d = new Date(); d.setDate(d.getDate()+3); S.smartDis = ymd(d); save(); $("#exSmart").remove(); };
+  const go = $("#exGo"); if (go) go.onclick = ()=>{ buzz(); if (h.k==="slow") openSession("review"); else { setTab("surahs"); toast("اختر مقداراً أكبر من «كم تحفظ كل يوم؟»"); } };
+  const alt = $("#exAlt"); if (alt) alt.onclick = ()=>{ buzz(); setTab("surahs"); toast("اختر مقداراً أصغر من «كم تحفظ كل يوم؟»"); };
+}
+
+/* ---------- 4. share progress with a friend ---------- */
+const SHARE_URL = "https://ityoucef-dotcom.github.io/Baqara/";
+function shareText(){
+  const T = totals(), P = typeof progressData==="function" ? progressData() : {total:T.verses};
+  const parts = [];
+  if (S.start) parts.push(`اليوم ${AR(currentDay())} من خطة سورة ${DATA.name}`);
+  if (T.streak) parts.push(`${AR(T.streak)} ${T.streak===1?"يوم":T.streak<11?"أيام":"يوماً"} بلا انقطاع`);
+  parts.push(`${AR(P.total)} ${P.total>2&&P.total<11?"آيات":"آية"} محفوظة`);
+  return `أحفظ القرآن مع «رفيق الحفظ»: ${parts.join("، ")}. ادعُ لي بالثبات، وتعال نتسابق في الخير:`;
+}
+async function shareProgress(){
+  buzz(); const text = shareText();
+  try { if (navigator.share){ await navigator.share({title:"رفيق الحفظ", text, url:SHARE_URL}); return; } } catch(e){ if (e && e.name==="AbortError") return; }
+  try { await navigator.clipboard.writeText(text+" "+SHARE_URL); toast("نُسخ النص، الصقه لصاحبك"); }
+  catch(e){ toast(text+" "+SHARE_URL); }
+}
+const shareChip = id => `<button class="ex-chip" id="${id}">${ic("share")}شارك تقدّمك مع رفيق</button>`;
+
+/* ---------- 5. hands-free «استمع وردّد» ---------- */
+const LR = {q:[], i:0, phase:"idle", au:new Audio(), t:0, lock:null, gap:0};
+function lrQueue(){
+  const p = fcPlan(); const out = [];
+  if (p){
+    if (p.type==="new") for (const a of p.verses) for (let k=0; k<3; k++) out.push({a, kind:"new", k});
+    for (const r of reviewsFor(p)) for (const a of NEWS[r.n].verses) out.push({a, kind:"rev"});
+  }
+  if (!out.length){ const m = typeof memVerses==="function" ? memVerses(SUR) : []; for (const a of (m.length?m:V.slice(0,7).map((_,i)=>i+1))) out.push({a, kind:"rev"}); }
+  return out;
+}
+function openListen(){
+  if ($("#lrS")) return;
+  try { if (PL.el && !PL.el.paused) PL.el.pause(); } catch(e){}
+  LR.q = lrQueue(); LR.i = Math.min(S.lrAt && S.lrAt.d===todayStr() ? S.lrAt.i : 0, LR.q.length-1); LR.phase = "idle";
+  const o = document.createElement("div"); o.id = "lrS"; o.className = "fs lr"; o.setAttribute("role","dialog"); o.setAttribute("aria-label","استمع وردّد");
+  document.body.appendChild(o); document.body.classList.add("fs-open");
+  lrRender(); lrPlay();
+  document.addEventListener("keydown", lrKeys);
+}
+function lrClose(){ clearTimeout(LR.t); LR.au.pause(); LR.phase = "idle"; lrUnlock();
+  const o = $("#lrS"); if (o) o.remove(); if (!$("#fcS")) document.body.classList.remove("fs-open");
+  document.removeEventListener("keydown", lrKeys);
+  try { navigator.mediaSession.playbackState = "none"; } catch(e){} }
+function lrKeys(e){ if (e.key==="Escape") lrClose(); else if (e.key===" " && e.target===document.body){ e.preventDefault(); lrToggle(); } }
+async function lrLockOn(){ try { if (navigator.wakeLock && !LR.lock) LR.lock = await navigator.wakeLock.request("screen"); } catch(e){} }
+function lrUnlock(){ try { if (LR.lock) LR.lock.release(); } catch(e){} LR.lock = null; }
+function lrMeta(it){
+  try {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({title:`سورة ${DATA.name} · الآية ${AR(it.a)}`, artist:reciter().n, album:"استمع وردّد"});
+    navigator.mediaSession.setActionHandler("play", ()=>lrToggle());
+    navigator.mediaSession.setActionHandler("pause", ()=>lrToggle());
+    navigator.mediaSession.setActionHandler("nexttrack", ()=>lrStep(1));
+    navigator.mediaSession.setActionHandler("previoustrack", ()=>lrStep(-1));
+  } catch(e){}
+}
+function lrPlay(){
+  clearTimeout(LR.t); const it = LR.q[LR.i]; if (!it){ lrDone(); return; }
+  LR.phase = "listen"; LR.au.src = audioURL(it.a); LR.au.playbackRate = S.prefs.rate || 1;
+  const pr = LR.au.play(); if (pr && pr.catch) pr.catch(()=>{ LR.phase = "paused"; lrRender(); });
+  lrMeta(it); lrLockOn(); S.lrAt = {d:todayStr(), i:LR.i}; save(); lrRender();
+  try { navigator.mediaSession.playbackState = "playing"; } catch(e){}
+}
+LR.au.addEventListener("ended", ()=>{
+  if (LR.phase!=="listen") return;
+  logAdd("listen", 1);
+  const dur = (LR.au.duration && isFinite(LR.au.duration) ? LR.au.duration : 6) / (S.prefs.rate || 1);
+  LR.gap = Math.min(40, Math.max(2.5, dur*1.1)); LR.phase = "say"; lrRender();
+  LR.t = setTimeout(()=>{ if (LR.phase==="say") lrStep(1); }, LR.gap*1000);
+});
+function lrStep(d){ clearTimeout(LR.t); LR.au.pause(); LR.i = Math.max(0, LR.i+d); if (LR.i >= LR.q.length){ lrDone(); return; } lrPlay(); }
+function lrToggle(){ buzz();
+  if (LR.phase==="listen"){ LR.au.pause(); LR.phase = "paused"; }
+  else if (LR.phase==="say"){ clearTimeout(LR.t); LR.phase = "paused"; }
+  else if (LR.phase==="done"){ LR.i = 0; lrPlay(); return; }
+  else { lrPlay(); return; }
+  try { navigator.mediaSession.playbackState = "paused"; } catch(e){}
+  lrRender(); }
+function lrDone(){ LR.phase = "done"; LR.i = LR.q.length; S.lrAt = null; save(); lrUnlock(); lrRender(); if (typeof chime==="function") chime(); }
+function lrRender(){
+  const o = $("#lrS"); if (!o) return;
+  const it = LR.q[Math.min(LR.i, LR.q.length-1)], n = LR.q.length, done = LR.phase==="done";
+  const lab = done ? "انتهى الورد المسموع، تقبّل الله" : LR.phase==="say" ? "دورك: ردّدها الآن" : LR.phase==="paused" ? "متوقف" : it.kind==="new" ? `استمع · المرة ${AR(it.k+1)} من ${AR(3)}` : "استمع · مراجعة";
+  o.innerHTML = `<div class="fs-h"><button class="fs-x" id="lrX" aria-label="إغلاق">${ic("x")}</button>
+      <div class="fs-tt"><b>استمع وردّد</b><small>للسيارة والمشي · لا تحتاج النظر للشاشة</small></div></div>
+    <div class="lr-b">
+      <div class="lr-ph ${LR.phase}">${lab}</div>
+      ${done ? "" : `<div class="qtext lr-q" style="--qsize:${Math.max(S.prefs.size,1.6)}rem">${typeof fsVerseHTML==="function" ? fsVerseHTML(it.a) : esc(V[it.a-1].t||"")}</div>
+      <div class="lr-meta">سورة ${DATA.name} · الآية ${AR(it.a)} · ${AR(LR.i+1)} من ${AR(n)}</div>`}
+      <div class="lr-bar"><i style="width:${Math.round(Math.min(LR.i,n)/Math.max(1,n)*100)}%"></i></div>
+    </div>
+    <div class="lr-ctl">
+      <button class="lr-s" id="lrPrev" aria-label="السابقة">${ic("prev")}</button>
+      <button class="lr-p" id="lrPlay" aria-label="${LR.phase==="listen"||LR.phase==="say"?"إيقاف":"تشغيل"}">${LR.phase==="listen"||LR.phase==="say" ? ic("pause") : done ? ic("repeat") : ic("play")}</button>
+      <button class="lr-s" id="lrNext" aria-label="التالية">${ic("next")}</button>
+    </div>`;
+  $("#lrX").onclick = lrClose; $("#lrPlay").onclick = lrToggle;
+  $("#lrPrev").onclick = ()=>{ buzz(); lrStep(-1); }; $("#lrNext").onclick = ()=>{ buzz(); lrStep(1); };
+}
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState==="visible" && $("#lrS") && LR.phase!=="done" && LR.phase!=="paused") lrLockOn(); });
+
+/* ---------- home + progress hooks ---------- */
+const _rhEx = renderHifz;
+renderHifz = function(){
+  _rhEx();
+  const go = $("#view .fc-go"); if (!go) return;
+  go.insertAdjacentHTML("afterend", `<div class="ex-row"><button class="ex-chip" id="exListen">${ic("headphones")}استمع وردّد</button>${shareChip("exShare")}</div>`);
+  $("#exListen").onclick = ()=>{ buzz(); openListen(); };
+  $("#exShare").onclick = shareProgress;
+  const s = smartHTML(); if (s){ const t = $("#view .fc-three"); (t||go).insertAdjacentHTML("afterend", s); bindSmart(); }
+};
+const _rsvEx = renderStatsView;
+renderStatsView = function(){
+  _rsvEx.apply(this, arguments);
+  const pg = $("#view .pg"); if (!pg || $("#pgShare")) return;
+  pg.insertAdjacentHTML("beforeend", `<div class="ex-row">${shareChip("pgShare")}</div>`);
+  $("#pgShare").onclick = shareProgress;
+};
+/*<</extras>>*/
 /*<<plans>>*/
 /* ----- خطط الحفظ: أكثر من خطة مفتوحة، والتنقّل بينها، وإغلاق خطة وإعادة فتحها ----- */
 function planStarted(n){ const x = S.sur[n]; return !!(x && (x.start || Object.keys(x.done||{}).length)); }

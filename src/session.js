@@ -21,9 +21,9 @@ function fsSave(){ S.fsess = {s:SUR, day:FS.p.day, step:FS.step, i:FS.i, lvl:FS.
 
 /* audio: each verse `reps` times, then the next */
 function fsStop(){ FS.au.pause(); FS.playing = false; FS.q = []; fsUI(); }
-function fsPlay(list, reps, mode, onDone){
+function fsPlay(list, reps, mode, onDone, seq){
   try { if (PL.el && !PL.el.paused) PL.el.pause(); } catch(e){}
-  FS.q = list.slice(); FS.qi = 0; FS.k = 0; FS.reps = reps; FS.mode = mode; FS.onDone = onDone || null; fsLoad();
+  FS.q = list.slice(); FS.qi = 0; FS.k = 0; FS.reps = reps; FS.mode = mode; FS.seq = !!seq; FS.onDone = onDone || null; fsLoad();
 }
 function fsLoad(){
   const a = FS.q[FS.qi]; if (!a) return;
@@ -34,6 +34,10 @@ function fsLoad(){
   fsUI();
 }
 FS.au.addEventListener("ended", ()=>{
+  if (FS.seq){ if (FS.qi < FS.q.length-1){ FS.qi++; fsLoad(); return; }
+    FS.k++; if (FS.mode==="repeat"){ logAdd("reps", 1); save(); }
+    if (FS.k < FS.reps){ FS.qi = 0; fsLoad(); return; }
+    FS.playing = false; const cb = FS.onDone; FS.onDone = null; fsUI(); if (cb) cb(); return; }
   FS.k++;
   if (FS.mode==="repeat"){ logAdd("reps", 1); save(); }
   if (FS.k < FS.reps){ fsLoad(); return; }
@@ -54,6 +58,12 @@ function fsWord(a, wi, w){
   if (!hid || seen) return `<span class="w${seen?" peek":""}${mx}" data-a="${a}" data-i="${wi}">${fsPlain(w)}</span>`;
   if (FS.lvl==="first"){ const t = fsPlain(w), m = t.match(/^.[ً-ٰٟۖ-ۭ]*/); return `<span class="w fl" data-a="${a}" data-i="${wi}"><b>${m?m[0]:""}</b>ـــ</span>`; }
   return `<span class="w h" data-a="${a}" data-i="${wi}">${fsPlain(w)}</span>`;
+}
+// the test laid out page by page, framed like the printed mushaf, so the page itself is remembered
+function fsPages(vs){
+  const pages = []; for (const a of vs){ const pg = V[a-1].p; if (!pages.length || pages[pages.length-1].p !== pg) pages.push({p:pg, j:V[a-1].j, a:[]}); pages[pages.length-1].a.push(a); }
+  return pages.map(g=>`<div class="fs-page"><div class="fs-pgh"><span>الجزء ${AR(g.j)}</span><span>صفحة ${AR(g.p)}</span></div>
+    <div class="qtext fs-t fs-pq" style="--qsize:${S.prefs.size}rem">${g.a.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div></div>`).join("");
 }
 const fsAya = a => `<span class="fs-am">${AR(a)}</span>`;
 
@@ -95,15 +105,18 @@ function fsBody(){
   if (st==="listen") return `<p class="fs-hint">استمع إلى الورد كاملاً وتابع بعينك. الآية التي تُتلى تظهر بلون مختلف.</p>
     <div class="qtext fs-q" style="--qsize:${S.prefs.size}rem">${vs.map(a=>`<span class="fs-v" data-v="${a}">${fsVerseHTML(a)}</span>`).join(" ")}</div>`;
   if (st==="repeat"){ const a = vs[FS.i], weak = isWeak(a);
+    if (FS.link) return `<p class="fs-hint"><b>اربط:</b> اقرأ الآية ${AR(vs[FS.i-1])} ثم ${AR(a)} متصلتين ${AR(LINKR)} مرات، حتى لا تنقطع بينهما.</p>
+    <div class="fs-card link"><div class="qtext fs-q one" style="--qsize:${Math.max(S.prefs.size,1.5)}rem"><span class="fs-prev">${fsVerseHTML(vs[FS.i-1])}</span> ${fsVerseHTML(a)}</div></div>`;
     return `<p class="fs-hint">الآية ${AR(FS.i+1)} من ${AR(vs.length)}. ردّدها مع القارئ حتى تمتلئ الحلقة، ثم اقرأها وحدك.</p>
     <div class="fs-card"><div class="qtext fs-q one" style="--qsize:${Math.max(S.prefs.size,1.7)}rem">${fsVerseHTML(a)}</div>
       <button class="fs-weak ${weak?"on":""}" id="fsWeak">${ic("target")}${weak?"معلَّمة للتثبيت":"علّمها للتثبيت"}</button></div>`; }
   if (st==="test") return `<div class="fs-seg" role="tablist">${FS_LVLS.map(([k,n])=>`<button class="${FS.lvl===k?"on":""}" data-lvl="${k}">${n}</button>`).join("")}</div>
     <p class="fs-hint">اقرأ من حفظك. المس الكلمة المخفية لتكشفها فتُعلَّم بالأحمر وتعود لك في المراجعة. المس أي كلمة ظاهرة لتعلّمها أو تلغي علامتها.</p>
-    <div class="qtext fs-q fs-t" style="--qsize:${S.prefs.size}rem">${vs.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div>`;
+    <button class="fs-chip fs-pgt ${S.prefs.fsPage?"on":""}" id="fsPgView" aria-pressed="${!!S.prefs.fsPage}">${ic("book")}على شكل صفحة المصحف</button>
+    ${S.prefs.fsPage ? fsPages(vs) : `<div class="qtext fs-q fs-t" style="--qsize:${S.prefs.size}rem">${vs.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div>`}`;
   // review
   const rv = p.type==="new" ? reviewsFor(p) : [], f = typeof farToday==="function" ? farToday() : null;
-  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s])=>s===SUR).sort((x,y)=>x[1]-y[1]||x[2]-y[2]);
+  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s,a,wi])=>s===SUR && V[a-1] && V[a-1].w[wi] != null).sort((x,y)=>x[1]-y[1]||x[2]-y[2]);
   const mwHTML = mw.length ? `<div class="fs-mw"><b>كلمات علّمتها (${AR(mw.length)})</b><div>${mw.slice(0,24).map(([,a,wi])=>`<button class="fs-mwc" data-mwa="${a}">${fsPlain(V[a-1].w[wi])}<small>${AR(a)}</small></button>`).join("")}</div><small>المس كلمة لتسمع آيتها. تعود آياتها في المراجعة حتى تثبت.</small></div>` : "";
   return `${mwHTML}<p class="fs-hint">${rv.length || (f && !f.done) ? "استمع إلى كل ورد قديم واقرأه من حفظك، ثم علّمه." : "لا مراجعة مقرّرة اليوم. أحسنت!"}</p>
     <div class="fs-rv">${rv.map(r=>{ const q = NEWS[r.n], on = FS.rv.has(r.n); return `<div class="fs-r ${on?"on":""}">
@@ -120,11 +133,11 @@ function fsFoot(){
     <label class="fs-chip">${ic("repeat")}<select id="fsReps" aria-label="عدد التكرار">${[1,3,5,7,10,15,20].map(n=>`<option value="${n}" ${n===S.prefs.rep?"selected":""}>${AR(n)}×</option>`).join("")}</select></label>
     <label class="fs-chip">${ic("clock")}<select id="fsRate" aria-label="السرعة">${[.75,1,1.25,1.5].map(n=>`<option value="${n}" ${n===(S.prefs.rate||1)?"selected":""}>${AR(String(n))}×</option>`).join("")}</select></label></div>`;
   if (st==="listen") return `${opts}<div class="fs-ctl"><span></span><button class="fs-play" id="fsPlay" aria-label="تشغيل">${playIc}</button><button class="fs-nx" data-fsnext>${nextLab} ›</button></div>`;
-  if (st==="repeat"){ const reps = Math.max(1, S.prefs.rep), k = FS.mode==="repeat" ? Math.min(FS.k, reps) : 0, full = k >= reps;
-    return `${opts}<div class="fs-ctl">
+  if (st==="repeat"){ const reps = FS.link ? LINKR : Math.max(1, S.prefs.rep), k = FS.mode==="repeat" ? Math.min(FS.k, reps) : 0, full = k >= reps;
+    return `${opts.replace('</div>', `<button class="fs-chip ${linkOn()?"on":""}" id="fsLink" aria-pressed="${linkOn()}">${ic("repeat")}ربط الآيات</button></div>`)}<div class="fs-ctl">
       <button class="fs-sec" id="fsAgain">أعِدها</button>
       <button class="fs-ring ${full?"full":""}" id="fsPlay" style="--p:${Math.round(k/reps*100)}" aria-label="تشغيل التكرار"><span>${FS.playing?ic("pause"):`${AR(k)}<small>/${AR(reps)}</small>`}</span></button>
-      <button class="fs-pri ${full?"pulse":""}" id="fsGot">${FS.i < vs.length-1 ? "حفظتها ›" : "حفظتها، اختبر ›"}</button></div>`; }
+      <button class="fs-pri ${full?"pulse":""}" id="fsGot">${FS.link ? (FS.i < vs.length-1 ? "اتصلتا ›" : "اتصلتا، اختبر ›") : FS.i < vs.length-1 || (linkOn() && FS.i>0) ? "حفظتها ›" : "حفظتها، اختبر ›"}</button></div>`; }
   if (st==="test") return `${recBar()}<div class="fs-ctl"><button class="fs-sec" id="fsShow">أظهر الكل</button><span class="fs-cnt">${FS.seen.size ? `كشفت ${AR(FS.seen.size)}` : ""}</span><button class="fs-pri" data-fsnext>${nextLab} ›</button></div>`;
   return `<div class="fs-ctl"><button class="fs-done" id="fsFinish">${ic("check")}أنهيت ورد اليوم</button></div>`;
 }
@@ -148,8 +161,11 @@ function fsMark(){
   const el = document.querySelector(`#fcS .fs-v[data-v="${FS.q[FS.qi]}"]`);
   if (el){ el.classList.add("on"); const r = el.getBoundingClientRect(), b = $("#fsB").getBoundingClientRect(); if (r.top < b.top+20 || r.bottom > b.bottom-20) el.scrollIntoView({behavior:"smooth", block:"center"}); }
 }
-function fsGo(i){ fsStop(); recStop(true); FS.step = Math.max(0, Math.min(FS.steps.length-1, i)); if (FS.steps[FS.step]==="repeat") FS.k = 0; fsSave(); fsRender(); $("#fsB").scrollTop = 0; }
-function fsRepeatNow(){ const a = fsVerses(FS.p)[FS.i]; fsPlay([a], Math.max(1, S.prefs.rep), "repeat", ()=>{ fsPop(); }); }
+function fsGo(i){ fsStop(); recStop(true); FS.link = false; FS.step = Math.max(0, Math.min(FS.steps.length-1, i)); if (FS.steps[FS.step]==="repeat") FS.k = 0; fsSave(); fsRender(); $("#fsB").scrollTop = 0; }
+const LINKR = 3, linkOn = () => S.prefs.link !== false;
+function fsRepeatNow(){ const vs = fsVerses(FS.p), a = vs[FS.i];
+  if (FS.link) fsPlay([vs[FS.i-1], a], LINKR, "repeat", ()=>{ fsPop(); }, true);
+  else fsPlay([a], Math.max(1, S.prefs.rep), "repeat", ()=>{ fsPop(); }); }
 function fsPop(){ const r = document.querySelector("#fcS .fs-ring"); if (r){ r.classList.remove("pop"); void r.offsetWidth; r.classList.add("pop"); } buzz(); }
 function fsBindFoot(){
   const o = $("#fcS"), st = FS.steps[FS.step], vs = fsVerses(FS.p);
@@ -161,12 +177,15 @@ function fsBindFoot(){
     if (st==="listen") fsPlay(vs, 1, "listen"); else fsRepeatNow();
   };
   const ag = $("#fsAgain"); if (ag) ag.onclick = ()=>{ buzz(); fsRepeatNow(); };
+  const lk = $("#fsLink"); if (lk) lk.onclick = ()=>{ buzz(); S.prefs.link = !linkOn(); save(); fsUI(); };
   const got = $("#fsGot"); if (got) got.onclick = ()=>{ buzz(); fsStop();
+    if (!FS.link && FS.i > 0 && linkOn()){ FS.link = true; FS.k = 0; FS.mode = ""; fsRender(); const c = document.querySelector("#fcS .fs-card"); if (c) c.classList.add("in"); fsRepeatNow(); return; }
+    FS.link = false;
     if (FS.i < vs.length-1){ FS.i++; FS.k = 0; FS.mode = ""; fsSave(); fsRender(); const c = document.querySelector("#fcS .fs-card"); if (c) c.classList.add("in"); fsRepeatNow(); }
     else { FS.i = 0; fsGo(FS.step+1); } };
   const sh = $("#fsShow"); if (sh) sh.onclick = ()=>{ vs.forEach(a=>V[a-1].w.forEach((w,wi)=>{ if (!isMark(w)) FS.seen.add(a+":"+wi); })); fsRender(); };
   const rc = $("#fsRec"); if (rc) rc.onclick = ()=>{ fsStop(); openReciters(()=>{ closeSheet(); fsRender(); }); };
-  const rp = $("#fsReps"); if (rp) rp.onchange = ()=>{ S.prefs.rep = +rp.value; save(); if (FS.mode==="repeat") FS.reps = S.prefs.rep; fsUI(); };
+  const rp = $("#fsReps"); if (rp) rp.onchange = ()=>{ S.prefs.rep = +rp.value; save(); if (FS.mode==="repeat" && !FS.link) FS.reps = S.prefs.rep; fsUI(); };
   const rt = $("#fsRate"); if (rt) rt.onchange = ()=>{ S.prefs.rate = +rt.value; FS.au.playbackRate = S.prefs.rate; save(); };
   const fin = $("#fsFinish"); if (fin) fin.onclick = fsFinish;
   const rg = $("#fsRecGo"), rn = $("#fsRecNew"), rs = $("#fsRecStop"), rm = $("#fsRecMine"), rcmp = $("#fsRecCmp");
@@ -184,11 +203,11 @@ function fsBind(){
   o.querySelectorAll("[data-fsgo]").forEach(b=>b.onclick = ()=>{ buzz(); fsGo(+b.dataset.fsgo); });
   o.querySelectorAll("[data-lvl]").forEach(b=>b.onclick = ()=>{ buzz(); FS.lvl = b.dataset.lvl; FS.seen = new Set(); fsSave(); fsRender(); });
   const wk = $("#fsWeak"); if (wk) wk.onclick = ()=>{ buzz(); toggleWeak(vs[FS.i]); fsRender(); };
-  const t = o.querySelector(".fs-t");
-  if (t) t.onclick = e=>{ const w = e.target.closest(".w[data-a]"); if (!w) return; const a = +w.dataset.a, wi = +w.dataset.i; buzz();
+  const pv = $("#fsPgView"); if (pv) pv.onclick = ()=>{ buzz(); S.prefs.fsPage = !S.prefs.fsPage; save(); fsRender(); };
+  o.querySelectorAll(".fs-t").forEach(t=>t.onclick = e=>{ const w = e.target.closest(".w[data-a]"); if (!w) return; const a = +w.dataset.a, wi = +w.dataset.i; buzz();
     if (w.matches(".h,.fl")){ FS.seen.add(a+":"+wi); markWord(a, wi, true); w.outerHTML = `<span class="w peek mx" data-a="${a}" data-i="${wi}">${fsPlain(V[a-1].w[wi])}</span>`; }
     else { const on = !w.classList.contains("mx"); markWord(a, wi, on); w.classList.toggle("mx", on); }
-    fsUI(); };
+    fsUI(); });
   o.querySelectorAll("[data-rvp]").forEach(b=>b.onclick = ()=>{ buzz(); const q = NEWS[+b.dataset.rvp]; fsPlay(q.verses, 1, "review"); });
   o.querySelectorAll("[data-rvc]").forEach(b=>b.onclick = ()=>{ buzz(); const n = +b.dataset.rvc; if (FS.rv.has(n)) FS.rv.delete(n); else FS.rv.add(n); b.closest(".fs-r").classList.toggle("on"); });
   o.querySelectorAll("[data-mwa]").forEach(b=>b.onclick = ()=>{ buzz(); fsPlay([+b.dataset.mwa], 1, "review"); });

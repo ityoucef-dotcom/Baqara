@@ -25,7 +25,7 @@ function progressData(){
 }
 function progressHTML(){
   const D = progressData(), T = totals(), JT = juzTotals();
-  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s,a,wi])=>QALL.surahs[s] && QALL.surahs[s].verses[a-1]);
+  const mw = Object.keys(WW()).map(k=>k.split(":").map(Number)).filter(([s,a,wi])=>QALL.surahs[s] && QALL.surahs[s].verses[a-1] && QALL.surahs[s].verses[a-1].w[wi] != null);
   const wv = Object.keys(W()).length;
   const cell = j => { const p = JT[j] ? D.juz[j]/JT[j] : 0, pc = Math.round(p*100); const lv = pc>=100?4:pc>=60?3:pc>=25?2:pc>0?1:0;
     return `<button class="pg-j l${lv}" data-juz="${j}" aria-label="الجزء ${AR(j)}: ${AR(pc)}٪"><b>${AR(j)}</b>${pc?`<small>${AR(pc)}٪</small>`:""}</button>`; };

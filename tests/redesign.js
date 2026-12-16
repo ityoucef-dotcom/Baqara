@@ -9,7 +9,7 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
   for (const [name, ctx] of [['phone', {...devices['iPhone 13'], permissions: ['microphone']}], ['laptop', {viewport:{width:1366, height:850}, permissions: ['microphone']}]]) {
     console.log(name);
     const c = await b.newContext(ctx), p = await c.newPage(); const errs = [];
-    p.on('pageerror', e => errs.push(e.message));
+    p.on('pageerror', e => errs.push(process.env.STACK ? e.stack : e.message));
     await p.goto(BASE); await p.waitForTimeout(1800);
     ok(await p.evaluate(() => !!document.querySelector('.fc')), 'app opens on «اليوم»');
     const nav = await p.evaluate(n => [...document.querySelectorAll(n)].filter(x => x.offsetParent).length, name === 'phone' ? '#bnav .bn' : '#tabs .tab');
@@ -20,9 +20,17 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
     ok(await p.evaluate(() => [...document.querySelectorAll('.fs-steps button')].map(b => b.innerText.trim()).join(',')) === 'استمع,كرّر,اختبر,راجع', 'session steps: listen, repeat, test, review');
     await p.click('[data-fsnext]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !!document.querySelector('.fs-ring') && !!document.querySelector('#fsReps') && !!document.querySelector('#fsRate')), 'repeat step: ring, repeat count and speed');
+    ok(await p.evaluate(() => document.querySelector('#fsLink')?.classList.contains('on')), 'verse linking is on by default');
+    await p.click('#fsGot'); await p.waitForTimeout(250); await p.click('#fsGot'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => !!document.querySelector('.fs-card.link .fs-prev') && /اربط/.test(document.querySelector('.fs-hint').innerText)), 'after the 2nd verse it links verses 1 and 2 together');
+    await p.click('#fsGot'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => !document.querySelector('.fs-card.link') && /الآية ٣/.test(document.querySelector('.fs-hint').innerText)), 'then it moves on to verse 3');
     await p.click('[data-fsgo="2"]'); await p.waitForTimeout(300);
     for (const [lv, sel] of [['first', '.fs-t .w.fl'], ['hide', '.fs-t .w.h'], ['fade', '.fs-t .w.h']]) { await p.click(`[data-lvl="${lv}"]`); await p.waitForTimeout(150);
       ok(await p.evaluate(s => document.querySelectorAll(s).length > 0, sel), `test level ${lv} hides words`); }
+    await p.click('#fsPgView'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.querySelectorAll('.fs-page').length >= 1 && /صفحة/.test(document.querySelector('.fs-pgh').innerText) && document.querySelectorAll('.fs-page .w.h').length > 0), 'test can be shown as a mushaf page');
+    await p.click('#fsPgView'); await p.waitForTimeout(200);
     await p.click('.fs-t .w.h'); await p.waitForTimeout(150);
     ok(await p.evaluate(() => document.querySelectorAll('.fs-t .w.peek').length === 1), 'tapping a hidden word reveals it');
     ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('baqarah30')).weakW || {}).length === 1), 'a revealed word is marked as a mistake');
@@ -36,13 +44,24 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
     ok(await p.evaluate(() => !document.querySelector('#fcS') && !!document.querySelector('.fs-party') && Object.keys(JSON.parse(localStorage.getItem('baqarah30')).sur[2].done).length === 1), 'finishing marks the day done and celebrates');
     // progress saved by an older version must survive
     await p.evaluate(([d3, d2, d1]) => { const s = JSON.parse(localStorage.getItem('baqarah30'));
-      s.start = d3; s.done = {1: d3, 2: d2, 3: d1}; s.sur[2].start = d3; s.sur[2].done = {1: d3, 2: d2, 3: d1}; localStorage.setItem('baqarah30', JSON.stringify(s)); }, [day(3), day(2), day(1)]);
+      s.start = d3; s.done = {1: d3, 2: d2, 3: d1}; s.sur[2].start = d3; s.sur[2].done = {1: d3, 2: d2, 3: d1};
+      for (let i = 1; i <= 8; i++) s.weakW['2:282:' + i] = {at: d1}; localStorage.setItem('baqarah30', JSON.stringify(s)); }, [day(3), day(2), day(1)]);
     await p.goto('about:blank'); await p.goto(BASE); await p.waitForTimeout(1500);
     const r = await p.evaluate(() => ({done: Object.keys(JSON.parse(localStorage.getItem('baqarah30')).done).length, txt: document.querySelector('.fc').innerText}));
     ok(r.done === 3, 'old finished days are kept');
     ok(/٣ أيام بلا انقطاع/.test(r.txt), 'streak shows 3 days');
     ok(/اليوم ٤/.test(r.txt), 'today is day 4');
     ok(await p.evaluate(() => { const n = +document.querySelector('[data-fc="near"] b').textContent.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); return n >= 1; }), 'near review count shows');
+    ok(await p.evaluate(() => !!document.querySelector('#exSmart.slow')), 'many recent mistakes: suggests a consolidation day');
+    await p.click('#exDis'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => !document.querySelector('#exSmart') && !!JSON.parse(localStorage.getItem('baqarah30')).smartDis), 'the suggestion can be hidden for a few days');
+    ok(await p.evaluate(() => !!document.querySelector('#exShare') && !!document.querySelector('#exListen')), 'share and «استمع وردّد» chips on «اليوم»');
+    await p.click('#exListen'); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => !!document.querySelector('#lrS .lr-ph') && !!document.querySelector('#lrS .lr-q') && !!document.querySelector('#lrPlay')), '«استمع وردّد» opens a big hands-free player');
+    await p.click('#lrNext'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => /٢ من/.test(document.querySelector('#lrS .lr-meta').innerText)), 'hands-free: next moves on');
+    await p.click('#lrX'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => !document.querySelector('#lrS')), 'hands-free closes');
     ok(await p.evaluate(() => /تذكير الحفظ بعد الفجر/.test(document.querySelector('#fcRem')?.innerText || '')), 'after-Fajr reminder line on «اليوم»');
     await p.click('#fcRem'); await p.waitForTimeout(300); await p.click('[data-hz="60"]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => JSON.parse(localStorage.getItem('baqarah30')).pr.remHifz === 60), 'reminder time can be changed');
@@ -50,6 +69,7 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
     const g = await p.evaluate(() => ({juz: document.querySelectorAll('.pg-j').length, sur: document.querySelectorAll('.pg-r').length, txt: document.querySelector('.pg')?.innerText || ''}));
     ok(g.juz === 30 && g.sur >= 1, `«تقدّمي»: 30 parts and the surahs (${g.juz}, ${g.sur})`);
     ok(/مواضع أخطائي/.test(g.txt) && /آية محفوظة/.test(g.txt), '«تقدّمي»: memorised verses and mistakes');
+    ok(await p.evaluate(() => !!document.querySelector('.pg #pgShare')), '«تقدّمي»: share button');
     await p.goto('about:blank'); await p.goto(BASE); await p.waitForTimeout(1200);
     if (name === 'phone') { await p.click('#bnMore'); await p.waitForTimeout(400);
       ok(await p.evaluate(() => ['today','surahs','plan','home'].every(k => document.querySelector(`[data-go3="${k}"]`))), '«المزيد» lists the hifz pages first'); }

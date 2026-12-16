@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-SdUwqU2DRUBaHSjsHESsl6HmIRJgV8OvW9hoyaG1vV8=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-JYtOdifg6A2Yq5v7i8U6sBHpye1ubudvFQEKhVv/3eI=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -5490,7 +5490,7 @@ function bindOrder(redraw){
     redraw();
     if (b.dataset.hord !== was || fresh){ const f = hFirst(); if (fresh && f && f !== SUR) openSurah(f); else toast(`الترتيب: ${HORDER[hOrder()].t}`); }
   });
-  document.querySelectorAll("[data-hnext]").forEach(b=>b.onclick=()=>openSurah(+b.dataset.hnext));
+  document.querySelectorAll("[data-hnext]").forEach(b=>b.onclick=()=>goNextSurah(+b.dataset.hnext));
 }
 function addOrder(redraw){ const w = $("#view .wrap"); if (!w || w.querySelector(".hord")) return; w.insertAdjacentHTML("afterbegin", orderHTML()); bindOrder(redraw); }
 const _rsOrd = renderSurahs; renderSurahs = function(){ _rsOrd(); addOrder(renderSurahs); };
@@ -5499,7 +5499,34 @@ const _rpOrd = renderPlan;   renderPlan   = function(){ _rpOrd(); const w = $("#
 const _aarOrd = appAfterRender;
 appAfterRender = function(){ _aarOrd();
   const b = document.querySelector(".fin [data-gotab='surahs']"); const nx = b && hNext();
-  if (nx){ b.innerHTML = `${ic("play")}السورة التالية: ${QALL.surahs[nx].name}`; b.onclick = e=>{ e.stopImmediatePropagation(); openSurah(nx); }; }
+  if (nx){ b.innerHTML = `${ic("play")}السورة التالية: ${QALL.surahs[nx].name}`; b.onclick = e=>{ e.stopImmediatePropagation(); goNextSurah(nx); }; }
+};
+
+/* next surah in the order: keep the same daily amount and start at once, no plan sheet */
+function goNextSurah(n){
+  if (!QALL.surahs[n]) return; buzz();
+  const prev = (S.sur[SUR] && S.sur[SUR].pace) || defaultPace(n), pages = surInfo(n).pages;
+  const fits = PACES.map(([p])=>p).filter(p=>p <= Math.max(0.5, pages));
+  const pace = fits.includes(prev) ? prev : fits.filter(p=>p <= prev).pop() || fits[0];
+  const x = S.sur[n], started = x && (x.start || Object.keys(x.done||{}).length);
+  syncSur();
+  if (!started) S.sur[n] = freshSur(pace);
+  else if (x.closed) delete x.closed;
+  useSurah(n); quiz = null;
+  if (!S.start) S.start = todayStr();
+  viewDay = currentDay(); resetModes(); buildTestOrder(PLAN[viewDay-1]);
+  save(); closeSheet(); setTab("hifz");
+  toast(`سورة ${DATA.name} بنفس خطتك: ${paceName(S.sur[n].pace)} يومياً`);
+}
+// a surah not started yet opens with your current daily amount already chosen
+const _osOrd = openSurah;
+openSurah = function(n, pace){
+  const x = S.sur[n], started = x && (x.start || Object.keys(x.done||{}).length);
+  if (!pace && !started && S.sur[SUR] && S.sur[SUR].pace && n !== SUR){
+    const fits = PACES.map(([p])=>p).filter(p=>p <= Math.max(0.5, surInfo(n).pages)), cur = S.sur[SUR].pace;
+    pace = fits.includes(cur) ? cur : fits.filter(p=>p <= cur).pop() || fits[0];
+  }
+  return _osOrd(n, pace);
 };
 /*<</order>>*/
 /*<<security>>*/

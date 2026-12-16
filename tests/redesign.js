@@ -5,8 +5,8 @@ const BASE = process.env.BASE || 'http://localhost:8765/';
 let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
 const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 (async () => {
-  const b = await chromium.launch();
-  for (const [name, ctx] of [['phone', {...devices['iPhone 13']}], ['laptop', {viewport:{width:1366, height:850}}]]) {
+  const b = await chromium.launch({args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']});
+  for (const [name, ctx] of [['phone', {...devices['iPhone 13'], permissions: ['microphone']}], ['laptop', {viewport:{width:1366, height:850}, permissions: ['microphone']}]]) {
     console.log(name);
     const c = await b.newContext(ctx), p = await c.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
@@ -25,7 +25,14 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
       ok(await p.evaluate(s => document.querySelectorAll(s).length > 0, sel), `test level ${lv} hides words`); }
     await p.click('.fs-t .w.h'); await p.waitForTimeout(150);
     ok(await p.evaluate(() => document.querySelectorAll('.fs-t .w.peek').length === 1), 'tapping a hidden word reveals it');
-    await p.click('[data-fsgo="3"]'); await p.waitForTimeout(300); await p.click('#fsFinish'); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('baqarah30')).weakW || {}).length === 1), 'a revealed word is marked as a mistake');
+    await p.click('[data-lvl="full"]'); await p.waitForTimeout(150); await p.click('.fs-t .w:not(.mx) >> nth=3'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('baqarah30')); return Object.keys(s.weakW).length === 2 && Object.keys(s.weakV).length >= 1; }), 'tapping a word marks it, and its verse joins the weak verses');
+    await p.click('#fsRecGo'); await p.waitForTimeout(1500); await p.click('#fsRecStop'); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => !!document.querySelector('#fsRecMine') && !!document.querySelector('#fsRecCmp')), 'recording works and offers playback + compare');
+    await p.click('[data-fsgo="3"]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => document.querySelectorAll('.fs-mwc').length === 2), 'review step lists the marked words');
+    await p.click('#fsFinish'); await p.waitForTimeout(800);
     ok(await p.evaluate(() => !document.querySelector('#fcS') && !!document.querySelector('.fs-party') && Object.keys(JSON.parse(localStorage.getItem('baqarah30')).sur[2].done).length === 1), 'finishing marks the day done and celebrates');
     // progress saved by an older version must survive
     await p.evaluate(([d3, d2, d1]) => { const s = JSON.parse(localStorage.getItem('baqarah30'));

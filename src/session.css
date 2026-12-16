@@ -80,3 +80,16 @@ body.fs-open{overflow:hidden}
 @keyframes fsPeek{from{background:rgba(192,71,42,.18)}to{background:transparent}}
 @keyframes fsFall{to{transform:translateY(105vh) rotate(calc(var(--r) + 540deg));opacity:.9}}
 @media (prefers-reduced-motion:reduce){.fs,.fs-card.in,.fs-ring.pop,.fs-pri.pulse,.fs-t .w.peek,.fs-party b{animation:none}.fs-party i{display:none}}
+.fs .mx,.fs-t .w.mx{text-decoration:underline wavy #c0472a;text-decoration-thickness:1.5px;text-underline-offset:.35em}
+.fs-t .w:not(.h):not(.fl){cursor:pointer}
+.fs-chip.rec{border-color:#c0472a;color:#c0472a}
+.fs-chip.rec svg{opacity:1}
+.fs-chip.rec.on{background:#c0472a;color:#fff;animation:fsRec 1.4s ease infinite}
+.fs-chip.rec.on b{font-variant-numeric:tabular-nums}
+@keyframes fsRec{0%,100%{box-shadow:0 0 0 0 rgba(192,71,42,.45)}50%{box-shadow:0 0 0 8px rgba(192,71,42,0)}}
+.fs-mw{background:var(--card);border:1px solid var(--pline);border-radius:18px;padding:12px;margin-bottom:10px}
+.fs-mw>div{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fs-mw>small{font-size:12.5px;opacity:.75}
+.fs-mwc{font-family:var(--f-q);font-size:20px;border:1px solid rgba(192,71,42,.35);background:rgba(192,71,42,.06);color:inherit;border-radius:12px;padding:2px 10px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.fs-mwc small{font-family:var(--f-ui,inherit);font-size:11px;opacity:.6}
+@media (prefers-reduced-motion:reduce){.fs-chip.rec.on{animation:none}}

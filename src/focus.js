@@ -29,7 +29,7 @@ function renderHifz(){
   const tile = (k, n, unit, lab, extra="") => `<button class="fc-t ${extra}" data-fc="${k}"><b>${n ? AR(n) : "—"}</b><span>${n ? unit : lab}</span></button>`;
   const wrap = $("#view"); wrap.innerHTML = `<div class="wrap fc">
     <section class="fc-hero">
-      <div class="fc-top"><span>${fcGreet()}</span><span class="fc-streak">${ic("flame")}${T.streak ? `${AR(T.streak)} ${T.streak===1?"يوم":T.streak===2?"يومان":"أيام"} متتالية` : "ابدأ سلسلتك اليوم"}</span></div>
+      <div class="fc-top"><span>${fcGreet()}</span><span class="fc-streak">${ic("flame")}${T.streak ? `${AR(T.streak)} ${T.streak===1?"يوم":T.streak<11?"أيام":"يوماً"} بلا انقطاع` : "ابدأ سلسلتك اليوم"}</span></div>
       <div class="fc-ring" style="--p:${pct}"><div><b>${AR(pct)}٪</b><span>سورة ${DATA.name}</span></div></div>
       <p class="fc-sub">${S.start ? `اليوم ${AR(day)} من ${AR(PLAN.length)} · ${what}` : `خطة ${AR(PLAN.length)} يوماً · ${paceName ? paceName(S.pace) : ""}`}</p>
     </section>

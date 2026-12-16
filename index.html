@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-pUA91M5xopn4RtbBUw6BiunfMkt/bGwtmlt7qgGu8eU=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-VGlAoG5cLkE2YD9FnLtO8p4pUxCOfIMww9OGPqKMnTI=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -1410,6 +1410,90 @@ body.ada-on .wrap{padding-bottom:90px}
 .qtext.riwq,.qtext.riwq .basm{font-family:var(--rf),var(--f-q),serif}
 .qtext.riwq{line-height:2.3}
 /*<</riwayat-css>>*/
+/*<<session-css>>*/
+/* جلسة الحفظ الموجّهة */
+body.fs-open{overflow:hidden}
+.fs{--fg1:#0f6b5c;--fg2:#0a4a40;--gold:#e2bf6a;--gold2:#c79a36;--paper:#fbf7ec;--card:#fffdf6;--pline:#e6dfcc;--soft:#ece5d3;--ink2:#1f2a27;
+  position:fixed;inset:0;z-index:45;background:var(--paper);color:var(--ink2);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);animation:fsIn .25s ease}
+:root[data-theme=dark] .fs{--paper:#101614;--card:#18201d;--pline:#26302c;--soft:#222c28;--ink2:#e9e4d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fs{--paper:#101614;--card:#18201d;--pline:#26302c;--soft:#222c28;--ink2:#e9e4d6}}
+.fs>*{width:100%;max-width:760px;margin-inline:auto}
+.fs-h{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}
+.fs-x,.fs-sz button{width:44px;height:44px;border-radius:14px;border:1px solid var(--pline);background:var(--card);color:inherit;display:grid;place-items:center;font:inherit;font-weight:700;cursor:pointer}
+.fs-x svg{width:20px;height:20px}
+.fs-tt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.fs-tt b{font-size:17px}.fs-tt small{font-size:13px;opacity:.75}
+.fs-sz{display:flex;gap:6px}
+.fs-steps{display:flex;gap:6px;padding:8px 16px}
+.fs-steps button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;border:0;border-radius:12px;background:var(--soft);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.fs-steps svg{width:16px;height:16px}
+.fs-steps .done{background:var(--fg1);color:#fff}
+.fs-steps .now{background:var(--gold);color:#2a2108;font-weight:700}
+.fs-b{flex:1;overflow-y:auto;padding:6px 16px 16px;-webkit-overflow-scrolling:touch}
+.fs-hint{font-size:14px;opacity:.78;margin:4px 2px 10px}
+.fs-q{background:var(--card);border:1px solid var(--pline);border-radius:22px;padding:14px 16px;color:var(--ink2)}
+.fs-q.one{border:0;background:none;padding:0;text-align:center;text-align-last:center}
+.fs-am{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid var(--gold2);font-family:var(--f-ui,inherit);font-size:.5em;color:var(--gold2);vertical-align:middle;margin:0 .15em}
+.fs-v{transition:background .25s;border-radius:8px}
+.fs-v.on{background:rgba(226,191,106,.28);box-shadow:0 0 0 3px rgba(226,191,106,.28)}
+.fs-card{background:var(--card);border:1px solid var(--pline);border-radius:26px;padding:22px 16px 14px;box-shadow:0 14px 28px -22px #0a4a40;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:46%}
+.fs-card.in{animation:fsCard .35s ease}
+.fs-weak{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--pline);background:none;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+.fs-weak svg{width:16px;height:16px}
+.fs-weak.on{border-style:solid;border-color:#c0472a;color:#c0472a;background:rgba(192,71,42,.07)}
+.fs-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.fs-seg button{min-height:42px;border-radius:12px;border:1px solid var(--pline);background:var(--card);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.fs-seg .on{background:var(--fg1);border-color:var(--fg1);color:#fff;font-weight:700}
+.fs-t .w{cursor:default;border-radius:6px;transition:color .2s,background .2s}
+.fs-t .w.h{color:transparent;border-bottom:2px dotted var(--gold2);cursor:pointer}
+.fs-t .w.fl{cursor:pointer;color:var(--soft)}.fs-t .w.fl b{color:var(--fg1);font-weight:inherit}
+:root[data-theme=dark] .fs-t .w.fl b{color:#7fd1bd}
+.fs-t .w.peek{color:#c0472a;animation:fsPeek .3s ease}
+.fs-rv{display:flex;flex-direction:column;gap:8px}
+.fs-r{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--pline);border-radius:18px;padding:8px 10px}
+.fs-r>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.35}
+.fs-r small{font-size:12.5px;opacity:.75}
+.fs-rp,.fs-rc{width:44px;height:44px;border-radius:14px;border:0;background:var(--soft);color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.fs-rp svg,.fs-rc svg{width:20px;height:20px}
+.fs-r.on{border-color:var(--fg1)}.fs-r.on .fs-rc{background:var(--fg1);color:#fff}
+.fs-r.far .fs-rp{background:rgba(226,191,106,.25);color:var(--gold2)}
+.fs-f{padding:8px 16px 14px;border-top:1px solid var(--pline);background:var(--paper)}
+.fs-opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.fs-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--pline);background:var(--card);color:inherit;border-radius:999px;padding:0 12px;min-height:38px;font:inherit;font-size:13px;cursor:pointer}
+.fs-chip svg{width:15px;height:15px;opacity:.75}
+.fs-chip select{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:6px 0}
+.fs-ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.fs-ctl>:first-child{justify-self:start}.fs-ctl>:last-child{justify-self:end}
+.fs-play{width:72px;height:72px;border-radius:50%;border:0;background:var(--fg1);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 22px -12px #0a4a40}
+.fs-play svg{width:30px;height:30px}
+.fs-ring{--p:0;width:84px;height:84px;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(var(--fg1) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;transition:background .3s}
+.fs-ring>span{width:68px;height:68px;border-radius:50%;background:var(--card);display:flex;align-items:baseline;justify-content:center;padding-top:20px;direction:rtl;font-size:24px;font-weight:700;color:var(--fg1);line-height:1}
+.fs-ring small{font-size:12px;opacity:.7}
+.fs-ring svg{width:28px;height:28px;margin-top:-1px}
+.fs-ring>span:has(svg){align-items:center;padding-top:0}
+.fs-ring.full{background:conic-gradient(var(--gold2) 100%,var(--soft) 0)}
+.fs-ring.pop{animation:fsPop .5s ease}
+.fs-sec,.fs-pri,.fs-nx{min-height:52px;border-radius:16px;border:1px solid var(--pline);background:var(--card);color:inherit;font:inherit;font-size:15px;font-weight:600;padding:0 14px;cursor:pointer}
+.fs-pri,.fs-nx{background:var(--fg1);border-color:var(--fg1);color:#fff}
+.fs-pri.pulse{animation:fsPulse 1.2s ease 2}
+.fs-cnt{font-size:13px;opacity:.75}
+.fs-done{grid-column:1/-1;justify-self:stretch!important;min-height:62px;border:0;border-radius:20px;background:linear-gradient(180deg,#ecca78,var(--gold2));color:#2a2108;font:inherit;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.fs-done svg{width:22px;height:22px}
+.fs-entry{margin-bottom:12px;min-height:58px;font-size:18px}
+.fs-party{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+.fs-party i{position:absolute;top:-12px;left:var(--x);width:9px;height:13px;border-radius:2px;transform:rotate(var(--r));animation:fsFall 2s cubic-bezier(.3,.6,.5,1) var(--d) forwards}
+.fs-party.big i{animation-duration:3s}
+.fs-party b{background:#0f6b5c;color:#fff;font-size:20px;padding:14px 22px;border-radius:20px;box-shadow:0 18px 30px -16px #0a4a40;animation:fsPop .5s ease}
+.fs-party.big b{background:linear-gradient(180deg,#ecca78,#c79a36);color:#2a2108;font-size:24px}
+@keyframes fsIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fsCard{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes fsPop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes fsPulse{0%,100%{box-shadow:0 0 0 0 rgba(15,107,92,.45)}50%{box-shadow:0 0 0 10px rgba(15,107,92,0)}}
+@keyframes fsPeek{from{background:rgba(192,71,42,.18)}to{background:transparent}}
+@keyframes fsFall{to{transform:translateY(105vh) rotate(calc(var(--r) + 540deg));opacity:.9}}
+@media (prefers-reduced-motion:reduce){.fs,.fs-card.in,.fs-ring.pop,.fs-pri.pulse,.fs-t .w.peek,.fs-party b{animation:none}.fs-party i{display:none}}
+/*<</session-css>>*/
 /*<<focus-css>>*/
 /* التصميم المدمج: شاشة «اليوم» */
 .fc{--fg1:#0f6b5c;--fg2:#0a4a40;--gold:#e2bf6a;--gold2:#c79a36;--paper:#fffdf6;--pline:#e9e1cc;display:flex;flex-direction:column;gap:14px}
@@ -4660,7 +4744,7 @@ function renderHifz(){
   const tile = (k, n, unit, lab, extra="") => `<button class="fc-t ${extra}" data-fc="${k}"><b>${n ? AR(n) : "—"}</b><span>${n ? unit : lab}</span></button>`;
   const wrap = $("#view"); wrap.innerHTML = `<div class="wrap fc">
     <section class="fc-hero">
-      <div class="fc-top"><span>${fcGreet()}</span><span class="fc-streak">${ic("flame")}${T.streak ? `${AR(T.streak)} ${T.streak===1?"يوم":T.streak===2?"يومان":"أيام"} متتالية` : "ابدأ سلسلتك اليوم"}</span></div>
+      <div class="fc-top"><span>${fcGreet()}</span><span class="fc-streak">${ic("flame")}${T.streak ? `${AR(T.streak)} ${T.streak===1?"يوم":T.streak<11?"أيام":"يوماً"} بلا انقطاع` : "ابدأ سلسلتك اليوم"}</span></div>
       <div class="fc-ring" style="--p:${pct}"><div><b>${AR(pct)}٪</b><span>سورة ${DATA.name}</span></div></div>
       <p class="fc-sub">${S.start ? `اليوم ${AR(day)} من ${AR(PLAN.length)} · ${what}` : `خطة ${AR(PLAN.length)} يوماً · ${paceName ? paceName(S.pace) : ""}`}</p>
     </section>
@@ -4713,6 +4797,195 @@ renderNav = function(){
   $("#tabMore").onclick = ()=>openMore();
 };
 /*<</focus>>*/
+/*<<session>>*/
+/* ----- التصميم المدمج (المرحلة ٢): جلسة الحفظ الموجّهة — استمع، كرّر، اختبر، راجع ----- */
+const FS = {p:null, steps:[], step:0, i:0, k:0, lvl:"first", seen:new Set(), rv:new Set(),
+  au:new Audio(), q:[], qi:0, reps:1, onDone:null, playing:false, mode:"", lastT:null, buf:0};
+FS.au.preload = "auto";
+const FS_STEPS = {listen:["استمع","headphones"], repeat:["كرّر","repeat"], test:["اختبر","target"], review:["راجع","check"]};
+const FS_LVLS = [["full","كاملة"],["fade","جزئي"],["first","أول حرف"],["hide","مخفية"]];
+const fsVerses = p => p.verses && p.verses.length ? p.verses : (p.block||[]).flatMap(n=>NEWS[n].verses);
+const fsPlain = w => segs(w).map(([t])=>t).join("");
+function fsSave(){ S.fsess = {s:SUR, day:FS.p.day, step:FS.step, i:FS.i, lvl:FS.lvl}; save(); }
+
+/* audio: each verse `reps` times, then the next */
+function fsStop(){ FS.au.pause(); FS.playing = false; FS.q = []; fsUI(); }
+function fsPlay(list, reps, mode, onDone){
+  try { if (PL.el && !PL.el.paused) PL.el.pause(); } catch(e){}
+  FS.q = list.slice(); FS.qi = 0; FS.k = 0; FS.reps = reps; FS.mode = mode; FS.onDone = onDone || null; fsLoad();
+}
+function fsLoad(){
+  const a = FS.q[FS.qi]; if (!a) return;
+  FS.au.src = audioURL(a); FS.au.playbackRate = S.prefs.rate || 1;
+  const pr = FS.au.play(); if (pr && pr.catch) pr.catch(()=>{ FS.playing = false; fsUI(); });
+  FS.playing = true;
+  const nx = FS.q[FS.qi+1]; if (nx){ const pre = new Audio(); pre.preload = "auto"; pre.src = audioURL(nx); }
+  fsUI();
+}
+FS.au.addEventListener("ended", ()=>{
+  FS.k++;
+  if (FS.mode==="repeat"){ logAdd("reps", 1); save(); }
+  if (FS.k < FS.reps){ fsLoad(); return; }
+  if (FS.qi < FS.q.length-1){ FS.qi++; FS.k = 0; fsLoad(); return; }
+  FS.playing = false; const cb = FS.onDone; FS.onDone = null; fsUI(); if (cb) cb();
+});
+FS.au.addEventListener("error", ()=>{ FS.playing = false; fsUI(); toast("تعذّر تحميل التلاوة. تحقّق من الاتصال أو حمّل تلاوة السورة"); });
+FS.au.addEventListener("timeupdate", ()=>{ const t = FS.au.currentTime; if (FS.lastT!==null && t>FS.lastT && t-FS.lastT<2){ FS.buf += t-FS.lastT; if (FS.buf>=15){ logAdd("listen", Math.round(FS.buf)); FS.buf = 0; save(); } } FS.lastT = t; });
+FS.au.addEventListener("pause", ()=>{ FS.lastT = null; if (FS.buf>=1){ logAdd("listen", Math.round(FS.buf)); FS.buf = 0; save(); } });
+
+/* words for the test step */
+function fsWord(a, wi, w){
+  if (isMark(w)) return `<span class="w mk">${w}</span>`;
+  const key = a+":"+wi, seen = FS.seen.has(key);
+  let hid = false;
+  if (FS.lvl==="fade") hid = hash(a,wi) < .5;
+  else if (FS.lvl==="first" || FS.lvl==="hide") hid = true;
+  if (!hid || seen) return `<span class="w${seen?" peek":""}" data-a="${a}" data-i="${wi}">${fsPlain(w)}</span>`;
+  if (FS.lvl==="first"){ const t = fsPlain(w), m = t.match(/^.[ً-ٰٟۖ-ۭ]*/); return `<span class="w fl" data-a="${a}" data-i="${wi}"><b>${m?m[0]:""}</b>ـــ</span>`; }
+  return `<span class="w h" data-a="${a}" data-i="${wi}">${fsPlain(w)}</span>`;
+}
+const fsAya = a => `<span class="fs-am">${AR(a)}</span>`;
+
+function fsBody(){
+  const p = FS.p, vs = fsVerses(p), st = FS.steps[FS.step];
+  if (st==="listen") return `<p class="fs-hint">استمع إلى الورد كاملاً وتابع بعينك. الآية التي تُتلى تظهر بلون مختلف.</p>
+    <div class="qtext fs-q" style="--qsize:${S.prefs.size}rem">${vs.map(a=>`<span class="fs-v" data-v="${a}">${verseHTML(SUR,a).replace(/<span class="am">[^<]*<\/span>/, fsAya(a))}</span>`).join(" ")}</div>`;
+  if (st==="repeat"){ const a = vs[FS.i], weak = isWeak(a);
+    return `<p class="fs-hint">الآية ${AR(FS.i+1)} من ${AR(vs.length)}. ردّدها مع القارئ حتى تمتلئ الحلقة، ثم اقرأها وحدك.</p>
+    <div class="fs-card"><div class="qtext fs-q one" style="--qsize:${Math.max(S.prefs.size,1.7)}rem">${verseHTML(SUR,a).replace(/<span class="am">[^<]*<\/span>/, fsAya(a))}</div>
+      <button class="fs-weak ${weak?"on":""}" id="fsWeak">${ic("target")}${weak?"معلَّمة للتثبيت":"علّمها للتثبيت"}</button></div>`; }
+  if (st==="test") return `<div class="fs-seg" role="tablist">${FS_LVLS.map(([k,n])=>`<button class="${FS.lvl===k?"on":""}" data-lvl="${k}">${n}</button>`).join("")}</div>
+    <p class="fs-hint">اقرأ من حفظك. المس الكلمة المخفية لتكشفها، والكلمة التي تكشفها تعني أنك احتجت مساعدة فيها.</p>
+    <div class="qtext fs-q fs-t" style="--qsize:${S.prefs.size}rem">${vs.map(a=>V[a-1].w.map((w,wi)=>fsWord(a,wi,w)).join(" ")+" "+fsAya(a)).join(" ")}</div>`;
+  // review
+  const rv = p.type==="new" ? reviewsFor(p) : [], f = typeof farToday==="function" ? farToday() : null;
+  return `<p class="fs-hint">${rv.length || (f && !f.done) ? "استمع إلى كل ورد قديم واقرأه من حفظك، ثم علّمه." : "لا مراجعة مقرّرة اليوم. أحسنت!"}</p>
+    <div class="fs-rv">${rv.map(r=>{ const q = NEWS[r.n], on = FS.rv.has(r.n); return `<div class="fs-r ${on?"on":""}">
+      <button class="fs-rp" data-rvp="${r.n}" aria-label="استمع">${ic("play")}</button>
+      <span><b>${portionLabel(q)}</b><small>${r.why}</small></span>
+      <button class="fs-rc" data-rvc="${r.n}" aria-label="راجعته">${ic("check")}</button></div>`; }).join("")}
+    ${f && !f.done ? `<div class="fs-r far"><span class="fs-rp">${ic("repeat")}</span><span><b>المراجعة البعيدة</b><small>${[...new Set(f.pick.map(u=>u.name))].join("، ")} · ${AR(f.pick.length)} ${f.pick.length>2&&f.pick.length<11?"أوراد":"ورد"}</small></span><button class="fs-rc" id="fsFar" aria-label="افتح">${ic("next")}</button></div>` : ""}</div>`;
+}
+function fsFoot(){
+  const st = FS.steps[FS.step], last = FS.step === FS.steps.length-1, vs = fsVerses(FS.p);
+  const playIc = FS.playing ? ic("pause") : ic("play");
+  const nextLab = last ? "" : `التالي: ${FS_STEPS[FS.steps[FS.step+1]][0]}`;
+  const opts = `<div class="fs-opts"><button class="fs-chip" id="fsRec">${ic("mic")}${reciter().n.split(" ").slice(0,2).join(" ")}</button>
+    <label class="fs-chip">${ic("repeat")}<select id="fsReps" aria-label="عدد التكرار">${[1,3,5,7,10,15,20].map(n=>`<option value="${n}" ${n===S.prefs.rep?"selected":""}>${AR(n)}×</option>`).join("")}</select></label>
+    <label class="fs-chip">${ic("clock")}<select id="fsRate" aria-label="السرعة">${[.75,1,1.25,1.5].map(n=>`<option value="${n}" ${n===(S.prefs.rate||1)?"selected":""}>${AR(String(n))}×</option>`).join("")}</select></label></div>`;
+  if (st==="listen") return `${opts}<div class="fs-ctl"><span></span><button class="fs-play" id="fsPlay" aria-label="تشغيل">${playIc}</button><button class="fs-nx" data-fsnext>${nextLab} ›</button></div>`;
+  if (st==="repeat"){ const reps = Math.max(1, S.prefs.rep), k = FS.mode==="repeat" ? Math.min(FS.k, reps) : 0, full = k >= reps;
+    return `${opts}<div class="fs-ctl">
+      <button class="fs-sec" id="fsAgain">أعِدها</button>
+      <button class="fs-ring ${full?"full":""}" id="fsPlay" style="--p:${Math.round(k/reps*100)}" aria-label="تشغيل التكرار"><span>${FS.playing?ic("pause"):`${AR(k)}<small>/${AR(reps)}</small>`}</span></button>
+      <button class="fs-pri ${full?"pulse":""}" id="fsGot">${FS.i < vs.length-1 ? "حفظتها ›" : "حفظتها، اختبر ›"}</button></div>`; }
+  if (st==="test") return `<div class="fs-ctl"><button class="fs-sec" id="fsShow">أظهر الكل</button><span class="fs-cnt">${FS.seen.size ? `كشفت ${AR(FS.seen.size)}` : ""}</span><button class="fs-pri" data-fsnext>${nextLab} ›</button></div>`;
+  return `<div class="fs-ctl"><button class="fs-done" id="fsFinish">${ic("check")}أنهيت ورد اليوم</button></div>`;
+}
+function fsRender(){
+  let o = $("#fcS");
+  if (!o){ document.body.insertAdjacentHTML("beforeend", `<div id="fcS" class="fs" role="dialog" aria-modal="true" aria-labelledby="fsTitle"></div>`); o = $("#fcS"); }
+  const p = FS.p, vs = fsVerses(p);
+  o.innerHTML = `<header class="fs-h"><button class="fs-x" id="fsClose" aria-label="إغلاق الجلسة">${ic("x")}</button>
+      <div class="fs-tt"><b id="fsTitle">سورة ${DATA.name}</b><small>اليوم ${AR(p.day)} · ${p.type==="new" ? portionLabel(p) : "مراجعة وتثبيت"}</small></div>
+      <div class="fs-sz"><button id="fsSm" aria-label="تصغير الخط">ا−</button><button id="fsLg" aria-label="تكبير الخط">ا+</button></div></header>
+    <nav class="fs-steps">${FS.steps.map((s,i)=>`<button class="${i<FS.step?"done":i===FS.step?"now":""}" data-fsgo="${i}">${i<FS.step?ic("check"):ic(FS_STEPS[s][1])}<span>${FS_STEPS[s][0]}</span></button>`).join("")}</nav>
+    <main class="fs-b" id="fsB">${fsBody()}</main>
+    <footer class="fs-f" id="fsF">${fsFoot()}</footer>`;
+  document.body.classList.add("fs-open");
+  fsBind(); fsMark();
+}
+function fsUI(){ const f = $("#fsF"); if (!f) return; f.innerHTML = fsFoot(); fsBindFoot(); fsMark(); }
+function fsMark(){
+  document.querySelectorAll("#fcS .fs-v.on").forEach(e=>e.classList.remove("on"));
+  if (FS.steps[FS.step]!=="listen" || !FS.playing) return;
+  const el = document.querySelector(`#fcS .fs-v[data-v="${FS.q[FS.qi]}"]`);
+  if (el){ el.classList.add("on"); const r = el.getBoundingClientRect(), b = $("#fsB").getBoundingClientRect(); if (r.top < b.top+20 || r.bottom > b.bottom-20) el.scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+function fsGo(i){ fsStop(); FS.step = Math.max(0, Math.min(FS.steps.length-1, i)); if (FS.steps[FS.step]==="repeat") FS.k = 0; fsSave(); fsRender(); $("#fsB").scrollTop = 0; }
+function fsRepeatNow(){ const a = fsVerses(FS.p)[FS.i]; fsPlay([a], Math.max(1, S.prefs.rep), "repeat", ()=>{ fsPop(); }); }
+function fsPop(){ const r = document.querySelector("#fcS .fs-ring"); if (r){ r.classList.remove("pop"); void r.offsetWidth; r.classList.add("pop"); } buzz(); }
+function fsBindFoot(){
+  const o = $("#fcS"), st = FS.steps[FS.step], vs = fsVerses(FS.p);
+  o.querySelectorAll("[data-fsnext]").forEach(b=>b.onclick = ()=>{ buzz(); fsGo(FS.step+1); });
+  const pl = $("#fsPlay");
+  if (pl) pl.onclick = ()=>{ buzz();
+    if (FS.playing){ FS.au.pause(); FS.playing = false; fsUI(); return; }
+    if (FS.q.length && FS.au.src && FS.au.currentTime > 0 && !FS.au.ended){ const pr = FS.au.play(); if (pr && pr.catch) pr.catch(()=>{}); FS.playing = true; fsUI(); return; }
+    if (st==="listen") fsPlay(vs, 1, "listen"); else fsRepeatNow();
+  };
+  const ag = $("#fsAgain"); if (ag) ag.onclick = ()=>{ buzz(); fsRepeatNow(); };
+  const got = $("#fsGot"); if (got) got.onclick = ()=>{ buzz(); fsStop();
+    if (FS.i < vs.length-1){ FS.i++; FS.k = 0; FS.mode = ""; fsSave(); fsRender(); const c = document.querySelector("#fcS .fs-card"); if (c) c.classList.add("in"); fsRepeatNow(); }
+    else { FS.i = 0; fsGo(FS.step+1); } };
+  const sh = $("#fsShow"); if (sh) sh.onclick = ()=>{ vs.forEach(a=>V[a-1].w.forEach((w,wi)=>{ if (!isMark(w)) FS.seen.add(a+":"+wi); })); fsRender(); };
+  const rc = $("#fsRec"); if (rc) rc.onclick = ()=>{ fsStop(); openReciters(()=>{ closeSheet(); fsRender(); }); };
+  const rp = $("#fsReps"); if (rp) rp.onchange = ()=>{ S.prefs.rep = +rp.value; save(); if (FS.mode==="repeat") FS.reps = S.prefs.rep; fsUI(); };
+  const rt = $("#fsRate"); if (rt) rt.onchange = ()=>{ S.prefs.rate = +rt.value; FS.au.playbackRate = S.prefs.rate; save(); };
+  const fin = $("#fsFinish"); if (fin) fin.onclick = fsFinish;
+}
+function fsBind(){
+  const o = $("#fcS"), vs = fsVerses(FS.p);
+  $("#fsClose").onclick = fsClose;
+  $("#fsSm").onclick = ()=>{ S.prefs.size = Math.max(1.1, +(S.prefs.size - .15).toFixed(2)); save(); fsRender(); };
+  $("#fsLg").onclick = ()=>{ S.prefs.size = Math.min(3.2, +(S.prefs.size + .15).toFixed(2)); save(); fsRender(); };
+  o.querySelectorAll("[data-fsgo]").forEach(b=>b.onclick = ()=>{ buzz(); fsGo(+b.dataset.fsgo); });
+  o.querySelectorAll("[data-lvl]").forEach(b=>b.onclick = ()=>{ buzz(); FS.lvl = b.dataset.lvl; FS.seen = new Set(); fsSave(); fsRender(); });
+  const wk = $("#fsWeak"); if (wk) wk.onclick = ()=>{ buzz(); toggleWeak(vs[FS.i]); fsRender(); };
+  const t = o.querySelector(".fs-t");
+  if (t) t.onclick = e=>{ const w = e.target.closest(".w.h,.w.fl"); if (!w) return; FS.seen.add(w.dataset.a+":"+w.dataset.i); w.outerHTML = `<span class="w peek" data-a="${w.dataset.a}" data-i="${w.dataset.i}">${fsPlain(V[+w.dataset.a-1].w[+w.dataset.i])}</span>`; fsUI(); };
+  o.querySelectorAll("[data-rvp]").forEach(b=>b.onclick = ()=>{ buzz(); const q = NEWS[+b.dataset.rvp]; fsPlay(q.verses, 1, "review"); });
+  o.querySelectorAll("[data-rvc]").forEach(b=>b.onclick = ()=>{ buzz(); const n = +b.dataset.rvc; if (FS.rv.has(n)) FS.rv.delete(n); else FS.rv.add(n); b.closest(".fs-r").classList.toggle("on"); });
+  const fr = $("#fsFar"); if (fr) fr.onclick = ()=>{ fsClose(); viewDay = FS.p.day; setTab("today"); setTimeout(()=>{ const x = $("#farBox"); if (x) x.scrollIntoView({behavior:"smooth", block:"start"}); }, 150); };
+  fsBindFoot();
+}
+function fsKeys(e){
+  if (!$("#fcS") || $("#sheet") && !$("#sheet").hidden) return;
+  if (e.key==="Escape") fsClose();
+  else if (e.key===" " && !/SELECT|BUTTON/.test(document.activeElement.nodeName)){ e.preventDefault(); const b = $("#fsPlay"); if (b) b.click(); }
+}
+function openSession(start){
+  if (!S.start){ S.start = todayStr(); save(); }
+  const day = currentDay(), p = PLAN[day-1]; if (!p) return setTab("today");
+  viewDay = day;
+  FS.p = p; FS.steps = p.type==="new" ? ["listen","repeat","test","review"] : ["listen","test","review"];
+  const r = S.fsess && S.fsess.s===SUR && S.fsess.day===day ? S.fsess : null;
+  FS.step = start ? Math.max(0, FS.steps.indexOf(start)) : r ? Math.min(r.step, FS.steps.length-1) : 0;
+  FS.i = r && !start ? Math.min(r.i||0, fsVerses(p).length-1) : 0; FS.lvl = (r && r.lvl) || FS.lvl;
+  FS.k = 0; FS.mode = ""; FS.seen = new Set(); FS.rv = new Set();
+  fsSave(); fsRender();
+  document.addEventListener("keydown", fsKeys);
+}
+function fsClose(){
+  fsStop(); const o = $("#fcS"); if (o) o.remove(); document.body.classList.remove("fs-open");
+  document.removeEventListener("keydown", fsKeys); render();
+}
+function fsFinish(){
+  const p = FS.p, last = p.day === PLAN.length; buzz();
+  fsStop(); const o = $("#fcS"); if (o) o.remove(); document.body.classList.remove("fs-open"); document.removeEventListener("keydown", fsKeys);
+  S.fsess = null;
+  if (!S.done[p.day]){ viewDay = p.day; setTab("today"); const db = $("#doneBtn"); if (db) db.click(); }
+  setTab("hifz"); fsCelebrate(last ? `أتممت سورة ${DATA.name}!` : "أحسنت! أنهيت ورد اليوم", last);
+}
+function fsCelebrate(msg, big){
+  const cols = ["#e2bf6a","#0f6b5c","#2fb59a","#ff7a59","#3a5cc8"], n = big ? 70 : 28;
+  const d = document.createElement("div"); d.className = "fs-party" + (big ? " big" : ""); d.setAttribute("aria-hidden","true");
+  d.innerHTML = Array.from({length:n}, (_,i)=>`<i style="--x:${(i*37)%100}vw;--d:${(i%7)*.08}s;--r:${i*47}deg;background:${cols[i%cols.length]}"></i>`).join("") + `<b>${esc(msg)}</b>`;
+  document.body.appendChild(d); setTimeout(()=>d.remove(), big ? 3600 : 2400);
+}
+// the big button and the three tiles open the session
+fcGo = function(where){
+  if (where==="far"){ if (!S.start){ S.start = todayStr(); save(); } viewDay = currentDay(); setTab("today"); setTimeout(()=>{ const x = $("#farBox"); if (x) x.scrollIntoView({behavior:"smooth", block:"start"}); }, 150); return; }
+  openSession(where==="near" ? "review" : where==="new" ? "repeat" : "");
+};
+// today's page gets a way into the session too
+const _rtFs = renderToday;
+renderToday = function(){ _rtFs.apply(this, arguments);
+  const w = $("#view .wrap"); if (!w || !S.start || viewDay!==currentDay()) return;
+  w.insertAdjacentHTML("afterbegin", `<button class="fc-go fs-entry" id="fsEntry">${ic("play")}<span>${S.done[viewDay] ? "راجع الورد في جلسة موجّهة" : "ابدأ الجلسة الموجّهة"}</span></button>`);
+  $("#fsEntry").onclick = ()=>{ buzz(); openSession(); };
+};
+/*<</session>>*/
 /*<<plans>>*/
 /* ----- خطط الحفظ: أكثر من خطة مفتوحة، والتنقّل بينها، وإغلاق خطة وإعادة فتحها ----- */
 function planStarted(n){ const x = S.sur[n]; return !!(x && (x.start || Object.keys(x.done||{}).length)); }

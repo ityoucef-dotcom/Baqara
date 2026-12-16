@@ -16,14 +16,24 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
     ok(nav === 4, `top-level buttons: 3 + «المزيد» (${nav})`);
     ok(await p.evaluate(() => !!document.querySelector('#fcGo')), 'big start button is there');
     await p.click('#fcGo'); await p.waitForTimeout(800);
-    ok(await p.evaluate(() => location.hash === '#today' && !!JSON.parse(localStorage.getItem('baqarah30')).start), 'one tap starts the plan and opens today\'s portion');
+    ok(await p.evaluate(() => !!document.querySelector('#fcS') && !!JSON.parse(localStorage.getItem('baqarah30')).start), 'one tap starts the plan and opens the guided session');
+    ok(await p.evaluate(() => [...document.querySelectorAll('.fs-steps button')].map(b => b.innerText.trim()).join(',')) === 'استمع,كرّر,اختبر,راجع', 'session steps: listen, repeat, test, review');
+    await p.click('[data-fsnext]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !!document.querySelector('.fs-ring') && !!document.querySelector('#fsReps') && !!document.querySelector('#fsRate')), 'repeat step: ring, repeat count and speed');
+    await p.click('[data-fsgo="2"]'); await p.waitForTimeout(300);
+    for (const [lv, sel] of [['first', '.fs-t .w.fl'], ['hide', '.fs-t .w.h'], ['fade', '.fs-t .w.h']]) { await p.click(`[data-lvl="${lv}"]`); await p.waitForTimeout(150);
+      ok(await p.evaluate(s => document.querySelectorAll(s).length > 0, sel), `test level ${lv} hides words`); }
+    await p.click('.fs-t .w.h'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => document.querySelectorAll('.fs-t .w.peek').length === 1), 'tapping a hidden word reveals it');
+    await p.click('[data-fsgo="3"]'); await p.waitForTimeout(300); await p.click('#fsFinish'); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => !document.querySelector('#fcS') && !!document.querySelector('.fs-party') && Object.keys(JSON.parse(localStorage.getItem('baqarah30')).sur[2].done).length === 1), 'finishing marks the day done and celebrates');
     // progress saved by an older version must survive
     await p.evaluate(([d3, d2, d1]) => { const s = JSON.parse(localStorage.getItem('baqarah30'));
       s.start = d3; s.done = {1: d3, 2: d2, 3: d1}; s.sur[2].start = d3; s.sur[2].done = {1: d3, 2: d2, 3: d1}; localStorage.setItem('baqarah30', JSON.stringify(s)); }, [day(3), day(2), day(1)]);
     await p.goto('about:blank'); await p.goto(BASE); await p.waitForTimeout(1500);
     const r = await p.evaluate(() => ({done: Object.keys(JSON.parse(localStorage.getItem('baqarah30')).done).length, txt: document.querySelector('.fc').innerText}));
     ok(r.done === 3, 'old finished days are kept');
-    ok(/٣ أيام متتالية/.test(r.txt), 'streak shows 3 days');
+    ok(/٣ أيام بلا انقطاع/.test(r.txt), 'streak shows 3 days');
     ok(/اليوم ٤/.test(r.txt), 'today is day 4');
     ok(await p.evaluate(() => { const n = +document.querySelector('[data-fc="near"] b').textContent.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); return n >= 1; }), 'near review count shows');
     if (name === 'phone') { await p.click('#bnMore'); await p.waitForTimeout(400);

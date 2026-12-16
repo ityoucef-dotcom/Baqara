@@ -1,5 +1,5 @@
 /* offline cache for the Baqarah companion: app shell precached, recitations cached on demand or by "download all" */
-const SHELL = "shell-02cb8e55", AUDIO = "audio-v1", LIB = "lib-v1";
+const SHELL = "shell-d521747a", AUDIO = "audio-v1", LIB = "lib-v1";
 const QURAN = "data/quran-9894c6d4.js"; // Quran text, kept apart from the page so updates stay small
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "adhan/madinah.mp3"];
 
@@ -48,7 +48,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   // library books and hadith collections: kept once downloaded (page asks via the "lib-v1" cache too)
-  if (/\/data\/(library|hadith)\//.test(url.pathname) || /\/data\/quran-[0-9a-f]+\.js$/.test(url.pathname)){
+  if (/\/data\/(library|hadith|riwayat)\//.test(url.pathname) || /\/data\/quran-[0-9a-f]+\.js$/.test(url.pathname)){
     e.respondWith(caches.open(LIB).then(async c => (await c.match(url.pathname, {ignoreSearch:true})) || fetch(req).then(r => { if (r.ok) c.put(url.pathname, r.clone()); return r; })));
     return;
   }

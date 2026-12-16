@@ -32,6 +32,7 @@
 
 ## للمطورين
 
+- نصوص الروايات الأخرى (ورش، قالون، الدوري، السوسي، شعبة، البزي، قنبل) وخطوطها من مجمع الملك فهد في `data/riwayat/`، وتُبنى بـ `tools/build_riwayat.py`.
 - الموقع في `index.html` (يعمل بلا خادم وبلا إطار عمل)، ونص القرآن الموثّق في `data/quran-*.js` (ملف مستقل يُحفظ مرة واحدة)، و`sw.js` للعمل بدون إنترنت.
 - الإضافات الجديدة في `src/NAME.js` و`src/NAME.css`، وتُدمج بالأمر:
   `python3 tools/inject.py index.html muhasaba islamic android`

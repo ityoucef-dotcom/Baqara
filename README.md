@@ -35,7 +35,7 @@
 - نصوص الروايات الأخرى (ورش، قالون، الدوري، السوسي، شعبة، البزي، قنبل) وخطوطها من مجمع الملك فهد في `data/riwayat/`، وتُبنى بـ `tools/build_riwayat.py`.
 - الموقع في `index.html` (يعمل بلا خادم وبلا إطار عمل)، ونص القرآن الموثّق في `data/quran-*.js` (ملف مستقل يُحفظ مرة واحدة)، و`sw.js` للعمل بدون إنترنت.
 - الإضافات الجديدة في `src/NAME.js` و`src/NAME.css`، وتُدمج بالأمر:
-  `python3 tools/inject.py index.html muhasaba islamic android reciters qibla library car adkaudio adhkar2 colors videos update riwayat security order plans session focus layout`
+  `python3 tools/inject.py index.html muhasaba islamic android reciters qibla library car adkaudio adhkar2 colors videos update riwayat security order plans progress session focus layout`
   (كل وحدة تُوضع قبل التي دُمجت قبلها، فالترتيب مهم) ثم يُحدَّث رقم النسخة في `sw.js`.
 - الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` و`node tests/redesign.js` و`node tests/security.js` (تحتاج Playwright).
 - سياسة أمان المحتوى (CSP) تُكتب تلقائياً بعد كل دمج عبر `tools/csp.py`.

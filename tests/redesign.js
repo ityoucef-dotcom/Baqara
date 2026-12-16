@@ -43,6 +43,14 @@ const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.ge
     ok(/٣ أيام بلا انقطاع/.test(r.txt), 'streak shows 3 days');
     ok(/اليوم ٤/.test(r.txt), 'today is day 4');
     ok(await p.evaluate(() => { const n = +document.querySelector('[data-fc="near"] b').textContent.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); return n >= 1; }), 'near review count shows');
+    ok(await p.evaluate(() => /تذكير الحفظ بعد الفجر/.test(document.querySelector('#fcRem')?.innerText || '')), 'after-Fajr reminder line on «اليوم»');
+    await p.click('#fcRem'); await p.waitForTimeout(300); await p.click('[data-hz="60"]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('baqarah30')).pr.remHifz === 60), 'reminder time can be changed');
+    await p.goto('about:blank'); await p.goto(BASE + '#stats'); await p.waitForTimeout(1500);
+    const g = await p.evaluate(() => ({juz: document.querySelectorAll('.pg-j').length, sur: document.querySelectorAll('.pg-r').length, txt: document.querySelector('.pg')?.innerText || ''}));
+    ok(g.juz === 30 && g.sur >= 1, `«تقدّمي»: 30 parts and the surahs (${g.juz}, ${g.sur})`);
+    ok(/مواضع أخطائي/.test(g.txt) && /آية محفوظة/.test(g.txt), '«تقدّمي»: memorised verses and mistakes');
+    await p.goto('about:blank'); await p.goto(BASE); await p.waitForTimeout(1200);
     if (name === 'phone') { await p.click('#bnMore'); await p.waitForTimeout(400);
       ok(await p.evaluate(() => ['today','surahs','plan','home'].every(k => document.querySelector(`[data-go3="${k}"]`))), '«المزيد» lists the hifz pages first'); }
     ok(errs.length === 0, 'no script errors ' + errs.join(' | '));

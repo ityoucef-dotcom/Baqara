@@ -26,7 +26,7 @@ function adaPlayURL(url, tok){
   return new Promise(res=>{ if (tok !== AP.tok) return res(); const el = AP.audio; el.onended = el.onerror = ()=>res(); el.src = url; el.play().catch(()=>res()); });
 }
 const adaURL = (s, a) => { const r = RECITERS.find(x=>x.id===ADA().rec) || RECITERS[0], k = String(s).padStart(3,"0") + String(a).padStart(3,"0");
-  return +s===2 && r===RECITERS[0] ? `audio/${k}.mp3` : AUDIO_BASE + r.id + "/" + k + ".mp3"; };
+  return +s===2 && r===RECITERS[0] ? `audio/${k}.mp3` : (r.base || AUDIO_BASE) + r.id + "/" + k + ".mp3"; };
 async function adaItem(x, tok){
   if (x.q){
     if (/بسم الله/.test(x.pre||"")) await adaPlayURL(adaURL(1,1), tok);

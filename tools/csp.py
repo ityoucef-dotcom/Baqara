@@ -19,7 +19,7 @@ policy = "; ".join([
     "script-src 'self' " + " ".join(dict.fromkeys(hashes)),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://i.ytimg.com",
-    "media-src 'self' data: blob: https://raw.githubusercontent.com",
+    "media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com",
     "connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io",
     "frame-src https://www.youtube-nocookie.com",
     "font-src 'self' data:",

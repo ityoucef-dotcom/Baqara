@@ -4,15 +4,15 @@ function openReciters(back){
   const cur = reciter();
   openSheet(`<h2 id="shTitle">اختر القارئ</h2>
     <p class="small muted" style="margin:0 2px 10px">قرّاء متقنون للتجويد، والتلاوة آية آية حتى يعمل التكرار والتسميع. اضغط ${ic("play")} لتسمع الفاتحة.</p>
-    <div class="recl">${RECITERS.map(r=>`<div class="rec ${r===cur?"on":""}">
+    ${[[RECITERS.filter(r=>!r.base), "يمكن تحميل تلاوتهم لتعمل بدون إنترنت"], [RECITERS.filter(r=>r.base), "عبر الإنترنت فقط (من موقع everyayah.com)"]].map(([L, h])=>`<h3 class="small muted rec-g">${h}</h3><div class="recl">${L.map(r=>`<div class="rec ${r===cur?"on":""}">
       <button class="rec-pick" data-rec="${r.id}"><span class="rec-av">${ic(r===cur?"check":"mic")}</span><span><b>${r.n}</b><small>${r.t}${r===RECITERS[0]?" · البقرة مضمّنة في التطبيق":""}</small></span></button>
-      <button class="btn icon rec-play" data-recp="${r.id}" aria-label="استمع إلى ${r.n}">${ic("play")}</button></div>`).join("")}</div>`);
+      <button class="btn icon rec-play" data-recp="${r.id}" aria-label="استمع إلى ${r.n}">${ic("play")}</button></div>`).join("")}</div>`).join("")}`);
   const stopS = ()=>{ if (recSample){ recSample.pause(); recSample = null; } document.querySelectorAll(".rec-play").forEach(b=>b.innerHTML = ic("play")); };
   document.querySelectorAll("[data-recp]").forEach(b=>b.onclick = ()=>{
     const was = b.dataset.playing==="1"; stopS(); document.querySelectorAll("[data-recp]").forEach(x=>x.dataset.playing="");
     if (was) return;
-    recSample = new Audio(AUDIO_BASE + b.dataset.recp + "/001001.mp3"); let i = 1;
-    recSample.onended = ()=>{ if (++i > 4 || !recSample) return stopS(); recSample.src = AUDIO_BASE + b.dataset.recp + "/00100" + i + ".mp3"; recSample.play().catch(()=>{}); };
+    const rb = (RECITERS.find(r=>r.id===b.dataset.recp)||{}).base || AUDIO_BASE; recSample = new Audio(rb + b.dataset.recp + "/001001.mp3"); let i = 1;
+    recSample.onended = ()=>{ if (++i > 4 || !recSample) return stopS(); recSample.src = rb + b.dataset.recp + "/00100" + i + ".mp3"; recSample.play().catch(()=>{}); };
     recSample.play().catch(()=>{ toast("تعذّر التشغيل، تحقّق من الاتصال"); stopS(); });
     b.dataset.playing = "1"; b.innerHTML = ic("pause");
   });

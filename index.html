@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-oWdpBCWtbjGtLOwkcL4KQIhOPMbsXT8CeqTixN5j1ls=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VrAllEiUZo1FaPkM/R/gEmrfLm5iskwB0HqzACyybOg=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-ndCXs9DColG4e+qculk+G/8Vs7ag8y8ARF/xCQX+9dU=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -60,6 +60,7 @@
     const wantToday = !onStats && n < N && !!v.querySelector(".mushaf");
     if (!onStats && !wantToday){ if (old) old.remove(); return; }
     if (old) old.remove();
+    if (sa.stream){ if (onStats) v.insertAdjacentHTML("afterbegin", `<section class="panel" id="pwaCard"><b>التلاوة بدون إنترنت</b><p class="small muted" style="margin:6px 0 0">القارئ الذي اخترته يُسمع عبر الإنترنت فقط. لتحميل التلاوة واستعمالها بدون إنترنت اختر أحد القرّاء الثمانية الأوائل في قائمة القرّاء.</p></section>`); return; }
     v.insertAdjacentHTML(onStats ? "afterbegin" : "beforeend", card(n, sa));
     const b = document.getElementById("pwaDl");
     if (b) b.onclick = () => downloadAll(b, document.getElementById("pwaBar"), document.getElementById("pwaMsg"));
@@ -1205,6 +1206,7 @@ body{ background-image:var(--isl-pat); background-attachment:fixed }
 .rec-av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--accent);flex:none}
 .rec.on .rec-av{background:var(--accent);color:var(--accent-ink)}
 #plSub{cursor:pointer}
+.rec-g{margin:12px 2px 6px}
 /*<</reciters-css>>*/
 /*<<qibla-css>>*/
 .qb{display:grid;justify-items:center;gap:10px;text-align:center}
@@ -2066,10 +2068,28 @@ const RECITERS = [
   {id:"Ghamadi_40kbps", n:"سعد الغامدي", t:"مرتّل", mb:0.6},
 ];
 const AUDIO_BASE = "https://raw.githubusercontent.com/iptvchecker/content-everyayah/main/data/";
+// more reciters streamed straight from everyayah.com (not mirrored, so they cannot be downloaded for offline use)
+const EA_BASE = "https://everyayah.com/data/";
+RECITERS.push(...[
+  ["Alafasy_128kbps", "مشاري راشد العفاسي", "مرتّل", 2],
+  ["Abdurrahmaan_As-Sudais_192kbps", "عبد الرحمن السديس", "مرتّل", 3],
+  ["Saood_ash-Shuraym_128kbps", "سعود الشريم", "مرتّل", 2],
+  ["Yasser_Ad-Dussary_128kbps", "ياسر الدوسري", "مرتّل", 2],
+  ["Muhammad_Ayyoub_128kbps", "محمد أيوب", "مرتّل", 2],
+  ["Abu_Bakr_Ash-Shaatree_128kbps", "أبو بكر الشاطري", "مرتّل", 2],
+  ["Nasser_Alqatami_128kbps", "ناصر القطامي", "مرتّل", 2],
+  ["Hani_Rifai_192kbps", "هاني الرفاعي", "مرتّل", 3],
+  ["Muhammad_Jibreel_128kbps", "محمد جبريل", "مرتّل", 2],
+  ["Fares_Abbad_64kbps", "فارس عبّاد", "مرتّل", 1],
+  ["Mohammad_al_Tablaway_128kbps", "محمد محمود الطبلاوي", "مرتّل", 2],
+  ["Husary_128kbps", "محمود خليل الحصري", "مرتّل", 2],
+  ["Minshawy_Murattal_128kbps", "محمد صديق المنشاوي", "مرتّل", 2],
+  ["Abdul_Basit_Mujawwad_128kbps", "عبد الباسط عبد الصمد", "مجوّد", 2],
+].map(([id,n,t,mb])=>({id, n, t, mb, base:EA_BASE})));
 const reciter = () => RECITERS.find(r=>r.id===(S.prefs&&S.prefs.reciter)) || RECITERS[0];
 const reciterName = () => { const r = reciter(); return `${r.n} (${r.t})`; };
 const audioURL = (a, s=SUR) => { const r = reciter(), k = String(s).padStart(3,"0") + String(a).padStart(3,"0");
-  return s===2 && r===RECITERS[0] ? `audio/${k}.mp3` : AUDIO_BASE + r.id + "/" + k + ".mp3"; };
+  return s===2 && r===RECITERS[0] ? `audio/${k}.mp3` : (r.base || AUDIO_BASE) + r.id + "/" + k + ".mp3"; };
 
 /* ---------- in-page player (Husary, mujawwad) ---------- */
 const PL = {q:[], i:0, left:1, timer:null, label:"", el:new Audio(), waiting:false};
@@ -3628,7 +3648,7 @@ function appAfterRender(){
   document.body.dataset.tab = tab;
   const hs = $("#heroSur"); if (hs) hs.onclick = ()=>setTab("surahs");
   document.querySelectorAll("[data-gotab]").forEach(b=>b.onclick=()=>setTab(b.dataset.gotab));
-  window.APPSUR = {n:SUR, name:DATA.name, count:V.length, get mb(){ return AUDIO_MB[SUR]*reciter().mb; }, url:a=>audioURL(a)};
+  window.APPSUR = {n:SUR, name:DATA.name, count:V.length, get mb(){ return AUDIO_MB[SUR]*reciter().mb; }, url:a=>audioURL(a), get stream(){ return !!reciter().base; }};
   if (tab!=="today" && document.body.classList.contains("reading")) document.body.classList.remove("reading");
   renderAppbar(); renderBnav();
   if (tab==="today") enhanceToday();
@@ -6076,7 +6096,7 @@ function adaPlayURL(url, tok){
   return new Promise(res=>{ if (tok !== AP.tok) return res(); const el = AP.audio; el.onended = el.onerror = ()=>res(); el.src = url; el.play().catch(()=>res()); });
 }
 const adaURL = (s, a) => { const r = RECITERS.find(x=>x.id===ADA().rec) || RECITERS[0], k = String(s).padStart(3,"0") + String(a).padStart(3,"0");
-  return +s===2 && r===RECITERS[0] ? `audio/${k}.mp3` : AUDIO_BASE + r.id + "/" + k + ".mp3"; };
+  return +s===2 && r===RECITERS[0] ? `audio/${k}.mp3` : (r.base || AUDIO_BASE) + r.id + "/" + k + ".mp3"; };
 async function adaItem(x, tok){
   if (x.q){
     if (/بسم الله/.test(x.pre||"")) await adaPlayURL(adaURL(1,1), tok);
@@ -6677,15 +6697,15 @@ function openReciters(back){
   const cur = reciter();
   openSheet(`<h2 id="shTitle">اختر القارئ</h2>
     <p class="small muted" style="margin:0 2px 10px">قرّاء متقنون للتجويد، والتلاوة آية آية حتى يعمل التكرار والتسميع. اضغط ${ic("play")} لتسمع الفاتحة.</p>
-    <div class="recl">${RECITERS.map(r=>`<div class="rec ${r===cur?"on":""}">
+    ${[[RECITERS.filter(r=>!r.base), "يمكن تحميل تلاوتهم لتعمل بدون إنترنت"], [RECITERS.filter(r=>r.base), "عبر الإنترنت فقط (من موقع everyayah.com)"]].map(([L, h])=>`<h3 class="small muted rec-g">${h}</h3><div class="recl">${L.map(r=>`<div class="rec ${r===cur?"on":""}">
       <button class="rec-pick" data-rec="${r.id}"><span class="rec-av">${ic(r===cur?"check":"mic")}</span><span><b>${r.n}</b><small>${r.t}${r===RECITERS[0]?" · البقرة مضمّنة في التطبيق":""}</small></span></button>
-      <button class="btn icon rec-play" data-recp="${r.id}" aria-label="استمع إلى ${r.n}">${ic("play")}</button></div>`).join("")}</div>`);
+      <button class="btn icon rec-play" data-recp="${r.id}" aria-label="استمع إلى ${r.n}">${ic("play")}</button></div>`).join("")}</div>`).join("")}`);
   const stopS = ()=>{ if (recSample){ recSample.pause(); recSample = null; } document.querySelectorAll(".rec-play").forEach(b=>b.innerHTML = ic("play")); };
   document.querySelectorAll("[data-recp]").forEach(b=>b.onclick = ()=>{
     const was = b.dataset.playing==="1"; stopS(); document.querySelectorAll("[data-recp]").forEach(x=>x.dataset.playing="");
     if (was) return;
-    recSample = new Audio(AUDIO_BASE + b.dataset.recp + "/001001.mp3"); let i = 1;
-    recSample.onended = ()=>{ if (++i > 4 || !recSample) return stopS(); recSample.src = AUDIO_BASE + b.dataset.recp + "/00100" + i + ".mp3"; recSample.play().catch(()=>{}); };
+    const rb = (RECITERS.find(r=>r.id===b.dataset.recp)||{}).base || AUDIO_BASE; recSample = new Audio(rb + b.dataset.recp + "/001001.mp3"); let i = 1;
+    recSample.onended = ()=>{ if (++i > 4 || !recSample) return stopS(); recSample.src = rb + b.dataset.recp + "/00100" + i + ".mp3"; recSample.play().catch(()=>{}); };
     recSample.play().catch(()=>{ toast("تعذّر التشغيل، تحقّق من الاتصال"); stopS(); });
     b.dataset.playing = "1"; b.innerHTML = ic("pause");
   });

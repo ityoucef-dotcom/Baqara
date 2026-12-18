@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VrAllEiUZo1FaPkM/R/gEmrfLm5iskwB0HqzACyybOg=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-3rgsB5lr4JfAUpLX2AbkZR4fZumGZzcrsoycCJGULMw=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VrAllEiUZo1FaPkM/R/gEmrfLm5iskwB0HqzACyybOg=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-K60LeQcKAsjTuCZ673T46om0FDq8kDvrD+qW4Ee3NwE=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -1445,6 +1445,15 @@ body.ada-on .wrap{padding-bottom:90px}
 .rqd-v{text-decoration:none;color:inherit;margin:4px 0 10px}
 .rqd-s{display:block}.rqd-s>*{margin-bottom:12px}
 /*<</ruqdurus-css>>*/
+/*<<iqama-css>>*/
+/* الإقامة */
+.pt .iq{font-size:12px;color:var(--muted);white-space:nowrap}
+.pt.next .iq,.pt.cur .iq{color:inherit;opacity:.85}
+.pbig .iq{font-size:.9rem;opacity:.85}
+.iq-f{display:grid;gap:10px;margin-bottom:14px}
+.iq-f label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--raised)}
+.iq-f select{min-height:40px;font:inherit}
+/*<</iqama-css>>*/
 /*<<extras-css>>*/
 /* إضافات: الخطة الذكية، المشاركة، استمع وردّد */
 .ex-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-2px 0 4px}
@@ -5602,6 +5611,38 @@ load = function(obj){ if (obj && typeof obj === "object"){ obj = JSON.parse(JSON
 const _saveSec = save;
 save = function(){ cleanCity(); return _saveSec.apply(this, arguments); };
 /*<</security>>*/
+/*<<iqama>>*/
+/* iqama: minutes after each adhan (editable per prayer), shown under each time and in the next-prayer card */
+const IQ_DEF = {fajr:25, dhuhr:20, asr:20, maghrib:10, isha:20};
+const IQ_P = ["fajr","dhuhr","asr","maghrib","isha"];
+function IQ(){ const p = PP(); if (!p.iq) p.iq = {}; for (const k of IQ_P) if (!(k in p.iq)) p.iq[k] = IQ_DEF[k]; return p.iq; }
+function iqAt(k, t){ const m = IQ()[k]; if (!m || !t[k] || isNaN(t[k])) return null; return new Date(+t[k] + m*60000); }
+const iqFri = (k, d) => k==="dhuhr" && d.getDay()===5;
+function iqSheet(){
+  const q = IQ(), opts = m => [0,5,10,15,20,25,30,35,40,45].map(x=>`<option value="${x}" ${x===m?"selected":""}>${x ? AR(x)+" دقيقة" : "لا تُعرض"}</option>`).join("");
+  openSheet(`<h2 id="shTitle">وقت الإقامة بعد الأذان</h2>
+    <p class="small muted" style="margin:0 2px 10px">اضبطها على مسجدك. يوم الجمعة لا تظهر إقامة للظهر.</p>
+    <div class="iq-f">${IQ_P.map(k=>`<label><span>${PNAMES[k]}</span><select data-iq="${k}">${opts(q[k])}</select></label>`).join("")}</div>
+    <div class="row"><button class="btn primary" data-close>تم</button><button class="btn ghost" id="iqReset">القيم المعتادة</button></div>`);
+  document.querySelectorAll("[data-iq]").forEach(s=>s.onchange = ()=>{ IQ()[s.dataset.iq] = +s.value; save(); if (tab==="prayer") renderPrayer(); });
+  $("#iqReset").onclick = ()=>{ PP().iq = Object.assign({}, IQ_DEF); save(); closeSheet(); if (tab==="prayer") renderPrayer(); iqSheet(); };
+}
+const _rpIq = renderPrayer;
+renderPrayer = function(){
+  _rpIq.apply(this, arguments);
+  const now = new Date(), t = dayTimes(now), rows = document.querySelectorAll("#view .ptimes:not(.wt) .pt");
+  const ks = ["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+  rows.forEach((r,i)=>{ const k = ks[i]; if (!IQ_P.includes(k) || r.querySelector(".iq")) return;
+    if (iqFri(k, now)){ r.insertAdjacentHTML("beforeend", `<small class="iq">صلاة الجمعة</small>`); return; }
+    const at = iqAt(k, t); if (!at) return;
+    r.insertAdjacentHTML("beforeend", `<small class="iq">الإقامة <span class="num">${hm(at)}</span></small>`); });
+  const pb = $("#view .pbig");
+  if (pb && !pb.querySelector(".iq")){ const n = nextPrayer(now), nt = n.at.getDate()===now.getDate() ? t : dayTimes(n.at), at = IQ_P.includes(n.k) && !iqFri(n.k, n.at) ? iqAt(n.k, nt) : null;
+    if (at) pb.insertAdjacentHTML("beforeend", `<span class="iq">الإقامة <span class="num">${hm(at)}</span></span>`); }
+  const row = $("#adhPrev") && $("#adhPrev").parentElement;
+  if (row && !$("#iqBtn")){ row.insertAdjacentHTML("beforeend", `<button class="btn" id="iqBtn">${ic("clock")}وقت الإقامة</button>`); $("#iqBtn").onclick = ()=>{ buzz(); iqSheet(); }; }
+};
+/*<</iqama>>*/
 /*<<ruqdurus>>*/
 /* ----- ruqyah lessons: summaries of Sheikh Khalid al-Habashi's articles on alroqya.com.
    Only hadiths found authentic in data/hadith are quoted, each with its source. ----- */

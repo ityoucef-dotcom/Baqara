@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-JYtOdifg6A2Yq5v7i8U6sBHpye1ubudvFQEKhVv/3eI=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VERwhhS4LIq19HrXSX3Qp3mKFENI3KCHbA2l6fDc8NY=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-oWdpBCWtbjGtLOwkcL4KQIhOPMbsXT8CeqTixN5j1ls=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -1410,6 +1410,25 @@ body.ada-on .wrap{padding-bottom:90px}
 .qtext.riwq,.qtext.riwq .basm{font-family:var(--rf),var(--f-q),serif}
 .qtext.riwq{line-height:2.3}
 /*<</riwayat-css>>*/
+/*<<mqaudio-css>>*/
+/* الاستماع في المصحف */
+.mqr.has-mqa .mq-pg{padding-bottom:96px}
+.mqa{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--card,#fffdf6);border-top:1px solid var(--line,#e6dfcc);box-shadow:0 -6px 20px rgba(0,0,0,.06);z-index:2}
+.mqr{position:fixed}
+.mqa>*{flex:none}
+.mqa-rec{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer;min-height:52px;padding:0}
+.mqa-rec>svg{width:22px;height:22px;opacity:.7;flex:none}
+.mqa-rec span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.mqa-rec b,.mqa-rec small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mqa-rec small{opacity:.7;font-size:13px}
+.mqa-rec i{display:grid;opacity:.5}.mqa-rec i svg{width:16px;height:16px;transform:rotate(90deg)}
+.mqa-c{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#e6dfcc);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;opacity:.6}
+.mqa-c.on{opacity:1;background:var(--c,#0f6b5c);border-color:var(--c,#0f6b5c);color:#fff}.mqa-c svg{width:18px;height:18px}
+.mqa-p{width:60px;height:60px;border-radius:50%;border:0;background:var(--c,#0f6b5c);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(15,107,92,.3)}
+.mqa-p svg{width:26px;height:26px}
+.mqr .v.mqa-on{background:rgba(226,191,106,.28);border-radius:8px;box-shadow:0 0 0 3px rgba(226,191,106,.28)}
+/*<</mqaudio-css>>*/
 /*<<extras-css>>*/
 /* إضافات: الخطة الذكية، المشاركة، استمع وردّد */
 .ex-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-2px 0 4px}
@@ -5549,6 +5568,84 @@ load = function(obj){ if (obj && typeof obj === "object"){ obj = JSON.parse(JSON
 const _saveSec = save;
 save = function(){ cleanCity(); return _saveSec.apply(this, arguments); };
 /*<</security>>*/
+/*<<mqaudio>>*/
+/* listen in the mushaf: verse by verse with the chosen reciter, the page turns by itself */
+const MQA = {au:new Audio(), s:0, a:0, on:false, basm:false};
+const mqaUrl = (s, a) => audioURL(a, s);
+function mqaStopOthers(){ try { if (PL.el && !PL.el.paused) PL.el.pause(); } catch(e){} try { if (typeof FS!=="undefined" && FS.au && !FS.au.paused) FS.au.pause(); } catch(e){} }
+function mqaStart(){
+  const box = $("#mqPg"); if (!box) return;
+  const sel = box.querySelector(".v.sel[data-sa]") || box.querySelector(".v.mqa-on[data-sa]") || box.querySelector(".v[data-sa]");
+  if (!sel) return;
+  const [s, a] = sel.dataset.sa.split(":").map(Number);
+  mqaStopOthers(); MQA.s = s; MQA.a = a; MQA.on = true; mqaLoad(a===1 && s!==1 && s!==9);
+}
+function mqaLoad(basm){
+  MQA.basm = !!basm;
+  MQA.au.src = basm ? mqaUrl(1, 1) : mqaUrl(MQA.s, MQA.a); MQA.au.playbackRate = S.prefs.rate || 1;
+  const p = MQA.au.play(); if (p && p.catch) p.catch(()=>{ MQA.on = false; mqaUI(); toast("تعذّر التشغيل، تحقّق من الاتصال"); });
+  mqaFollow(); mqaUI(); mqaMeta();
+  const nx = mqaNext(); if (nx){ const pre = new Audio(); pre.preload = "auto"; pre.src = mqaUrl(nx[0], nx[1]); }
+}
+function mqaNext(){ const v = QALL.surahs[MQA.s].verses; return MQA.a < v.length ? [MQA.s, MQA.a+1] : (S.prefs.mqaCont && MQA.s < 114 ? [MQA.s+1, 1] : null); }
+MQA.au.addEventListener("ended", ()=>{
+  if (!MQA.on) return;
+  if (MQA.basm){ mqaLoad(false); return; }
+  const nx = mqaNext();
+  if (!nx){ MQA.on = false; mqaUI(); toast(`تمّت سورة ${QALL.surahs[MQA.s].name}`); return; }
+  [MQA.s, MQA.a] = nx; mqaLoad(MQA.a===1 && MQA.s!==9);
+});
+function mqaToggle(){ buzz();
+  if (MQA.on){ MQA.au.pause(); MQA.on = false; mqaUI(); return; }
+  const box = $("#mqPg"), sel = box && box.querySelector(".v.sel[data-sa]");
+  if (MQA.s && MQA.au.src && MQA.au.currentTime > 0 && !MQA.au.ended && !(sel && sel.dataset.sa !== MQA.s+":"+MQA.a)){
+    mqaStopOthers(); MQA.on = true; const p = MQA.au.play(); if (p && p.catch) p.catch(()=>{}); mqaUI(); return; }
+  mqaStart();
+}
+function mqaHalt(){ MQA.au.pause(); MQA.on = false; MQA.s = 0; }
+// keep the verse being read on screen: turn the page when it moves on
+function mqaFollow(){
+  const box = $("#mqPg"); if (!box) return;
+  const pg = QALL.surahs[MQA.s].verses[MQA.a-1].p;
+  if (S.mq && S.mq.p !== pg){ const nb = $("#mqNext"), pb = $("#mqPrev"); const d = pg - S.mq.p;
+    if (d === 1 && nb) nb.click(); else if (d === -1 && pb) pb.click(); else { const ov = box.closest(".mqr"); if (ov){ ov.remove(); mqaHook = true; openMushafAt(pg); } } }
+  const b2 = $("#mqPg"); if (!b2) return;
+  b2.querySelectorAll(".v.mqa-on").forEach(x=>x.classList.remove("mqa-on"));
+  const v = b2.querySelector(`.v[data-sa="${MQA.s}:${MQA.a}"]`);
+  if (v){ v.classList.add("mqa-on"); const r = v.getBoundingClientRect(), br = b2.getBoundingClientRect(); if (r.top < br.top+40 || r.bottom > br.bottom-90) v.scrollIntoView({block:"center", behavior:"smooth"}); }
+}
+let mqaHook = false;
+function mqaUI(){
+  const bar = $("#mqaBar"); if (!bar) return;
+  const r = reciter(), cur = MQA.s ? `سورة ${QALL.surahs[MQA.s].name} · الآية ${AR(MQA.a)}` : "اضغط آية لتبدأ منها، أو ابدأ من أول الصفحة";
+  bar.innerHTML = `<button class="mqa-rec" id="mqaRec" aria-label="اختر القارئ">${ic("mic")}<span><b>${r.n}</b><small>${cur}</small></span><i>${ic("next")}</i></button>
+    <button class="mqa-c ${S.prefs.mqaCont?"on":""}" id="mqaCont" aria-pressed="${!!S.prefs.mqaCont}" title="أكمل إلى السورة التالية">${ic("repeat")}</button>
+    <button class="mqa-p" id="mqaPlay" aria-label="${MQA.on?"إيقاف":"استمع"}">${MQA.on ? ic("pause") : ic("play")}</button>`;
+  $("#mqaPlay").onclick = mqaToggle;
+  $("#mqaCont").onclick = ()=>{ buzz(); S.prefs.mqaCont = !S.prefs.mqaCont; save(); mqaUI(); toast(S.prefs.mqaCont ? "يكمل التلاوة إلى السورة التالية" : "يتوقف عند نهاية السورة"); };
+  $("#mqaRec").onclick = ()=>{ const was = MQA.on; if (was){ MQA.au.pause(); MQA.on = false; }
+    openReciters(()=>{ closeSheet(); mqaUI(); if (was && MQA.s){ MQA.on = true; mqaLoad(MQA.basm); } }); };
+}
+function mqaMeta(){ try { if (!("mediaSession" in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({title:`سورة ${QALL.surahs[MQA.s].name} · ${AR(MQA.a)}`, artist:reciter().n, album:"المصحف", artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+  navigator.mediaSession.setActionHandler("play", ()=>{ if (!MQA.on) mqaToggle(); });
+  navigator.mediaSession.setActionHandler("pause", ()=>{ if (MQA.on) mqaToggle(); });
+  navigator.mediaSession.setActionHandler("nexttrack", ()=>{ const nx = mqaNext(); if (nx){ [MQA.s, MQA.a] = nx; MQA.on = true; mqaLoad(false); } });
+  navigator.mediaSession.setActionHandler("previoustrack", ()=>{ if (MQA.a > 1){ MQA.a--; MQA.on = true; mqaLoad(false); } });
+} catch(e){} }
+
+const _omqA = openMushafAt;
+openMushafAt = function(pg, sa){
+  const keep = mqaHook; mqaHook = false;
+  if (!keep) mqaHalt();
+  _omqA(pg, sa);
+  const ov = [...document.querySelectorAll(".mqr")].pop(); if (!ov) return;
+  ov.insertAdjacentHTML("beforeend", `<div class="mqa" id="mqaBar"></div>`);
+  ov.classList.add("has-mqa");
+  const x = ov.querySelector("#mqX"); if (x) x.addEventListener("click", mqaHalt);
+  mqaUI(); if (keep) mqaFollow();
+};
+/*<</mqaudio>>*/
 /*<<riwayat>>*/
 /* ----- المصحف بروايات مختلفة: نصوص مجمع الملك فهد (KFGQPC) وخطوطها، تُحمَّل عند أول فتح وتبقى بدون إنترنت ----- */
 const RIWAYAT = [["hafs","حفص","عن عاصم"],["warsh","ورش","عن نافع"],["qaloon","قالون","عن نافع"],["doori","الدوري","عن أبي عمرو"],

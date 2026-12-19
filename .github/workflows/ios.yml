@@ -50,7 +50,7 @@ jobs:
         working-directory: app/ios/App
         run: |
           xcrun simctl list runtimes | grep -i watch || { echo "no watchOS simulator runtime on this runner"; exit 0; }
-          DT=$(xcrun simctl list devicetypes | grep -i "Apple Watch" | grep -iE "Series|Ultra" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+          DT=$(xcrun simctl list devicetypes | grep -i "Apple Watch" | grep -E "Series (9|1[0-9]) \(4[2-6]mm\)" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
           RT=$(xcrun simctl list runtimes | grep -i watchos | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
           echo "$DT / $RT"
           UDID=$(xcrun simctl create shot "$DT" "$RT")

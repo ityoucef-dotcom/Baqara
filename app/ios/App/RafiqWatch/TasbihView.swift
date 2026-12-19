@@ -36,11 +36,6 @@ struct TasbihView: View {
                 }
             }
             .buttonStyle(.plain)
-            .focusable()
-            .digitalCrownRotation($crown, from: -1e9, through: 1e9, by: 1, sensitivity: .low, isContinuous: true)
-            .onChange(of: crown) { old, new in
-                if Int(new) > Int(old) { tap() }
-            }
 
             HStack {
                 Button {
@@ -57,6 +52,12 @@ struct TasbihView: View {
                 }
             }
             .controlSize(.mini)
+        }
+        .focusable(true)
+        .digitalCrownRotation($crown, from: 0, through: 1_000_000, by: 1, sensitivity: .low,
+                              isContinuous: false, isHapticFeedbackEnabled: false)
+        .onChange(of: crown) { old, new in
+            if Int(new) > Int(old) { tap() }
         }
         .navigationTitle("السبحة")
     }

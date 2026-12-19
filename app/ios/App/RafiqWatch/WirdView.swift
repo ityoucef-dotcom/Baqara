@@ -33,7 +33,7 @@ struct WirdView: View {
                                     .font(.body)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
-                                Text("﴿" + (Int(v[0]).map(RafiqStore.num) ?? v[0]) + "﴾")
+                                Text("الآية " + (Int(v[0]).map(RafiqStore.num) ?? v[0]))
                                     .font(.caption2)
                                     .foregroundStyle(Theme.gold)
                             }
@@ -43,6 +43,8 @@ struct WirdView: View {
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 4)
             }
             .navigationTitle("الورد")
         } else {

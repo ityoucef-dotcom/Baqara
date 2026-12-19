@@ -49,7 +49,7 @@ enum RafiqStore {
     static let key = "rafiq.payload"
     static let keys = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"]
     static let names = ["fajr": "الفجر", "sunrise": "الشروق", "dhuhr": "الظهر", "asr": "العصر", "maghrib": "المغرب", "isha": "العشاء"]
-    static let ar = Locale(identifier: "ar")
+    static let ar = Locale(identifier: "ar_SA@numbers=arab")
 
     static var defaults: UserDefaults { UserDefaults(suiteName: group) ?? .standard }
 
@@ -97,12 +97,18 @@ enum RafiqStore {
         let f = DateFormatter()
         f.locale = ar
         f.dateFormat = "HH:mm"
-        return f.string(from: d)
+        return digits(f.string(from: d))
+    }
+
+    /// Arabic-Indic digits, as the app shows them
+    static func digits(_ s: String) -> String {
+        let d = Array("٠١٢٣٤٥٦٧٨٩")
+        return String(s.map { c in c.isASCII && c.isNumber ? d[Int(String(c))!] : c })
     }
 
     static func num(_ n: Int) -> String {
         let f = NumberFormatter()
         f.locale = ar
-        return f.string(from: NSNumber(value: n)) ?? String(n)
+        return digits(f.string(from: NSNumber(value: n)) ?? String(n))
     }
 }

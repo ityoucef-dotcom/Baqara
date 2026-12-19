@@ -86,6 +86,6 @@ struct NeedPhone: View {
 }
 
 enum Theme {
-    static let emerald = Color(red: 0.05, green: 0.42, blue: 0.33)
+    static let emerald = Color(red: 0.30, green: 0.78, blue: 0.62)
     static let gold = Color(red: 0.85, green: 0.69, blue: 0.36)
 }

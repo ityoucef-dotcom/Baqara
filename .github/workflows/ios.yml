@@ -68,6 +68,7 @@ jobs:
             xcrun simctl io "$UDID" screenshot shots/watch-$i.png
           done
           ls -l shots
+          find ~/Library/Logs/DiagnosticReports -name "RafiqWatch*" -newer ../watch-sample.json 2>/dev/null | head -2 | xargs -I{} sh -c 'echo "== {}"; head -c 6000 "{}"' || true
           # also print them into the log (base64), so they can be read where artifact downloads are blocked
           for i in 0 1 2 3; do base64 -i shots/watch-$i.png | tr -d '\n' | fold -w 2000 | sed "s/^/SHOT$i /"; done
       - uses: actions/upload-artifact@v4

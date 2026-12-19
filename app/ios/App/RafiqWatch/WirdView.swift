@@ -44,7 +44,7 @@ struct WirdView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, 10)
             }
             .navigationTitle("الورد")
         } else {

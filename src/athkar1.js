@@ -35,7 +35,7 @@ const AX_INTRO = {
 const axBack = `<button class="chip ax-back" data-axback>${ic("prev")}كل الأقسام</button>`;
 const _adkSegAX = adkSeg;
 adkSeg = function(){
-  const on = adkTab==="x" || AX_SRC[adkTab] || adkTab==="xn" || adkTab==="xo";
+  const on = adkTab==="x" || AX_LIST.some(x=>x[0]===adkTab) || /^u\d+$/.test(adkTab);
   return _adkSegAX().replace(/<\/div>$/, `<button class="${on?"on":""}" data-adkseg="x">${ic("grid")}المزيد</button></div>`);
 };
 function axWrap(title, icon, body){

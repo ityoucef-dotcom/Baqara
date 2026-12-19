@@ -56,12 +56,15 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
 }
 
 struct RootView: View {
+    // first page; a launch argument such as "-tab 2" opens another (used for build screenshots)
+    @State private var tab = UserDefaults.standard.integer(forKey: "tab")
+
     var body: some View {
-        TabView {
-            PrayerView()
-            WirdView()
-            TasbihView()
-            AdhkarMenu()
+        TabView(selection: $tab) {
+            PrayerView().tag(0)
+            WirdView().tag(1)
+            TasbihView().tag(2)
+            AdhkarMenu().tag(3)
         }
         .tabViewStyle(.verticalPage)
     }

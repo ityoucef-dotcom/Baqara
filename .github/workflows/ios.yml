@@ -45,6 +45,34 @@ jobs:
           grep -E "error:" watch.log | sort -u | head -40 || true
           tail -15 watch.log
           test $ok -eq 1
+      - name: Watch screenshots (simulator, sample data)
+        continue-on-error: true
+        working-directory: app/ios/App
+        run: |
+          xcrun simctl list runtimes | grep -i watch || { echo "no watchOS simulator runtime on this runner"; exit 0; }
+          DT=$(xcrun simctl list devicetypes | grep -i "Apple Watch" | grep -iE "Series|Ultra" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+          RT=$(xcrun simctl list runtimes | grep -i watchos | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
+          echo "$DT / $RT"
+          UDID=$(xcrun simctl create shot "$DT" "$RT")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcodebuild -project App.xcodeproj -scheme RafiqWatch -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath wdd CODE_SIGNING_ALLOWED=NO build > wshot.log 2>&1 || { tail -20 wshot.log; exit 1; }
+          APP=$(find wdd/Build/Products -name RafiqWatch.app -path "*watchsimulator*" | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl spawn "$UDID" defaults write com.belhadia.rafiq.watchkitapp rafiq.payload -string "$(cat ../watch-sample.json)"
+          mkdir -p shots
+          for i in 0 1 2 3; do
+            xcrun simctl terminate "$UDID" com.belhadia.rafiq.watchkitapp 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.belhadia.rafiq.watchkitapp -tab $i
+            sleep 6
+            xcrun simctl io "$UDID" screenshot shots/watch-$i.png
+          done
+          ls -l shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: app/ios/App/shots
+          if-no-files-found: ignore
       # no -sdk here: the iPhone app embeds the watch app, which builds for watchOS in the same run
       - name: Build for simulator (no signing)
         working-directory: app/ios/App

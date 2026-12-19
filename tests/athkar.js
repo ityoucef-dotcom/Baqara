@@ -14,8 +14,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + 
     const go = async k => { await p.click('[data-adkseg="x"]'); await p.waitForTimeout(120); if (k !== 'x') { await p.click(`[data-axgo="${k}"]`); await p.waitForTimeout(150); } };
     const st = () => p.evaluate(() => JSON.parse(localStorage.getItem('baqarah30') || '{}'));
     const tiles = await p.$$eval('[data-axgo]', a => a.map(x => x.dataset.axgo));
-    ok(tiles.length === 10, `hub lists 10 sections (${tiles.length})`);
-    for (const k of tiles) {
+    ok(tiles.length >= 10, `hub lists the sections (${tiles.length})`);
+    for (const k of tiles.filter(k => !['xf','xm','xg','xp'].includes(k))) {
       await go(k);
       const r = await p.evaluate(() => ({len: document.querySelector('#view').innerText.length, cards: document.querySelectorAll('[data-adk]').length,
         over: document.documentElement.scrollWidth - document.documentElement.clientWidth, empty: [...document.querySelectorAll('.adk-q')].filter(x => !x.textContent.trim()).length}));

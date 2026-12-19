@@ -35,9 +35,10 @@
 - نصوص الروايات الأخرى (ورش، قالون، الدوري، السوسي، شعبة، البزي، قنبل) وخطوطها من مجمع الملك فهد في `data/riwayat/`، وتُبنى بـ `tools/build_riwayat.py`.
 - الموقع في `index.html` (يعمل بلا خادم وبلا إطار عمل)، ونص القرآن الموثّق في `data/quran-*.js` (ملف مستقل يُحفظ مرة واحدة)، و`sw.js` للعمل بدون إنترنت.
 - الإضافات الجديدة في `src/NAME.js` و`src/NAME.css`، وتُدمج بالأمر:
-  `python3 tools/inject.py index.html muhasaba islamic android reciters qibla library car adkaudio adhkar2 colors videos update riwayat mqaudio ruqdurus iqama security order plans homehub extras progress session focus layout`
+  `python3 tools/inject.py index.html muhasaba islamic android reciters qibla library car adkaudio adhkar2 colors videos update riwayat mqaudio ruqdurus iqama security order plans homehub extras progress session focus layout themefonts theme`
   (كل وحدة تُوضع قبل التي دُمجت قبلها، فالترتيب مهم) ثم يُحدَّث رقم النسخة في `sw.js`.
-- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` و`node tests/redesign.js` و`node tests/security.js` (تحتاج Playwright).
+- **الثيم:** كل الألوان والخطوط والمسافات والحواف والظلال والحركة في ملف واحد `src/theme.css` (يُدمج آخر الوحدات). خط الواجهة Tajawal مضمّن في `src/themefonts.css` ويُبنى بـ `tools/build_theme_fonts.py`.
+- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` و`node tests/redesign.js` و`node tests/security.js` و`node tests/theme.js` (تحتاج Playwright).
 - سياسة أمان المحتوى (CSP) تُكتب تلقائياً بعد كل دمج عبر `tools/csp.py`.
 - تطبيقا الهاتف (Capacitor) في الفرع `ios-app` داخل المجلد `app/`:
   - أندرويد: `cd app && npm ci && npm run android` ثم `cd android && ./gradlew assembleDebug`

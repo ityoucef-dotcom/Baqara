@@ -1,8 +1,8 @@
 name: iOS app
 on:
   push:
-    branches: [ios-app]
-    paths: ["app/**", "index.html", "tafsir/**", ".github/workflows/ios.yml"]
+    branches: [ios-app, "claude/**"]
+    paths: ["app/**", "index.html", "tafsir/**", "src/watch.js", ".github/workflows/ios.yml"]
   workflow_dispatch:
     inputs:
       upload:
@@ -35,11 +35,22 @@ jobs:
           F=$(find "$(xcode-select -p)/Platforms/iPhoneOS.platform" -path "*AlarmKit.framework*" -name "arm64e-apple-ios.swiftinterface" | head -1)
           echo "$F"
           grep -nE "public (init|static func|func|var|struct|enum)|^@available" "$F" | grep -iE "AlarmConfiguration|init\(|schedule|cancel|Alert\(|AlertSound|requestAuthorization|authorizationState|alarms" | head -80
+      - name: Build the Apple Watch app for simulator (no signing)
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -list -project App.xcodeproj
+          xcodebuild -project App.xcodeproj -scheme RafiqWatch -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build > watch.log 2>&1 && ok=1 || ok=0
+          grep -E "error:" watch.log | sort -u | head -40 || true
+          tail -15 watch.log
+          test $ok -eq 1
+      # no -sdk here: the iPhone app embeds the watch app, which builds for watchOS in the same run
       - name: Build for simulator (no signing)
         working-directory: app/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 && ok=1 || ok=0
           grep -E "error:|warning: .*AppDelegate" build.log | sort -u | head -40 || true
           tail -15 build.log
@@ -48,16 +59,22 @@ jobs:
         working-directory: app/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd \
+            -destination 'generic/platform=iOS' -derivedDataPath dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > dev.log 2>&1 || { grep -E "error:" dev.log | sort -u | head -40; tail -15 dev.log; exit 1; }
           rm -rf Payload && mkdir Payload
           cp -R dd/Build/Products/Release-iphoneos/App.app Payload/
+          ls Payload/App.app/Watch
+          zip -qry Rafiq-with-watch.ipa Payload
+          # the sideload copy stays iPhone-only, as before (free sideloading tools may refuse watch apps)
+          rm -rf Payload/App.app/Watch
           zip -qry Rafiq.ipa Payload
-          ls -lh Rafiq.ipa
+          ls -lh Rafiq.ipa Rafiq-with-watch.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: Rafiq-ipa
-          path: app/ios/App/Rafiq.ipa
+          path: |
+            app/ios/App/Rafiq.ipa
+            app/ios/App/Rafiq-with-watch.ipa
           compression-level: 0
       - name: Archive and upload to TestFlight
         if: ${{ inputs.upload }}

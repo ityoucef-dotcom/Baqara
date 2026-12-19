@@ -14,5 +14,12 @@ html = html.replace("window.OFFLINE=true", "window.OFFLINE=true;window.NATIVE_AP
 // Capacitor adds its own inline bridge script to the page at run time, which a hash list cannot know in advance,
 // so the native build allows inline scripts; everything else in the policy (sources, frames, objects) stays
 html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, m => m.replace(/script-src [^;]*/, "script-src 'self' 'unsafe-inline'"));
+// the Apple Watch bridge only matters inside the iPhone app, so it is added here rather than to the site
+// (inside the app's own script, at the same anchor tools/inject.py uses, so it sees the app's functions)
+const ANCHOR = `document.addEventListener("click", e=>{ const b = e.target.closest('[data-hgo="fast"]');`;
+const ai = html.indexOf(ANCHOR);
+if (ai < 0) throw new Error("make-www: inject anchor not found");
+const aj = html.indexOf("\n", ai) + 1;
+html = html.slice(0, aj) + readFileSync(root+"src/watch.js","utf8") + "\n" + html.slice(aj);
 writeFileSync(out+"index.html", html);
 console.log("www ready");

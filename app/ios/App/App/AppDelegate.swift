@@ -2,6 +2,7 @@ import UIKit
 import Capacitor
 import UserNotifications
 import SwiftUI
+import WatchConnectivity
 #if canImport(AlarmKit)
 import AlarmKit
 import ActivityKit
@@ -36,6 +37,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 class RafiqViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(RafiqAlarmsPlugin())
+        bridge?.registerPluginInstance(RafiqWatchPlugin())
     }
 }
 
@@ -241,4 +243,50 @@ public class RafiqAlarmsPlugin: CAPPlugin, CAPBridgedPlugin {
         _ = try await AlarmManager.shared.schedule(id: id, configuration: config)
     }
     #endif
+}
+
+/// window.Capacitor.Plugins.RafiqWatch
+/// sync({json}) sends prayer times, today's wird and the adhkar to the Apple Watch app.
+/// The watch keeps the latest copy, so it works away from the phone until the times run out.
+@objc(RafiqWatchPlugin)
+public class RafiqWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
+    public let identifier = "RafiqWatchPlugin"
+    public let jsName = "RafiqWatch"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "sync", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise)
+    ]
+    private var pending: String?
+
+    override public func load() {
+        guard WCSession.isSupported() else { return }
+        WCSession.default.delegate = self
+        WCSession.default.activate()
+    }
+
+    private func state() -> [String: Any] {
+        guard WCSession.isSupported() else { return ["supported": false] }
+        let s = WCSession.default
+        return ["supported": true, "active": s.activationState == .activated, "paired": s.isPaired, "installed": s.isWatchAppInstalled]
+    }
+
+    @objc func status(_ call: CAPPluginCall) { call.resolve(state()) }
+
+    @objc func sync(_ call: CAPPluginCall) {
+        guard let json = call.getString("json"), WCSession.isSupported() else { call.resolve(state()); return }
+        pending = json
+        send()
+        call.resolve(state())
+    }
+
+    private func send() {
+        let s = WCSession.default
+        guard let json = pending, s.activationState == .activated, s.isPaired, s.isWatchAppInstalled else { return }
+        do { try s.updateApplicationContext(["json": json]); pending = nil } catch {}
+    }
+
+    public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) { send() }
+    public func sessionDidBecomeInactive(_ session: WCSession) {}
+    public func sessionDidDeactivate(_ session: WCSession) { WCSession.default.activate() }
+    public func sessionWatchStateDidChange(_ session: WCSession) { send() }
 }

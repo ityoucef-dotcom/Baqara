@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VrAllEiUZo1FaPkM/R/gEmrfLm5iskwB0HqzACyybOg=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-EmSm6m0F+vFUQYFqnspFXVdeU5czN5UprWPXed3CJAo=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VrAllEiUZo1FaPkM/R/gEmrfLm5iskwB0HqzACyybOg=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-6ByfmnKh8ypVBsG59XizXoIe5gIndvlsGuji5JqRTPo=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -2023,6 +2023,71 @@ input[type=text],input[type=search],input[type=number],input:not([type]),select,
   .th-q{min-height:96px;font-size:var(--fs-sm)}
 }
 /*<</theme-css>>*/
+/*<<athkar3-css>>*/
+/* المرحلة ٣: رأس الرئيسية، ذكر الساعة، رمضان، التقويم، جدول الشهر */
+.ax-head{display:grid;gap:10px;padding:14px 16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.ax-hdt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ax-hdt b{font-size:var(--fs-lg);color:var(--accent)}
+.ax-hdt small{color:var(--muted);font-size:var(--fs-sm)}
+.ax-hv{cursor:pointer;text-align:center;padding:10px 6px 4px;border-top:1px dashed var(--line)}
+.ax-hv .adk-q{font-size:1.35rem;line-height:2.1}
+.ax-hv small{display:block;color:var(--gold);font-size:var(--fs-xs);margin-top:2px}
+.ax-nowc{display:grid;gap:12px;padding:16px;border-radius:var(--r-lg);margin:12px 0;background:linear-gradient(135deg,var(--accent-soft),var(--gold-soft));border:1px solid var(--line)}
+.ax-nowt small{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:var(--fs-xs)}
+.ax-nowt small svg{width:15px;height:15px}
+.ax-nowt b{display:block;font-size:var(--fs-lg);margin:4px 0}
+.ax-nowt p{margin:0;line-height:1.9;color:var(--ink)}
+.ax-nowb{display:flex;gap:8px;flex-wrap:wrap}
+.ax-nowb .btn{flex:1 1 140px}
+.ax-ram{display:grid;gap:10px;padding:14px 16px;border-radius:var(--r-lg);margin:12px 0;background:var(--surface);border:1px solid var(--gold)}
+.ax-ram.in{background:linear-gradient(135deg,var(--surface),var(--gold-soft))}
+.ax-ramt{display:flex;gap:12px;align-items:flex-start}
+.ax-ramt>svg{width:28px;height:28px;color:var(--gold);flex:none}
+.ax-ramt b{display:block;font-size:var(--fs-lg)}
+.ax-ramt span{color:var(--muted);line-height:1.8}
+.ax-qd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--line)}
+.ax-qdb{display:flex;gap:6px}
+.ax-qdb .chip svg{width:15px;height:15px}
+.ax-ramgo{justify-self:start}
+.ax-lay{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 6px;color:var(--muted)}
+.ax-lay .seg{margin:0}
+/* المبسّط: يخفي ما سوى الأساسيات */
+.fc.lay-simple .ax-hv,.fc.lay-simple .fc-three,.fc.lay-simple .th-quick{display:none}
+.fc.lay-simple [data-hb]{display:none}
+/* البطاقات: المجموعات بطاقات أوسع */
+.fc.lay-cards .ax-head,.fc.lay-cards .ax-nowc,.fc.lay-cards .ax-ram{box-shadow:var(--sh-2)}
+.fc.lay-cards .ax-nowc{background:var(--card,var(--surface))}
+.ax-say h2{display:flex;gap:8px;align-items:center;margin:0 0 6px}
+.ax-say input{width:100%;margin:8px 0}
+.ax-sayl{display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow:auto;padding:2px}
+#saOut .adk{margin-top:12px}
+.ax-calh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px;text-align:center}
+.ax-calh b{display:block}
+.ax-calh small{color:var(--muted)}
+.ax-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ax-cal>span{text-align:center;font-size:var(--fs-xs);color:var(--muted);padding:4px 0}
+.ax-cd{display:grid;place-items:center;padding:6px 2px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);min-height:48px}
+.ax-cd b{font-size:var(--fs-md,15px)}
+.ax-cd small{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
+.ax-cd.tod{outline:2px solid var(--accent)}
+.ax-cd.occ{background:var(--gold-soft);border-color:var(--gold)}
+.ax-cd.wh{background:var(--accent-soft)}
+.ax-cd.ram{border-color:var(--accent)}
+.ax-key{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ax-key .k{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
+.ax-key .k.occ{background:var(--gold-soft);border-color:var(--gold)}
+.ax-key .k.wh{background:var(--accent-soft)}
+.ax-key .k.ram{border-color:var(--accent)}
+.ax-cv{color:var(--accent);font-weight:700}
+.ax-tbw{overflow-x:auto;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r-md)}
+.ax-tb{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ax-tb th,.ax-tb td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.ax-tb th{background:var(--sunk);position:sticky;top:0}
+.ax-tb tr.fri td{background:var(--accent-soft)}
+.ax-tb tr.tod td{background:var(--gold-soft);font-weight:700}
+.ax-tb small{color:var(--muted)}
+@media print{ #axPrint .ax-tb{font-size:11px} #axPrint .ax-tb th,#axPrint .ax-tb td{padding:3px;border:1px solid #999} }
+/*<</athkar3-css>>*/
 /*<<athkar2-css>>*/
 /* الأذكار (المرحلة ٢) */
 .ax-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
@@ -5808,6 +5873,122 @@ const ATHKAR_X = {
 }
 ]
 },
+"q": {
+"title": "رمضان والصيام",
+"items": [
+{
+"n": "فتح أبواب الجنة",
+"c": 1,
+"t": "إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ",
+"s": "قاله النبي ﷺ. رواه البخاري (1898)"
+},
+{
+"n": "صيامه إيماناً واحتساباً",
+"c": 1,
+"t": "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+"s": "قاله النبي ﷺ. رواه البخاري (38)"
+},
+{
+"n": "قيامه إيماناً واحتساباً",
+"c": 1,
+"t": "مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+"s": "قاله النبي ﷺ. رواه البخاري (37)"
+},
+{
+"n": "الصيام جُنّة",
+"c": 1,
+"t": "الصِّيَامُ جُنَّةٌ، فَلاَ يَرْفُثْ وَلاَ يَجْهَلْ، وَإِنِ امْرُؤٌ قَاتَلَهُ أَوْ شَاتَمَهُ فَلْيَقُلْ إِنِّي صَائِمٌ",
+"s": "قاله النبي ﷺ. رواه البخاري (1894)"
+},
+{
+"n": "باب الريّان",
+"c": 1,
+"t": "إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ، لاَ يَدْخُلُ مِنْهُ أَحَدٌ",
+"s": "قاله النبي ﷺ. رواه البخاري (1896)"
+},
+{
+"n": "السحور بركة",
+"c": 1,
+"t": "تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً",
+"s": "قاله النبي ﷺ. رواه البخاري (1923)"
+},
+{
+"n": "تعجيل الفطر",
+"c": 1,
+"t": "لاَ يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ",
+"s": "قاله النبي ﷺ. رواه البخاري (1957)"
+},
+{
+"n": "دعاء الإفطار",
+"c": 1,
+"t": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ",
+"s": "كان النبي ﷺ إذا أفطر قال. رواه أبو داود (2357) وحسّنه الألباني"
+},
+{
+"n": "تفطير الصائم",
+"c": 1,
+"t": "مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ غَيْرَ أَنَّهُ لاَ يَنْقُصُ مِنْ أَجْرِ الصَّائِمِ شَيْئًا",
+"s": "قاله النبي ﷺ. رواه الترمذي (807) وصححه الألباني"
+},
+{
+"n": "العشر الأواخر",
+"c": 1,
+"t": "إِذَا دَخَلَ الْعَشْرُ شَدَّ مِئْزَرَهُ، وَأَحْيَا لَيْلَهُ، وَأَيْقَظَ أَهْلَهُ",
+"s": "قالته عائشة رضي الله عنها. رواه البخاري (2024)"
+},
+{
+"n": "التماس ليلة القدر",
+"c": 1,
+"t": "تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ",
+"s": "قاله النبي ﷺ. رواه البخاري (2017)"
+},
+{
+"n": "قيام ليلة القدر",
+"c": 1,
+"t": "مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+"s": "قاله النبي ﷺ. رواه البخاري (1901)"
+},
+{
+"n": "دعاء ليلة القدر",
+"c": 3,
+"t": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+"s": "علّمه النبي ﷺ عائشة رضي الله عنها لما سألته ما تدعو به إن وافقت ليلة القدر. رواه ابن ماجه (3850) وصححه الألباني"
+},
+{
+"n": "ستّ من شوال",
+"c": 1,
+"t": "مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ",
+"s": "قاله النبي ﷺ. رواه مسلم (1164)"
+},
+{
+"n": "قضاء ما فات من رمضان",
+"c": 1,
+"q": [
+"2:184"
+],
+"pre": "",
+"s": "من أفطر لمرض أو سفر قضى بعدد الأيام التي أفطرها"
+},
+{
+"n": "وقت القضاء واسع إلى شعبان",
+"c": 1,
+"t": "كَانَ يَكُونُ عَلَىَّ الصَّوْمُ مِنْ رَمَضَانَ، فَمَا أَسْتَطِيعُ أَنْ أَقْضِيَ إِلاَّ فِي شَعْبَانَ",
+"s": "قالته عائشة رضي الله عنها. رواه البخاري (1950)"
+},
+{
+"n": "صيام عرفة وعاشوراء",
+"c": 1,
+"t": "صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ",
+"s": "قاله النبي ﷺ. رواه مسلم (1162)"
+},
+{
+"n": "العشر من ذي الحجة",
+"c": 1,
+"t": "مَا مِنْ أَيَّامٍ الْعَمَلُ الصَّالِحُ فِيهِنَّ أَحَبُّ إِلَى اللَّهِ مِنْ هَذِهِ الأَيَّامِ الْعَشْرِ",
+"s": "قاله النبي ﷺ. رواه الترمذي (757) وصححه الألباني"
+}
+]
+},
 "h": {
 "title": "الحج والعمرة",
 "items": [
@@ -6341,7 +6522,8 @@ const ATHKAR_X = {
 "names_hadith": "«إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمَا مِائَةً إِلاَّ وَاحِدًا مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ». رواه البخاري (2736)",
 "nahy_3": "«ثَلاَثُ سَاعَاتٍ كَانَ رَسُولُ اللَّهِ ﷺ يَنْهَانَا أَنْ نُصَلِّيَ فِيهِنَّ أَوْ أَنْ نَقْبُرَ فِيهِنَّ مَوْتَانَا حِينَ تَطْلُعُ الشَّمْسُ بَازِغَةً حَتَّى تَرْتَفِعَ وَحِينَ يَقُومُ قَائِمُ الظَّهِيرَةِ حَتَّى تَمِيلَ الشَّمْسُ وَحِينَ تَضَيَّفُ الشَّمْسُ لِلْغُرُوبِ حَتَّى تَغْرُبَ». رواه مسلم (831)",
 "nahy_2": "«لاَ صَلاَةَ بَعْدَ الصُّبْحِ حَتَّى تَرْتَفِعَ الشَّمْسُ، وَلاَ صَلاَةَ بَعْدَ الْعَصْرِ حَتَّى تَغِيبَ الشَّمْسُ». رواه البخاري (586)",
-"nahy_nasi": "«مَنْ نَسِيَ صَلاَةً فَلْيُصَلِّ إِذَا ذَكَرَهَا، لاَ كَفَّارَةَ لَهَا إِلاَّ ذَلِكَ». رواه البخاري (597)"
+"nahy_nasi": "«مَنْ نَسِيَ صَلاَةً فَلْيُصَلِّ إِذَا ذَكَرَهَا، لاَ كَفَّارَةَ لَهَا إِلاَّ ذَلِكَ». رواه البخاري (597)",
+"taarr": "«مَنْ تَعَارَّ مِنَ اللَّيْلِ فَقَالَ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ. الْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ. ثُمَّ قَالَ اللَّهُمَّ اغْفِرْ لِي. أَوْ دَعَا اسْتُجِيبَ، فَإِنْ تَوَضَّأَ وَصَلَّى قُبِلَتْ صَلاَتُهُ». رواه البخاري (1154)"
 }
 };
 /*<</athkardata>>*/
@@ -6701,6 +6883,174 @@ renderAdhkar = function(){
   }
 };
 /*<</athkar2>>*/
+/*<<athkar3>>*/
+/* ----- المرحلة ٣: رأس الرئيسية (التاريخ الهجري وآية اليوم)، «ذكر هذه الساعة» و«ماذا أقول الآن؟»، رمضان والعدّ التنازلي
+   وقضاء الصيام، التقويم الهجري بالمناسبات وتحويل التاريخ، جدول مواقيت الشهر للطباعة، واختيار شكل الرئيسية ----- */
+const AXH_M = ["محرّم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوّال","ذو القعدة","ذو الحجة"];
+const AXH_FMT = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {day:"numeric", month:"numeric", year:"numeric"});
+function axHijri(d){ const p = {}; AXH_FMT.formatToParts(d).forEach(x=>{ if (x.type!=="literal") p[x.type] = parseInt(x.value, 10); }); return {d:p.day, m:p.month, y:p.year}; }
+const axHStr = d => { const h = axHijri(d); return `${AR(h.d)} ${AXH_M[h.m-1]} ${AR(h.y)}هـ`; };
+const AX_DAYMS = 86400000;
+const axMid = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+function axFindHijri(m, day, from){ let d = axMid(from || new Date()); for (let i=0;i<400;i++){ const h = axHijri(d); if (h.m===m && h.d===day) return d; d = new Date(d.getTime()+AX_DAYMS); d.setHours(0,0,0,0); } return null; }
+AX_LIST.push(["xr","رمضان والصيام","moon","العد التنازلي، قضاء الصيام، فضائل وأدعية"], ["xk","التقويم الهجري","calendar","المناسبات، الأيام البيض، تحويل التاريخ"], ["xt","مواقيت الشهر","clock","جدول الشهر كاملاً للطباعة أو PDF"]);
+Object.assign(AX_KIND_NAME, {xr:"رمضان والصيام"});
+AX_SRC.xr = "q"; AX_G.xr = {}; ADHKAR.xr = ATHKAR_X.q.items;
+ADHKAR.xr.forEach(x=>(x.q||[]).forEach(r=>{ if (EXTRA[r]) return; const [s, a] = r.replace("*","").split(":"); const v = QALL.surahs[s] && QALL.surahs[s].verses[a-1]; if (v) EXTRA[r] = {w:v.w}; }));
+AX_INTRO.xr = "فضائل رمضان وسننه وأدعيته من الأحاديث الصحيحة، مع قضاء ما فاتك من الصيام.";
+
+/* رمضان: العد التنازلي وقضاء الأيام */
+function axRamInfo(now){
+  const h = axHijri(now);
+  if (h.m===9){ const end = axFindHijri(10, 1, now); return {in:true, day:h.d, left:end ? Math.round((end-axMid(now))/AX_DAYMS) : null}; }
+  const st = axFindHijri(9, 1, now); return {in:false, start:st, days:st ? Math.round((st-axMid(now))/AX_DAYMS) : null};
+}
+function axQada(){ return S.qada = S.qada || {owe:0, log:[]}; }
+function axRamCardHTML(full){
+  const now = new Date(), r = axRamInfo(now), q = axQada(), t = dayTimes(now);
+  let top;
+  if (r.in){
+    const fajr = t.fajr, mag = t.maghrib, fasting = now >= fajr && now < mag;
+    top = `<b>اليوم ${AR(r.day)} من رمضان</b><span>${fasting ? `الإفطار الساعة <span class="num">${hm(mag)}</span>، بعد <span class="num" data-axcd="${mag.getTime()}">${dur(mag-now)}</span>` : `الإمساك (أذان الفجر) الساعة <span class="num">${hm(now < fajr ? fajr : dayTimes(new Date(now.getTime()+AX_DAYMS)).fajr)}</span>`}</span>`;
+  } else if (r.days!=null) top = `<b>${r.days===0 ? "رمضان يبدأ اليوم" : `${AR(r.days)} يوماً حتى رمضان`}</b><span>يوافق ${r.start.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab", {weekday:"long", day:"numeric", month:"long", year:"numeric"})}. اللهم بلّغنا رمضان</span>`;
+  else return "";
+  const rem = Math.max(0, q.owe - q.log.length);
+  return `<section class="ax-ram ${r.in?"in":""}" id="axRam"><div class="ax-ramt">${ic("moon")}<div>${top}</div></div>
+    ${full || q.owe ? `<div class="ax-qd"><span>قضاء رمضان: ${q.owe ? (rem ? `<b class="num">${AR(rem)}</b> ${rem===1?"يوم باقٍ":"أيام باقية"} من <span class="num">${AR(q.owe)}</span>` : `<b>أتممت القضاء، تقبّل الله منك</b>`) : "لا شيء عليك"}</span>
+      <span class="ax-qdb"><button class="chip" data-qd="-">−</button><button class="chip" data-qd="+">+</button>${rem?`<button class="chip on" data-qd="done">${ic("check")}صمت يوماً</button>`:""}</span></div>`:""}
+    ${full?"":`<button class="chip ax-ramgo" data-axopen="xr">فضائل رمضان وأدعيته</button>`}</section>`;
+}
+function axBindRam(root){
+  root.querySelectorAll("[data-qd]").forEach(b=>b.onclick = e=>{ e.stopPropagation(); buzz(); const q = axQada(), a = b.dataset.qd;
+    if (a==="+") q.owe++; else if (a==="-"){ q.owe = Math.max(0, q.owe-1); q.log = q.log.slice(0, q.owe); }
+    else if (q.log.length < q.owe){ q.log.push(todayStr()); toast("تقبّل الله صيامك"); }
+    save(); const el = root.querySelector("#axRam"); if (el){ el.outerHTML = axRamCardHTML(tab==="adhkar"); axBindRam(root); } });
+  root.querySelectorAll("[data-axopen]").forEach(b=>b.onclick = ()=>{ buzz(); adkTab = b.dataset.axopen; setTab("adhkar"); });
+}
+
+/* التقويم الهجري */
+const AX_OCC = [[1,1,"رأس السنة الهجرية"],[1,9,"تاسوعاء"],[1,10,"عاشوراء"],[9,1,"أول رمضان"],[9,21,"العشر الأواخر"],[10,1,"عيد الفطر"],[12,1,"عشر ذي الحجة"],[12,8,"يوم التروية"],[12,9,"يوم عرفة"],[12,10,"عيد الأضحى"],[12,11,"أيام التشريق"],[12,12,"أيام التشريق"],[12,13,"أيام التشريق"]];
+const axOcc = h => AX_OCC.filter(([m,d])=>m===h.m && d===h.d).map(x=>x[2]);
+let axCalM = 0;
+function axCal(){
+  const base = new Date(), first = new Date(base.getFullYear(), base.getMonth()+axCalM, 1), n = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
+  const today = todayStr(), cells = [], ev = [];
+  for (let i=0;i<first.getDay();i++) cells.push(`<i></i>`);
+  for (let d=1; d<=n; d++){
+    const dt = new Date(first.getFullYear(), first.getMonth(), d), h = axHijri(dt), oc = axOcc(h), white = h.d>=13 && h.d<=15 && !(h.m===12 && h.d===13) && h.m!==9;
+    const key = dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    if (oc.length) ev.push([dt, h, oc.join("، ")]);
+    cells.push(`<div class="ax-cd ${key===today?"tod":""} ${oc.length?"occ":""} ${white?"wh":""} ${h.m===9?"ram":""}"><b class="num">${AR(d)}</b><small class="num">${AR(h.d)}${h.d===1?" "+AXH_M[h.m-1]:""}</small></div>`);
+  }
+  const h1 = axHijri(first), h2 = axHijri(new Date(first.getFullYear(), first.getMonth(), n));
+  axWrap("التقويم الهجري", "calendar", `${axBack}
+    <div class="ax-calh"><button class="chip" data-calm="-1" aria-label="الشهر السابق">${ic("prev")}</button><div><b>${first.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab", {month:"long", year:"numeric"})}</b><small>${AXH_M[h1.m-1]}${h1.m!==h2.m?" – "+AXH_M[h2.m-1]:""} ${AR(h2.y)}هـ</small></div><button class="chip" data-calm="1" aria-label="الشهر التالي">${ic("next")}</button></div>
+    <div class="ax-cal">${["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"].map(x=>`<span>${x}</span>`).join("")}${cells.join("")}</div>
+    <p class="small muted ax-key"><span class="k occ"></span>مناسبة <span class="k wh"></span>الأيام البيض (١٣–١٥) <span class="k ram"></span>رمضان</p>
+    ${ev.length?`<div class="ax-nahy">${ev.map(([dt,h,t])=>`<div class="ax-nh"><b>${t}</b><span>${dt.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{weekday:"long", day:"numeric", month:"long"})}</span><small>${AR(h.d)} ${AXH_M[h.m-1]} ${AR(h.y)}هـ</small></div>`).join("")}</div>`:""}
+    <section class="ax-loved"><h3>${ic("calendar")}تحويل التاريخ</h3>
+      <div class="ax-lvadd"><input type="date" id="cvG" value="${today}"><span class="ax-cv" id="cvGo"></span></div>
+      <div class="ax-lvadd"><input id="cvHd" type="number" min="1" max="30" placeholder="اليوم" style="flex:0 0 80px"><select id="cvHm">${AXH_M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><input id="cvHy" type="number" min="1300" max="1600" style="flex:0 0 100px" value="${axHijri(new Date()).y}"><button class="chip" id="cvH">إلى الميلادي</button></div>
+      <p class="small ax-cv" id="cvHo"></p></section>
+    <p class="note">التاريخ الهجري بحسب تقويم أم القرى، وقد يختلف يوماً عن رؤية الهلال في بلدك، والعبرة بإعلان بلدك في الصيام والأعياد.</p>`);
+  $("#view").querySelectorAll("[data-calm]").forEach(b=>b.onclick = ()=>{ axCalM += +b.dataset.calm; axCal(); });
+  const g = $("#cvG"), go = ()=>{ const [y,m,d] = g.value.split("-").map(Number); if (y) $("#cvGo").textContent = "= " + axHStr(new Date(y, m-1, d)); }; g.onchange = go; go();
+  $("#cvH").onclick = ()=>{ const d = +$("#cvHd").value, m = +$("#cvHm").value, y = +$("#cvHy").value; const o = $("#cvHo"); if (!d || !y) return o.textContent = "اكتب اليوم والسنة";
+    const guess = new Date(622, 6, 16 + Math.round((y-1)*354.367 + (m-1)*29.53 + d - 1)); const r = axFindHijriNear(y, m, d, guess);
+    o.textContent = r ? `${AR(d)} ${AXH_M[m-1]} ${AR(y)}هـ = ${r.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{weekday:"long", day:"numeric", month:"long", year:"numeric"})}` : "لا يوجد هذا اليوم في ذلك الشهر"; };
+}
+function axFindHijriNear(y, m, d, guess){ for (let k=-40;k<=40;k++){ const t = new Date(guess.getTime()+k*AX_DAYMS), h = axHijri(t); if (h.y===y && h.m===m && h.d===d) return t; } return null; }
+
+/* جدول مواقيت الشهر */
+let axTbM = 0;
+function axTable(){
+  const b0 = new Date(), first = new Date(b0.getFullYear(), b0.getMonth()+axTbM, 1), n = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate(), today = axMid(b0).getTime();
+  const K = ["fajr","sunrise","dhuhr","asr","maghrib","isha"], rows = [];
+  for (let d=1; d<=n; d++){ const dt = new Date(first.getFullYear(), first.getMonth(), d), t = dayTimes(dt), h = axHijri(dt);
+    rows.push(`<tr class="${dt.getTime()===today?"tod":""} ${dt.getDay()===5?"fri":""}"><td><b class="num">${AR(d)}</b> <small>${dt.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{weekday:"short"})}</small></td><td class="num">${AR(h.d)}</td>${K.map(k=>`<td class="num">${hm(t[k])}</td>`).join("")}</tr>`); }
+  const title = `مواقيت الصلاة · ${first.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{month:"long", year:"numeric"})} · ${esc(cityNow().name)}`;
+  const table = `<table class="ax-tb"><thead><tr><th>اليوم</th><th>هجري</th>${K.map(k=>`<th>${PNAMES[k]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  axWrap("مواقيت الشهر", "clock", `${axBack}
+    <div class="ax-calh"><button class="chip" data-tbm="-1" aria-label="الشهر السابق">${ic("prev")}</button><div><b>${title}</b></div><button class="chip" data-tbm="1" aria-label="الشهر التالي">${ic("next")}</button></div>
+    <div class="ax-tbw">${table}</div>
+    <button class="btn primary" id="tbPr">${ic("book")}اطبع أو احفظ PDF</button>
+    <p class="note">محسوبة بإعدادات مدينتك وطريقة الحساب في صفحة الصلاة.</p>`);
+  $("#view").querySelectorAll("[data-tbm]").forEach(b=>b.onclick = ()=>{ axTbM += +b.dataset.tbm; axTable(); });
+  $("#tbPr").onclick = ()=>{ let pr = $("#axPrint"); if (!pr){ pr = document.createElement("div"); pr.id = "axPrint"; document.body.appendChild(pr); }
+    pr.innerHTML = `<header><h1>${title}</h1><p>رفيق الحفظ</p></header>${table}`;
+    document.body.classList.add("ax-printing"); const done = ()=>{ document.body.classList.remove("ax-printing"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done); setTimeout(()=>window.print(), 300); setTimeout(done, 60000); };
+}
+
+/* ذكر هذه الساعة وماذا أقول الآن */
+function axMoment(now){
+  const t = dayTimes(now), M = 60000, h = now.getHours(), fri = now.getDay()===5;
+  for (const k of ["fajr","dhuhr","asr","maghrib","isha"]){ const d = now - t[k]; if (d >= 5*M && d < 30*M) return {t:`بعد صلاة ${PNAMES[k]}`, b:"أذكار ما بعد الصلاة: الاستغفار ثلاثاً، وآية الكرسي، والتسبيح", k:"p"}; }
+  if (now >= t.fajr && now < t.dhuhr) return {t:"وقت أذكار الصباح", b:"حصّن يومك بأذكار الصباح، وقتها من الفجر إلى ارتفاع النهار", k:"m"};
+  if (fri && now >= t.asr && now < t.maghrib) return {t:"آخر ساعة من يوم الجمعة", b:"ساعة تُرجى فيها الإجابة، فأكثر من الدعاء", k:"f"};
+  if (now >= t.asr && now < t.maghrib) return {t:"وقت أذكار المساء", b:"من العصر إلى الليل", k:"e"};
+  if (h >= 22 || h < 3) return {t:"قبل النوم", b:"اقرأ أذكار النوم، والمعوذتين، وآية الكرسي", k:"y"};
+  if (now < t.fajr) return {t:"من تعارّ من الليل", b:ATHKAR_X.txt.taarr, k:"xu"};
+  if (fri) return {t:"يوم الجمعة", b:"أكثر من الصلاة على النبي ﷺ، واقرأ سورة الكهف", k:"f"};
+  return {t:"ذكر خفيف عظيم الأجر", b:"«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله العظيم، سبحان الله وبحمده». رواه البخاري", k:"xa"};
+}
+function axNowHTML(){
+  const m = axMoment(new Date());
+  return `<section class="ax-nowc" id="axNow"><div class="ax-nowt"><small>${ic("clock")}ذكر هذه الساعة</small><b>${m.t}</b><p>${m.b}</p></div>
+    <div class="ax-nowb"><button class="btn primary" data-axopen="${m.k}">افتحه</button><button class="btn" id="axSay">${ic("quote")}ماذا أقول الآن؟</button></div></section>`;
+}
+function axSaySheet(){
+  const L = [...(ADHKAR.y||[]).map((x,i)=>["y",i,x.n]), ...(ADHKAR.xz||[]).map((x,i)=>["xz",i,x.n]), ...(ADHKAR.xl||[]).slice(0,12).map((x,i)=>["xl",i,x.n])];
+  const seen = new Set(), U = L.filter(([,,n])=>n && !seen.has(n) && seen.add(n));
+  const m = axMoment(new Date());
+  openSheet(`<div class="ax-say"><h2>${ic("quote")}ماذا أقول الآن؟</h2><p class="small muted">الآن: <b>${m.t}</b>. أو اختر الموقف:</p>
+    <input id="saQ" type="search" placeholder="ابحث: مطر، غضب، سفر، طعام…">
+    <div class="ax-sayl">${U.map(([k,i,n])=>`<button class="chip" data-say="${k}:${i}">${n}</button>`).join("")}</div><div id="saOut"></div></div>`);
+  const q = $("#saQ"); q.oninput = ()=>{ const v = q.value.trim(); document.querySelectorAll("[data-say]").forEach(b=>b.hidden = v && !b.textContent.includes(v)); };
+  document.querySelectorAll("[data-say]").forEach(b=>b.onclick = ()=>{ buzz(); const [k,i] = b.dataset.say.split(":"), x = ADHKAR[k][+i];
+    $("#saOut").innerHTML = `<article class="adk"><h3>${x.n}</h3>${x.q?`<div class="adk-q">${quranHTML(x.q)}</div>`:`<div class="adk-t">${x.t}</div>`}<p class="small muted">${x.s||""}${x.c>1?` · ${AR(x.c)} مرات`:""}</p></article>`;
+    $("#saOut").scrollIntoView({behavior:"smooth", block:"nearest"}); });
+}
+
+/* رأس الرئيسية: التاريخ الهجري وآية اليوم */
+const AX_VERSES = ["2:152","2:186","3:139","13:28","94:5","94:6","65:3","39:53","2:286","20:114","29:69","3:159","8:46","12:87","16:97","33:41","40:60","57:4","64:11","73:20","2:45","2:153","18:46","3:133","11:115","14:7","21:83","21:87","42:19","50:16"];
+AX_VERSES.forEach(r=>{ if (EXTRA[r]) return; const [s, a] = r.split(":"); const v = QALL.surahs[s] && QALL.surahs[s].verses[a-1]; if (v) EXTRA[r] = {w:v.w}; });
+function axHeadHTML(){
+  const now = new Date(), doy = Math.floor((axMid(now) - new Date(now.getFullYear(), 0, 0)) / AX_DAYMS), r = AX_VERSES[doy % AX_VERSES.length], [s, a] = r.split(":");
+  return `<section class="ax-head" id="axHead"><div class="ax-hdt"><b>${axHStr(now)}</b><small>${now.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{weekday:"long", day:"numeric", month:"long", year:"numeric"})}</small></div>
+    <div class="ax-hv" role="button" tabindex="0" data-axverse="${r}"><div class="adk-q">${quranHTML([r])}</div><small>سورة ${SURAH_NAMES[s]}، الآية ${AR(a)}</small></div></section>`;
+}
+const AX_LAY = [["orig","الأصلي"],["simple","المبسّط"],["cards","البطاقات"]];
+function axHomeExtras(){
+  const w = $("#view .wrap.fc"); if (!w || tab!=="hifz") return;
+  const lay = (S.prefs && S.prefs.homeLay) || "orig";
+  w.classList.remove("lay-orig","lay-simple","lay-cards"); w.classList.add("lay-"+lay);
+  if (!$("#axHead")) w.insertAdjacentHTML("afterbegin", axHeadHTML());
+  const pr = $("#hbPr");
+  if (!$("#axNow")) (pr ? pr.insertAdjacentHTML("afterend", axNowHTML()) : w.insertAdjacentHTML("beforeend", axNowHTML()));
+  if (!$("#axRam")){ const r = axRamInfo(new Date()); if (r.in || (r.days!=null && r.days<=60) || axQada().owe > axQada().log.length) $("#axNow").insertAdjacentHTML("afterend", axRamCardHTML(false)); }
+  if (!$("#axLay")) w.insertAdjacentHTML("beforeend", `<div class="ax-lay" id="axLay"><small>شكل الرئيسية</small><div class="seg">${AX_LAY.map(([k,n])=>`<button class="${k===lay?"on":""}" data-lay="${k}">${n}</button>`).join("")}</div></div>`);
+  axBindRam(w);
+  const say = $("#axSay"); if (say) say.onclick = ()=>{ buzz(); axSaySheet(); };
+  w.querySelectorAll("[data-lay]").forEach(b=>b.onclick = ()=>{ buzz(); S.prefs.homeLay = b.dataset.lay; save(); render(); });
+  const hv = w.querySelector("[data-axverse]"); if (hv) hv.onclick = ()=>{ const [s, a] = hv.dataset.axverse.split(":"); openMushafAt(QALL.surahs[s].verses[a-1].p, s+":"+a); };
+}
+setTimeout(()=>{
+  const inner = renderHifz;
+  renderHifz = function(){ const r = inner.apply(this, arguments); try { axHomeExtras(); } catch(e){ console.error(e); } return r; };
+  if (tab==="hifz") renderHifz();
+}, 0);
+setInterval(()=>{ document.querySelectorAll("[data-axcd]").forEach(e=>{ const left = +e.dataset.axcd - Date.now(); e.textContent = left > 0 ? dur(left) : "حان الإفطار"; }); }, 1000);
+
+/* التوجيه */
+const _renderAdhkarAX3 = renderAdhkar;
+renderAdhkar = function(){
+  if (adkTab==="xk") return axCal();
+  if (adkTab==="xt") return axTable();
+  _renderAdhkarAX3.apply(this, arguments);
+  if (adkTab==="xr"){ const a = $("#view .adks"); if (a){ a.insertAdjacentHTML("beforebegin", axRamCardHTML(true)); axBindRam($("#view")); } }
+};
+/*<</athkar3>>*/
 /*<<theme>>*/
 /* ----- الثيم: حركة ناعمة بين الشاشات، وأزرار وصول سريع و«ورد اليوم» على الرئيسية، ولون شريط الجهاز في الوضع الليلي ----- */
 (function(){

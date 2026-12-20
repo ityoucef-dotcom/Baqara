@@ -20,6 +20,7 @@ const ANCHOR = `document.addEventListener("click", e=>{ const b = e.target.close
 const ai = html.indexOf(ANCHOR);
 if (ai < 0) throw new Error("make-www: inject anchor not found");
 const aj = html.indexOf("\n", ai) + 1;
-html = html.slice(0, aj) + readFileSync(root+"src/watch.js","utf8") + "\n" + html.slice(aj);
+// the home-screen widgets bridge (src/widgets.js) builds on the watch payload, so it comes right after it
+html = html.slice(0, aj) + readFileSync(root+"src/watch.js","utf8") + "\n" + readFileSync(root+"src/widgets.js","utf8") + "\n" + html.slice(aj);
 writeFileSync(out+"index.html", html);
 console.log("www ready");

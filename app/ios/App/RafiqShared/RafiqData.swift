@@ -30,6 +30,7 @@ struct RafiqPayload: Codable {
     var iq: [String: Int]?      // minutes from adhan to iqama
     var wird: Wird?
     var adk: Adhkar?
+    var dh: [Dhikr]?        // short general adhkar (iPhone widgets)
 }
 
 struct PrayerTime: Identifiable, Hashable {

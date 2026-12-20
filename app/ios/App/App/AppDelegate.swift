@@ -3,6 +3,7 @@ import Capacitor
 import UserNotifications
 import SwiftUI
 import WatchConnectivity
+import WidgetKit
 #if canImport(AlarmKit)
 import AlarmKit
 import ActivityKit
@@ -30,6 +31,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
+    }
+}
+
+/// Widget taps open the app with rafiq://<page>; the web app asks for the page with RafiqWatch.target().
+enum RafiqLink {
+    static var pending: String?
+    static func take(_ url: URL?) -> Bool {
+        guard let url, url.scheme == "rafiq" else { return false }
+        let sub = url.path.hasPrefix("/") ? String(url.path.dropFirst()) : url.path
+        let t = (url.host ?? "") + (sub.isEmpty ? "" : ":" + sub)
+        if t.range(of: "^[a-z]{1,12}(:[a-z]{1,3})?$", options: .regularExpression) != nil { pending = t }
+        return true
     }
 }
 
@@ -254,7 +267,8 @@ public class RafiqWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
     public let jsName = "RafiqWatch"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "sync", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "target", returnType: CAPPluginReturnPromise)
     ]
     private var pending: String?
 
@@ -272,8 +286,19 @@ public class RafiqWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
 
     @objc func status(_ call: CAPPluginCall) { call.resolve(state()) }
 
+    /// The page a widget tap asked for (rafiq://prayer, rafiq://adhkar:m …), handed over once.
+    @objc func target(_ call: CAPPluginCall) {
+        let t = RafiqLink.pending
+        RafiqLink.pending = nil
+        call.resolve(t.map { ["tab": $0] } ?? [:])
+    }
+
     @objc func sync(_ call: CAPPluginCall) {
-        guard let json = call.getString("json"), WCSession.isSupported() else { call.resolve(state()); return }
+        guard let json = call.getString("json") else { call.resolve(state()); return }
+        // the iPhone's home-screen widgets read the same data from the shared app group
+        RafiqStore.save(json: json)
+        WidgetCenter.shared.reloadAllTimelines()
+        guard WCSession.isSupported() else { call.resolve(state()); return }
         pending = json
         send()
         call.resolve(state())

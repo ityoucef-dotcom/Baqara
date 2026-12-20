@@ -6,14 +6,15 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.util.Base64;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.RemoteViews;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import java.io.File;
-import java.io.FileOutputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.Scanner;
 import org.json.JSONObject;
@@ -39,11 +40,11 @@ public class WidgetShotsTest {
         k.drawColor(Color.rgb(205, 210, 215));
         k.translate(pad, pad);
         v.draw(k);
-        File out = new File(c.getExternalFilesDir(null), "shots");
-        out.mkdirs();
-        try (FileOutputStream f = new FileOutputStream(new File(out, name + ".png"))) {
-            b.compress(Bitmap.CompressFormat.PNG, 100, f);
-        }
+        // the app is uninstalled after the test run, so the picture goes into the log (read back by CI)
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        b.compress(Bitmap.CompressFormat.PNG, 100, png);
+        String s = Base64.encodeToString(png.toByteArray(), Base64.NO_WRAP);
+        for (int i = 0; i < s.length(); i += 3000) Log.i("WSHOT", name + " " + s.substring(i, Math.min(s.length(), i + 3000)));
     }
 
     @Test

@@ -127,10 +127,17 @@ function axSaySheet(){
 }
 
 /* رأس الرئيسية: التاريخ الهجري وآية اليوم */
-const AX_VERSES = ["2:152","2:186","3:139","13:28","94:5","94:6","65:3","39:53","2:286","20:114","29:69","3:159","8:46","12:87","16:97","33:41","40:60","57:4","64:11","73:20","2:45","2:153","18:46","3:133","11:115","14:7","21:83","21:87","42:19","50:16"];
+const AX_VERSES = ["2:152","2:186","3:139","13:28","94:5","94:6","65:3","39:53","2:286","20:114","29:69","3:159","8:46","12:87","16:97","33:41","40:60","57:4","64:11","73:20","2:45","2:153","18:46","3:133","11:115","14:7","21:83","21:87","42:19","50:16","2:155","2:156","2:157","2:201","2:214","3:8","3:173","3:200","4:110","6:162","7:23","7:56","9:40","9:51","10:62","11:88","12:86","13:11","14:41","15:99","17:80","18:10","20:25","20:26","20:46","21:89","25:74","27:62","28:24","29:2","30:21","33:56","35:15","39:10","40:44","42:30","47:7","51:56","55:13","59:22","65:2","67:2","93:5","94:7","94:8","103:2","103:3","2:222"];
 AX_VERSES.forEach(r=>{ if (EXTRA[r]) return; const [s, a] = r.split(":"); const v = QALL.surahs[s] && QALL.surahs[s].verses[a-1]; if (v) EXTRA[r] = {w:v.w}; });
+/* الآية تتبدل كل ١٠ دقائق (بتوقيت الجهاز) */
+const AX_VSLOT = 10*60000;
+function axVerseSlot(d){ return Math.floor((d.getTime() - d.getTimezoneOffset()*60000) / AX_VSLOT); }
+function axBindVerse(root){ const hv = root.querySelector("[data-axverse]"); if (hv) hv.onclick = ()=>{ const [s, a] = hv.dataset.axverse.split(":"); openMushafAt(QALL.surahs[s].verses[a-1].p, s+":"+a); }; }
+let axVSlotShown = axVerseSlot(new Date());
+setInterval(()=>{ const n = axVerseSlot(new Date()); if (n === axVSlotShown) return; axVSlotShown = n;
+  const h = $("#axHead"); if (!h) return; h.outerHTML = axHeadHTML(); const nh = $("#axHead"); if (nh){ nh.classList.add("ax-vfade"); axBindVerse(nh); } }, 15000);
 function axHeadHTML(){
-  const now = new Date(), doy = Math.floor((axMid(now) - new Date(now.getFullYear(), 0, 0)) / AX_DAYMS), r = AX_VERSES[doy % AX_VERSES.length], [s, a] = r.split(":");
+  const now = new Date(), r = AX_VERSES[axVerseSlot(now) % AX_VERSES.length], [s, a] = r.split(":");
   return `<section class="ax-head" id="axHead"><div class="ax-hdt"><b>${axHStr(now)}</b><small>${now.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{weekday:"long", day:"numeric", month:"long", year:"numeric"})}</small></div>
     <div class="ax-hv" role="button" tabindex="0" data-axverse="${r}"><div class="adk-q">${quranHTML([r])}</div><small>سورة ${SURAH_NAMES[s]}، الآية ${AR(a)}</small></div></section>`;
 }
@@ -147,7 +154,7 @@ function axHomeExtras(){
   axBindRam(w);
   const say = $("#axSay"); if (say) say.onclick = ()=>{ buzz(); axSaySheet(); };
   w.querySelectorAll("[data-lay]").forEach(b=>b.onclick = ()=>{ buzz(); S.prefs.homeLay = b.dataset.lay; save(); render(); });
-  const hv = w.querySelector("[data-axverse]"); if (hv) hv.onclick = ()=>{ const [s, a] = hv.dataset.axverse.split(":"); openMushafAt(QALL.surahs[s].verses[a-1].p, s+":"+a); };
+  axBindVerse(w); axVSlotShown = axVerseSlot(new Date());
 }
 setTimeout(()=>{
   const inner = renderHifz;

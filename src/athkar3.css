@@ -61,3 +61,7 @@
 .ax-tb tr.tod td{background:var(--gold-soft);font-weight:700}
 .ax-tb small{color:var(--muted)}
 @media print{ #axPrint .ax-tb{font-size:11px} #axPrint .ax-tb th,#axPrint .ax-tb td{padding:3px;border:1px solid #999} }
+
+.ax-vfade .ax-hv{animation:axVfade .8s ease}
+@keyframes axVfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ax-vfade .ax-hv{animation:none}}

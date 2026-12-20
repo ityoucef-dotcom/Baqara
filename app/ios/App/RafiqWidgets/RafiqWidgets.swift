@@ -70,10 +70,10 @@ struct NextPrayerView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     if let q = iq, let at = q.iqama {
                         Text("إقامة " + q.name).font(.headline).widgetAccentable()
-                        Text(at, style: .timer).font(.caption.monospacedDigit())
+                        Text(at, style: .timer).font(.caption.monospacedDigit()).environment(\.layoutDirection, .leftToRight)
                     } else if let n {
                         HStack { Text(n.name).font(.headline).widgetAccentable(); Spacer(); Text(RafiqStore.hm(n.at)).font(.headline) }
-                        Text(n.at, style: .timer).font(.caption.monospacedDigit())
+                        Text(n.at, style: .timer).font(.caption.monospacedDigit()).environment(\.layoutDirection, .leftToRight)
                         if let q = n.iqama { Text("الإقامة " + RafiqStore.hm(q)).font(.caption2) }
                     } else {
                         Text("افتح رفيق").font(.caption)
@@ -284,7 +284,7 @@ struct TasbihWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "RafiqTasbih", provider: TasbihProvider()) { e in
             TasbihFace(step: e.step, n: e.n, total: e.total,
-                       tap: { AnyView(Button(intent: TasbihTapIntent()) { $0 }.buttonStyle(.plain)) }) {
+                       tap: { face in AnyView(Button(intent: TasbihTapIntent()) { face }.buttonStyle(.plain)) }) {
                 Button(intent: TasbihResetIntent()) { ResetLabel() }.buttonStyle(.plain)
             }
             .containerBackground(for: .widget) { RW.dark }

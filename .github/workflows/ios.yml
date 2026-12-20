@@ -42,7 +42,7 @@ jobs:
           xcrun swiftc -parse-as-library -target arm64-apple-macos14.0 App/RafiqShared/RafiqData.swift App/RafiqWidgets/WidgetViews.swift widget-shots.swift -o widget-shots-bin
           ./widget-shots-bin
           ls -l shots
-          for f in shots/*.png; do n=$(basename $f .png); base64 -i $f | tr -d '\n' | fold -w 2000 | sed "s/^/ISHOT$n /"; done
+          for f in shots/*.png; do n=$(basename $f .png); base64 -i $f | tr -d '\n' | fold -w 2000 | sed "s/^/ISHOT$n /"; echo; done
       - uses: actions/upload-artifact@v4
         with:
           name: iphone-widget-shots

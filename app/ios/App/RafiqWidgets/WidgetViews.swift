@@ -78,6 +78,7 @@ struct NextPrayerFace: View {
         HStack(spacing: 4) {
             Text("بعد").font(.system(size: 13)).foregroundStyle(RW.mint)
             Text(d, style: .timer).font(.system(size: 16, weight: .bold).monospacedDigit()).foregroundStyle(RW.gold300)
+                .environment(\.layoutDirection, .leftToRight)   // keep h:mm:ss in order inside the Arabic layout
         }
     }
 }
@@ -221,7 +222,13 @@ struct TasbihFace<Reset: View>: View {
                     Text(RW.tasbih[step % RW.tasbih.count]).font(.system(size: 14, weight: .bold)).foregroundStyle(RW.gold300)
                         .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
                     Text("من " + RafiqStore.num(RW.tasbihN[step % RW.tasbihN.count])).font(.system(size: 11)).foregroundStyle(RW.mint)
-                    ProgressView(value: Double(min(total, 100)), total: 100).tint(RW.gold400)
+                    GeometryReader { g in
+                        ZStack(alignment: .trailing) {
+                            Capsule().fill(Color.white.opacity(0.15))
+                            Capsule().fill(RW.gold400).frame(width: g.size.width * CGFloat(min(total, 100)) / 100)
+                        }
+                    }
+                    .frame(height: 6)
                     Text(total >= 100 ? "تمّت المئة ✓" : "المجموع " + RafiqStore.num(total) + " / ١٠٠").font(.system(size: 10)).foregroundStyle(RW.mint)
                 }
                 .contentShape(Rectangle())

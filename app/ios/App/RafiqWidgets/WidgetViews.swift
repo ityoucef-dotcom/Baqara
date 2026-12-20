@@ -223,7 +223,7 @@ struct TasbihFace<Reset: View>: View {
                         .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.6)
                     Text("من " + RafiqStore.num(RW.tasbihN[step % RW.tasbihN.count])).font(.system(size: 11)).foregroundStyle(RW.mint)
                     GeometryReader { g in
-                        ZStack(alignment: .trailing) {
+                        ZStack(alignment: .leading) {   // leading = right side in the Arabic layout
                             Capsule().fill(Color.white.opacity(0.15))
                             Capsule().fill(RW.gold400).frame(width: g.size.width * CGFloat(min(total, 100)) / 100)
                         }

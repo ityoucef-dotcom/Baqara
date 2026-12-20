@@ -53,3 +53,62 @@ worshipTick = function(now){
       markFired("iq_"+k); if (!window.__nativeRings) chime();
       showAlert({kind:"pre", title:`إقامة صلاة ${PNAMES[k]}`, sub:`حان وقت الإقامة (${hm(at)}). قم إلى الصلاة`, actions:[{t:"حسناً", cls:"primary"}]}); } }
 };
+
+/* ---- بعد كل أذان: الإقامة تحت كل وقت في الرئيسية، عدّاد «الإقامة بعد» بين الأذان والإقامة، وذكر وقت الإقامة في تنبيه الأذان وإشعاره ---- */
+function iqWin(now){
+  now = now || new Date(); const t = dayTimes(now);
+  for (const k of IQ_P){ if (iqFri(k, now) || !t[k] || isNaN(t[k])) continue; const at = iqAt(k, t);
+    if (at && now >= t[k] && now < at) return {k, adhan:t[k], at}; }
+  return null;
+}
+const iqLeft = ms => { const s = Math.max(0, Math.ceil(ms/1000)), m = Math.floor(s/60), x = s%60; return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"); };
+function iqWinHTML(w){
+  return `<div class="iq-win" data-iqwin="${+w.at}" role="status"><span>${ic("mosque")}أُذّن لصلاة ${PNAMES[w.k]}</span><span>الإقامة بعد <b class="num" data-iqcd>${iqLeft(w.at - new Date())}</b> <small class="num">(${hm(w.at)})</small></span></div>`;
+}
+let iqTimer = null;
+function iqStartTimer(){
+  clearInterval(iqTimer);
+  iqTimer = setInterval(()=>{ const els = document.querySelectorAll("[data-iqwin]"); if (!els.length){ clearInterval(iqTimer); return; }
+    const now = Date.now();
+    els.forEach(el=>{ const left = +el.dataset.iqwin - now;
+      if (left <= 0){ el.classList.add("now"); el.innerHTML = `<span>${ic("mosque")}حان وقت الإقامة</span><span>قم إلى الصلاة</span>`; el.removeAttribute("data-iqwin"); setTimeout(()=>el.remove(), 3*60000); return; }
+      const cd = el.querySelector("[data-iqcd]"); if (cd) cd.textContent = iqLeft(left); }); }, 1000);
+}
+if (typeof hbPrayerHTML === "function"){
+  const _hbIq = hbPrayerHTML;
+  hbPrayerHTML = function(){
+    const html = _hbIq.apply(this, arguments), tp = document.createElement("template"); tp.innerHTML = html;
+    const now = new Date(), t = dayTimes(now), ks = ["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+    tp.content.querySelectorAll(".hb-t").forEach((el,i)=>{ const k = ks[i]; if (!IQ_P.includes(k)) return;
+      if (iqFri(k, now)){ el.insertAdjacentHTML("beforeend", `<small class="iq">الجمعة</small>`); return; }
+      const at = iqAt(k, t); if (at) el.insertAdjacentHTML("beforeend", `<small class="iq"><i>الإقامة</i><span class="num">${hm(at)}</span></small>`); });
+    const w = iqWin(now), nx = tp.content.querySelector(".hb-next");
+    if (w && nx) nx.insertAdjacentHTML("beforebegin", iqWinHTML(w));
+    if (w) setTimeout(iqStartTimer, 0);
+    return tp.innerHTML;
+  };
+}
+const _rpIq2 = renderPrayer;
+renderPrayer = function(){
+  _rpIq2.apply(this, arguments);
+  const pb = $("#view .pbig"), w = iqWin();
+  if (pb && w && !document.querySelector("#view .iq-win")){ pb.insertAdjacentHTML("afterend", iqWinHTML(w)); iqStartTimer(); }
+};
+const _saIq = showAlert;
+showAlert = function(o){
+  if (o && o.kind==="adhan" && !o._iq){
+    const k = IQ_P.find(x=>o.title && o.title.endsWith(PNAMES[x])), now = new Date();
+    if (k){ o = Object.assign({}, o, {_iq:1});
+      if (iqFri(k, now)) o.sub = (o.sub||"") + " · صلاة الجمعة";
+      else { const at = iqAt(k, dayTimes(now)); if (at) o.sub = (o.sub||"") + ` · الإقامة ${hm(at)} (بعد ${AR(IQ()[k])} دقيقة)`; } }
+  }
+  return _saIq.call(this, o);
+};
+const _reIq2 = reminderEvents;
+reminderEvents = function(days){
+  const ev = _reIq2.apply(this, arguments);
+  for (const e of ev){ if (e.group!=="prayer" || !/^salat-/.test(e.key)) continue; const k = e.key.slice(6); if (!IQ_P.includes(k)) continue;
+    if (iqFri(k, e.at)){ e.desc += ". صلاة الجمعة"; continue; }
+    const m = IQ()[k]; if (m) e.desc += `. الإقامة ${hm(new Date(+e.at + m*60000))} (بعد ${AR(m)} دقيقة)`; }
+  return ev;
+};

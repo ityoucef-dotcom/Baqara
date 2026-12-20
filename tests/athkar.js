@@ -8,6 +8,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + 
     console.log(name);
     const c = await b.newContext(ctx), p = await c.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
+    p.addInitScript(() => { const st = document.createElement('style'); st.textContent = '.alertbox{display:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(st)); });
+    await p.clock.setFixedTime(new Date('2027-01-20T10:00:00'));
     await p.goto(BASE + '#adhkar'); await p.waitForTimeout(1800);
     ok(await p.$('[data-adkseg="x"]') !== null, 'adhkar tabs have «المزيد»');
     await p.click('[data-adkseg="x"]'); await p.waitForTimeout(300);

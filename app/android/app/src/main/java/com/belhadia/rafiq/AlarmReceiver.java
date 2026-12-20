@@ -16,6 +16,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                 || "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED".equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action) || Intent.ACTION_TIME_CHANGED.equals(action)) {
             Alarms.reschedule(c);
+            try { Widgets.updateAll(c); } catch (Exception e) { /* widgets are optional */ }
             return;
         }
         // anything else is ignored here: this receiver is exported for the system broadcasts above,

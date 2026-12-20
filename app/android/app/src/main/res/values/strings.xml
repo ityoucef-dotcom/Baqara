@@ -4,4 +4,14 @@
     <string name="title_activity_main">رفيق حفظ القرآن</string>
     <string name="package_name">com.belhadia.rafiq</string>
     <string name="custom_url_scheme">com.belhadia.rafiq</string>
+    <string name="widget_next_desc">الصلاة القادمة ووقتها وعدّ تنازلي لها، ووقت الإقامة</string>
+    <string name="widget_times_desc">مواقيت الصلوات الست لليوم مع التاريخ الهجري</string>
+    <string name="widget_dhikr_desc">ذكر يتجدد كل نصف ساعة: أذكار الصباح والمساء في وقتها</string>
+    <string name="widget_wird_desc">ورد الحفظ اليوم وأول آياته، وهل أنجزته</string>
+    <string name="widget_tasbih_desc">سبحة تعدّ بلمسة: تسبيح دبر الصلاة حتى المئة</string>
+    <string name="widget_next_name">الصلاة القادمة</string>
+    <string name="widget_times_name">مواقيت الصلاة</string>
+    <string name="widget_dhikr_name">ذكر</string>
+    <string name="widget_wird_name">ورد اليوم</string>
+    <string name="widget_tasbih_name">السبحة</string>
 </resources>

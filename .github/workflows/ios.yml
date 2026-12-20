@@ -1,8 +1,8 @@
 name: iOS app
 on:
   push:
-    branches: [ios-app]
-    paths: ["app/**", "index.html", "tafsir/**", ".github/workflows/ios.yml"]
+    branches: [ios-app, "claude/**"]
+    paths: ["app/**", "index.html", "tafsir/**", "src/watch.js", "src/widgets.js", ".github/workflows/ios.yml"]
   workflow_dispatch:
     inputs:
       upload:
@@ -35,11 +35,75 @@ jobs:
           F=$(find "$(xcode-select -p)/Platforms/iPhoneOS.platform" -path "*AlarmKit.framework*" -name "arm64e-apple-ios.swiftinterface" | head -1)
           echo "$F"
           grep -nE "public (init|static func|func|var|struct|enum)|^@available" "$F" | grep -iE "AlarmConfiguration|init\(|schedule|cancel|Alert\(|AlertSound|requestAuthorization|authorizationState|alarms" | head -80
+      - name: iPhone widget pictures (sample data, drawn on the Mac)
+        continue-on-error: true
+        working-directory: app/ios
+        run: |
+          xcrun swiftc -parse-as-library -target arm64-apple-macos14.0 App/RafiqShared/RafiqData.swift App/RafiqWidgets/WidgetViews.swift widget-shots.swift -o widget-shots-bin
+          ./widget-shots-bin
+          ls -l shots
+          for f in shots/*.png; do n=$(basename $f .png); base64 -i $f | tr -d '\n' | fold -w 2000 | sed "s/^/ISHOT$n /"; echo; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iphone-widget-shots
+          path: app/ios/shots
+          if-no-files-found: ignore
+      - name: Build the iPhone widgets for simulator (no signing)
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme RafiqWidgets -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build > widgets.log 2>&1 && ok=1 || ok=0
+          grep -E "error:" widgets.log | sort -u | head -40 || true
+          tail -15 widgets.log
+          test $ok -eq 1
+      - name: Build the Apple Watch app for simulator (no signing)
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -list -project App.xcodeproj
+          xcodebuild -project App.xcodeproj -scheme RafiqWatch -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build > watch.log 2>&1 && ok=1 || ok=0
+          grep -E "error:" watch.log | sort -u | head -40 || true
+          tail -15 watch.log
+          test $ok -eq 1
+      - name: Watch screenshots (simulator, sample data)
+        continue-on-error: true
+        working-directory: app/ios/App
+        run: |
+          xcrun simctl list runtimes | grep -i watch || { echo "no watchOS simulator runtime on this runner"; exit 0; }
+          DT=$(xcrun simctl list devicetypes | grep -i "Apple Watch" | grep -E "Series (9|1[0-9]) \(4[2-6]mm\)" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+          RT=$(xcrun simctl list runtimes | grep -i watchos | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
+          echo "$DT / $RT"
+          UDID=$(xcrun simctl create shot "$DT" "$RT")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcodebuild -project App.xcodeproj -scheme RafiqWatch -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath wdd CODE_SIGNING_ALLOWED=NO build > wshot.log 2>&1 || { tail -20 wshot.log; exit 1; }
+          APP=$(find wdd/Build/Products -name RafiqWatch.app -path "*watchsimulator*" | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl spawn "$UDID" defaults write com.belhadia.rafiq.watchkitapp rafiq.payload -string "$(cat ../watch-sample.json)"
+          mkdir -p shots
+          for i in 0 1 2 3; do
+            xcrun simctl terminate "$UDID" com.belhadia.rafiq.watchkitapp 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.belhadia.rafiq.watchkitapp -tab $i
+            sleep 6
+            xcrun simctl io "$UDID" screenshot shots/watch-$i.png
+          done
+          ls -l shots
+          find ~/Library/Logs/DiagnosticReports -name "RafiqWatch*" -newer ../watch-sample.json 2>/dev/null | head -2 | xargs -I{} sh -c 'echo "== {}"; head -c 6000 "{}"' || true
+          # also print them into the log (base64), so they can be read where artifact downloads are blocked
+          for i in 0 1 2 3; do base64 -i shots/watch-$i.png | tr -d '\n' | fold -w 2000 | sed "s/^/SHOT$i /"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: app/ios/App/shots
+          if-no-files-found: ignore
+      # no -sdk here: the iPhone app embeds the watch app, which builds for watchOS in the same run
       - name: Build for simulator (no signing)
         working-directory: app/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 && ok=1 || ok=0
           grep -E "error:|warning: .*AppDelegate" build.log | sort -u | head -40 || true
           tail -15 build.log
@@ -48,16 +112,22 @@ jobs:
         working-directory: app/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd \
+            -destination 'generic/platform=iOS' -derivedDataPath dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > dev.log 2>&1 || { grep -E "error:" dev.log | sort -u | head -40; tail -15 dev.log; exit 1; }
           rm -rf Payload && mkdir Payload
           cp -R dd/Build/Products/Release-iphoneos/App.app Payload/
+          ls Payload/App.app/Watch Payload/App.app/PlugIns
+          zip -qry Rafiq-with-watch.ipa Payload
+          # the sideload copy stays iPhone-only, as before (free sideloading tools may refuse watch apps)
+          rm -rf Payload/App.app/Watch
           zip -qry Rafiq.ipa Payload
-          ls -lh Rafiq.ipa
+          ls -lh Rafiq.ipa Rafiq-with-watch.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: Rafiq-ipa
-          path: app/ios/App/Rafiq.ipa
+          path: |
+            app/ios/App/Rafiq.ipa
+            app/ios/App/Rafiq-with-watch.ipa
           compression-level: 0
       - name: Archive and upload to TestFlight
         if: ${{ inputs.upload }}

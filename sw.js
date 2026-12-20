@@ -1,10 +1,10 @@
-/* offline cache for the Baqarah companion: app shell precached, recitations cached on demand or by "download all" */
-const SHELL = "shell-c22f2e1f", AUDIO = "audio-v1", LIB = "lib-v1";
+/* offline cache for the Baqarah companion: app shell precached (bypassing the HTTP cache), recitations cached on demand or by "download all" */
+const SHELL = "shell-c1eeee1c", AUDIO = "audio-v1", LIB = "lib-v1";
 const QURAN = "data/quran-9894c6d4.js"; // Quran text, kept apart from the page so updates stay small
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "adhan/madinah.mp3"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(Promise.all([caches.open(SHELL).then(c => c.addAll(SHELL_FILES)),
+  e.waitUntil(Promise.all([caches.open(SHELL).then(c => c.addAll(SHELL_FILES.map(u => new Request(u, {cache: "reload"})))),
     caches.open(LIB).then(async c => { if (!(await c.match(QURAN))) await c.add(QURAN); })]).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
@@ -57,7 +57,8 @@ self.addEventListener("fetch", e => {
     const c = await caches.open(SHELL);
     const key = req.mode === "navigate" ? "index.html" : req;
     const hit = await c.match(key, { ignoreSearch: true });
-    const net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; }).catch(() => null);
+    // skip the browser's HTTP cache (GitHub Pages lets it keep files 10 minutes) so the stored copy is the newest
+    const net = fetch(req.mode === "navigate" ? new Request(req.url, {cache: "no-cache"}) : new Request(req, {cache: "no-cache"})).then(r => { if (r.ok) c.put(key, r.clone()); return r; }).catch(() => null);
     return hit || (await net) || new Response("", { status: 504 });
   })());
 });

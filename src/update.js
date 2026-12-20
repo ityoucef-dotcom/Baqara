@@ -29,8 +29,8 @@ async function checkUpdate(btn){
   // web / iPhone / laptop: re-download the app files, then reload
   try {
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
-    if (remote && remote === local){ done(); toast("عندك آخر نسخة ✓"); return; }
-    toast("جارٍ تنزيل آخر نسخة…");
+    // same version name can still hold an old page (fetched from the browser's HTTP cache), so always refresh the files
+    toast(remote && remote === local ? "جارٍ التأكد من آخر نسخة…" : "جارٍ تنزيل آخر نسخة…");
     await fetch("index.html", {cache:"reload"}).catch(()=>{});
     if (reg) await reg.update().catch(()=>{});
     const ks = await caches.keys(); await Promise.all(ks.filter(k=>/^shell-/.test(k)).map(k=>caches.delete(k)));

@@ -37,8 +37,9 @@
 - الإضافات الجديدة في `src/NAME.js` و`src/NAME.css`، وتُدمج بالأمر:
   `python3 tools/inject.py index.html mazen muhasaba islamic android reciters qibla library car adkaudio adhkar2 colors videos update riwayat mqaudio ruqdurus iqama security order plans homehub extras progress session focus layout ahead themefonts theme athkar4 athkar3 athkar2 athkar1 athkardata`
   (كل وحدة تُوضع قبل التي دُمجت قبلها، فالترتيب مهم) ثم يُحدَّث رقم النسخة في `sw.js`.
+  والوحدتان `athkar5data athkar5` (تنظيم الأذكار وكتب الأذكار) تُوضعان دائماً بعد كل الوحدات: `python3 tools/inject.py index.html athkar5data athkar5`. نصوصها تُبنى من `tools/athkar5_spec.py` بالأمر `python3 tools/build_athkar5.py` (يقطع الأحاديث حرفياً من `data/hadith` ويرفض الضعيف).
 - **الثيم:** كل الألوان والخطوط والمسافات والحواف والظلال والحركة في ملف واحد `src/theme.css` (يُدمج آخر الوحدات). خط الواجهة Tajawal مضمّن في `src/themefonts.css` ويُبنى بـ `tools/build_theme_fonts.py`.
-- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` و`node tests/mazen.js` و`node tests/redesign.js` و`node tests/security.js` و`node tests/theme.js` و`node tests/ahead.js` (تحتاج Playwright).
+- الاختبارات: شغّل `python3 -m http.server 8765` ثم `node tests/suite.js` و`node tests/mazen.js` و`node tests/redesign.js` و`node tests/security.js` و`node tests/theme.js` و`node tests/ahead.js` و`node tests/athkar5.js` (تحتاج Playwright).
 - سياسة أمان المحتوى (CSP) تُكتب تلقائياً بعد كل دمج عبر `tools/csp.py`.
 - تطبيقا الهاتف (Capacitor) في الفرع `ios-app` داخل المجلد `app/`:
   - أندرويد: `cd app && npm ci && npm run android` ثم `cd android && ./gradlew assembleDebug`

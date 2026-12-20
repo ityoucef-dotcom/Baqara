@@ -10,6 +10,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + 
     p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
     const st = () => p.evaluate(() => JSON.parse(localStorage.getItem('baqarah30') || '{}'));
     const go = async k => { await p.click('[data-adkseg="x"]'); await p.waitForTimeout(120); if (k !== 'x') { await p.click(`[data-axgo="${k}"]`); await p.waitForTimeout(200); } };
+    p.addInitScript(() => { const st = document.createElement('style'); st.textContent = '.alertbox{display:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(st)); });
+    await p.clock.setFixedTime(new Date('2027-01-20T10:00:00'));
     await p.goto(BASE + '#adhkar'); await p.waitForTimeout(1800);
     await p.click('[data-adkseg="m"]'); await p.waitForTimeout(200);
     ok(await p.$$eval('.ax-gr', a => a.length) > 5, 'grade badges on morning adhkar');
@@ -36,7 +38,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + 
     await p.click('[data-adkseg="m"]'); await p.waitForTimeout(200);
     const dl2 = p.waitForEvent('download', {timeout: 5000}).catch(() => null);
     await p.click('[data-axshr="1"]'); ok(!!(await dl2), 'dhikr image share');
-    await p.click('[data-adkseg="t"]'); await p.waitForTimeout(200);
+    await p.click('[data-adkseg="x"]'); await p.waitForTimeout(150); await p.click('[data-axgo="t"]'); await p.waitForTimeout(200);
     ok(await p.$('#axMic') !== null, 'voice counter button in tasbih');
     ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
     await c.close();

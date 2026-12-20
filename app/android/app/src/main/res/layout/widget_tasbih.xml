@@ -33,7 +33,7 @@
             android:paddingEnd="10dp"
             android:paddingTop="3dp"
             android:paddingBottom="3dp"
-            android:text="↺ من جديد"
+            android:text="↺"
             android:textColor="#FBF6E8"
             android:textSize="11sp" />
     </LinearLayout>

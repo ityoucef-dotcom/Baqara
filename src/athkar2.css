@@ -1,0 +1,35 @@
+/* الأذكار (المرحلة ٢) */
+.ax-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.ax-gr{font-size:12px;padding:1px 8px;border-radius:var(--r-pill);font-weight:700}
+.ax-gr.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.ax-gr.q{background:var(--gold-soft);color:var(--gold-700,#8a6a2a)}
+.ax-from{font-size:12px;padding:1px 8px;border-radius:var(--r-pill);background:var(--sunk);color:var(--muted)}
+.ax-tb{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--raised);color:var(--muted);cursor:pointer;padding:0}
+.ax-tb svg{width:16px;height:16px}
+.ax-tb.on{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.ax-tb.on svg{fill:currentColor}
+.ax-empty{display:grid;place-items:center;gap:8px;padding:30px 10px;text-align:center;color:var(--muted)}.ax-empty svg{width:40px;height:40px;opacity:.6}
+.ax-edit textarea,.ax-edit>input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--raised);color:var(--ink);font:inherit;resize:vertical}
+.ax-mkl{display:grid;gap:6px;margin:8px 0}.ax-mkl .chip svg{width:14px;height:14px}
+.ax-cseg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ax-cprev{display:grid;place-items:center;margin-top:8px}
+.ax-cprev canvas{width:min(100%,420px);height:auto;border-radius:var(--r-md);box-shadow:var(--sh-2)}
+.ax-bk{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ax-bk label{cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ax-bk input{accent-color:var(--accent)}
+.ax-mic{display:grid;justify-items:center;gap:6px;margin-top:12px;text-align:center}
+.ax-mic .btn{display:inline-flex;align-items:center;gap:6px}.ax-mic .btn.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ax-mic svg{width:18px;height:18px}
+#axPrint{display:none}
+@media print{
+  body.ax-printing>*:not(#axPrint){display:none!important}
+  body.ax-printing{background:#fff!important}
+  body.ax-printing #axPrint{display:block;color:#111;font-family:var(--f-ui);direction:rtl}
+  #axPrint header{text-align:center;border-bottom:2px solid #a9873f;margin-bottom:12px}
+  #axPrint h1{font-size:26px;margin:0}#axPrint header p{margin:4px 0 10px;color:#555}
+  #axPrint h2{font-size:20px;color:#0a3d30;border-bottom:1px solid #ddd;padding-bottom:4px;break-after:avoid}
+  #axPrint article{break-inside:avoid;margin:0 0 12px}
+  #axPrint h3{font-size:14px;margin:0 0 4px;color:#8a6a2a}
+  #axPrint .t,#axPrint .q{font-family:var(--f-q);font-size:19px;line-height:2.1}
+  #axPrint .m,#axPrint .pre{font-size:11px;color:#555;margin:2px 0}
+  #axPrint section+section{break-before:page}
+}

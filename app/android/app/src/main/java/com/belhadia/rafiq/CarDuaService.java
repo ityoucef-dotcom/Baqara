@@ -7,6 +7,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.content.res.AssetFileDescriptor;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -18,11 +22,53 @@ import java.util.List;
 import java.util.Locale;
 import org.json.JSONArray;
 
-/** Reads the riding (and travel) du'a with the phone's text-to-speech, on the media stream so it plays through the car. */
+/** Reads the riding (and travel) du'a on the media stream so it plays through the car: Mazen's recordings
+ *  (www/audio/mazen/<hash>.mp3, same hash as mzHash() in src/mazen.js) when every part is recorded, else text-to-speech. */
 public class CarDuaService extends Service {
     static final String ACTION_STOP = "com.belhadia.rafiq.STOP_CAR_DUA";
     private TextToSpeech tts;
     private final List<String> parts = new ArrayList<>();
+    private MediaPlayer mp;
+    private final Handler h = new Handler(Looper.getMainLooper());
+
+    /** FNV-1a 32-bit over the UTF-16 units of the trimmed text, as mzHash() in the web app. */
+    static String mzHash(String t) {
+        String s = t.replaceAll("<[^>]+>", "").trim();
+        int x = 0x811c9dc5;
+        for (int i = 0; i < s.length(); i++) { x ^= s.charAt(i); x *= 0x01000193; }
+        return String.format("%08x", x);
+    }
+
+    private List<String> recordings() {
+        List<String> out = new ArrayList<>();
+        for (String t : parts) {
+            String f = "public/audio/mazen/" + mzHash(t) + ".mp3";
+            try { getAssets().openFd(f).close(); out.add(f); } catch (Exception e) { return null; }
+        }
+        return out;
+    }
+
+    private void playFrom(List<String> files, int k) {
+        if (k >= files.size()) { stopSelf(); return; }
+        try {
+            releasePlayer();
+            mp = new MediaPlayer();
+            mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+            AssetFileDescriptor fd = getAssets().openFd(files.get(k));
+            mp.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
+            fd.close();
+            mp.setOnCompletionListener(m -> h.postDelayed(() -> playFrom(files, k + 1), 900));
+            mp.setOnErrorListener((m, w, e) -> { stopSelf(); return true; });
+            mp.prepare();
+            mp.start();
+        } catch (Exception e) { stopSelf(); }
+    }
+
+    private void releasePlayer() {
+        h.removeCallbacksAndMessages(null);
+        if (mp != null) { try { mp.stop(); } catch (Exception ignored) {} try { mp.release(); } catch (Exception ignored) {} mp = null; }
+    }
 
     static List<String> stored(android.content.Context c, Intent i) {
         List<String> out = new ArrayList<>();
@@ -54,6 +100,8 @@ public class CarDuaService extends Service {
         else startForeground(43, n);
         if (parts.isEmpty()) { stopSelf(); return START_NOT_STICKY; }
         shutdown();
+        List<String> rec = recordings();
+        if (rec != null) { playFrom(rec, 0); return START_NOT_STICKY; }
         tts = new TextToSpeech(this, status -> {
             if (status != TextToSpeech.SUCCESS || tts == null) { stopSelf(); return; }
             int r = tts.setLanguage(new Locale("ar"));
@@ -76,6 +124,7 @@ public class CarDuaService extends Service {
     }
 
     private void shutdown() {
+        releasePlayer();
         if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception ignored) {} tts = null; }
     }
 

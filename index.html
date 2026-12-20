@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-VrAllEiUZo1FaPkM/R/gEmrfLm5iskwB0HqzACyybOg=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-rB/vUPrEV0DesoV5ecFewBwh60dQBUZ0IqtqTT4fij4=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-RodVxmRe+256+U9rPXnn8QJZL3fjQPlVqEm1CgVJCPE=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-/Zo09yD6ORQyAfcsM1KREvPAZGOwIwRSyybbMbLjAnw=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -15,7 +15,10 @@
     // a new version takes over: reload once so the fresh page is shown
     const had = !!navigator.serviceWorker.controller; let reloaded = false;
     navigator.serviceWorker.addEventListener("controllerchange", ()=>{ if (had && !reloaded && !busy){ reloaded = true; location.reload(); } });
-    navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
+    navigator.serviceWorker.register("sw.js").then(r=>{ r.update();
+      // an app reopened from the background (iPhone) never navigates again: look for a new version when it comes back
+      document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "visible") r.update().catch(()=>{}); });
+    }).catch(()=>{});
   }
 
   async function count(sa){
@@ -8800,8 +8803,8 @@ async function checkUpdate(btn){
   // web / iPhone / laptop: re-download the app files, then reload
   try {
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
-    if (remote && remote === local){ done(); toast("عندك آخر نسخة ✓"); return; }
-    toast("جارٍ تنزيل آخر نسخة…");
+    // same version name can still hold an old page (fetched from the browser's HTTP cache), so always refresh the files
+    toast(remote && remote === local ? "جارٍ التأكد من آخر نسخة…" : "جارٍ تنزيل آخر نسخة…");
     await fetch("index.html", {cache:"reload"}).catch(()=>{});
     if (reg) await reg.update().catch(()=>{});
     const ks = await caches.keys(); await Promise.all(ks.filter(k=>/^shell-/.test(k)).map(k=>caches.delete(k)));

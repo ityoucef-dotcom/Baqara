@@ -1,0 +1,3 @@
+/* زر «الورد التالي» على الرئيسية (الألوان من src/theme.css) */
+.ah-next span{display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.ah-next small{font-size:var(--fs-sm,14px);font-weight:600;opacity:.8}

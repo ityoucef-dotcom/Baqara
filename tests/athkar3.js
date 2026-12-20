@@ -1,0 +1,53 @@
+// Stage 3 (src/athkar3.js): node tests/athkar3.js  (serve repo root on :8765)
+const {chromium, devices} = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765/';
+let fails = 0; const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fails++; };
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, ctx] of [['phone', {...devices['iPhone 13']}], ['laptop', {viewport:{width:1366, height:850}}]]) {
+    console.log(name);
+    const c = await b.newContext({...ctx, acceptDownloads: true}), p = await c.newPage(); const errs = [];
+    p.addInitScript(() => { const st = document.createElement('style'); st.textContent = '.alertbox{display:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(st)); });
+    p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
+    await p.clock.setFixedTime(new Date('2027-01-20T10:00:00'));
+    const st = () => p.evaluate(() => JSON.parse(localStorage.getItem('baqarah30') || '{}'));
+    const go = async k => { await p.click('[data-adkseg="x"]'); await p.waitForTimeout(120); await p.click(`[data-axgo="${k}"]`); await p.waitForTimeout(250); };
+    await p.goto(BASE); await p.waitForTimeout(1800);
+    ok(/رجب|شعبان/.test(await p.$eval('#axHead .ax-hdt b', e => e.textContent)), 'home shows hijri date');
+    ok(await p.$('#axHead .adk-q') !== null, 'verse of the day');
+    ok(/أذكار الصباح/.test(await p.$eval('#axNow', e => e.textContent)), 'morning moment card at 10am');
+    ok(/حتى رمضان/.test(await p.$eval('#axRam', e => e.textContent)), 'ramadan countdown on home (<60 days)');
+    await p.click('#axSay'); await p.waitForTimeout(300);
+    await p.fill('#saQ', 'المطر'); await p.waitForTimeout(100);
+    const vis = await p.$$eval('[data-say]', a => a.filter(x => !x.hidden).length); ok(vis >= 1 && vis < 5, 'what-to-say search filters');
+    await p.click('[data-say]:not([hidden])'); await p.waitForTimeout(200);
+    ok(await p.$('#saOut .adk') !== null, 'what-to-say shows the dhikr');
+    await p.keyboard.press('Escape'); await p.evaluate(() => { const x = document.querySelector('.sheet-x,[data-close]'); if (x) x.click(); }); await p.waitForTimeout(300);
+    await p.goto(BASE + '#adhkar'); await p.waitForTimeout(1500);
+    await go('xr');
+    ok(await p.$$eval('[data-adk]', a => a.length) >= 15, 'ramadan adhkar list');
+    await p.click('[data-qd="+"]'); await p.click('[data-qd="+"]'); await p.click('[data-qd="done"]'); await p.waitForTimeout(150);
+    const q = (await st()).qada; ok(q && q.owe === 2 && q.log.length === 1, 'qada tracker saved');
+    ok(/١/.test(await p.$eval('#axRam .ax-qd', e => e.textContent)), 'qada shows remaining');
+    await go('xk');
+    ok(await p.$$eval('.ax-cd', a => a.length) === 31, 'calendar month grid (Jan)');
+    await p.click('[data-calm="1"]'); await p.waitForTimeout(200);
+    ok(/رمضان/.test(await p.$eval('.ax-nahy', e => e.textContent)), 'Feb 2027 calendar lists 1 Ramadan');
+    await p.fill('#cvG', '2027-03-10'); await p.dispatchEvent('#cvG', 'change');
+    ok(/شوال|شوّال/.test(await p.$eval('#cvGo', e => e.textContent)), 'gregorian → hijri');
+    await p.fill('#cvHd', '9'); await p.selectOption('#cvHm', '12'); await p.fill('#cvHy', '1448'); await p.click('#cvH');
+    ok(/2027|٢٠٢٧/.test(await p.$eval('#cvHo', e => e.textContent)), 'hijri → gregorian (Arafah 1448)');
+    await go('xt');
+    ok(await p.$$eval('.ax-tb tbody tr', a => a.length) === 31, 'monthly prayer table');
+    await p.click('#tbPr'); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => document.querySelectorAll('#axPrint .ax-tb tr').length) === 32, 'table ready to print');
+    await p.goto(BASE); await p.waitForTimeout(1500);
+    await p.click('[data-lay="simple"]'); await p.waitForTimeout(400);
+    ok((await st()).prefs.homeLay === 'simple' && await p.$('.wrap.fc.lay-simple') !== null, 'home layout choice saved');
+    await p.click('[data-lay="orig"]'); await p.waitForTimeout(300);
+    ok(await p.$$eval('#axHead', a => a.length) === 1, 'header not duplicated');
+    ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
+    await c.close();
+  }
+  await b.close(); console.log(fails ? `${fails} FAILED` : 'all passed'); process.exit(fails ? 1 : 0);
+})();

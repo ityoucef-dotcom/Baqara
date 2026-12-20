@@ -1,0 +1,63 @@
+/* المرحلة ٣: رأس الرئيسية، ذكر الساعة، رمضان، التقويم، جدول الشهر */
+.ax-head{display:grid;gap:10px;padding:14px 16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.ax-hdt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ax-hdt b{font-size:var(--fs-lg);color:var(--accent)}
+.ax-hdt small{color:var(--muted);font-size:var(--fs-sm)}
+.ax-hv{cursor:pointer;text-align:center;padding:10px 6px 4px;border-top:1px dashed var(--line)}
+.ax-hv .adk-q{font-size:1.35rem;line-height:2.1}
+.ax-hv small{display:block;color:var(--gold);font-size:var(--fs-xs);margin-top:2px}
+.ax-nowc{display:grid;gap:12px;padding:16px;border-radius:var(--r-lg);margin:12px 0;background:linear-gradient(135deg,var(--accent-soft),var(--gold-soft));border:1px solid var(--line)}
+.ax-nowt small{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:var(--fs-xs)}
+.ax-nowt small svg{width:15px;height:15px}
+.ax-nowt b{display:block;font-size:var(--fs-lg);margin:4px 0}
+.ax-nowt p{margin:0;line-height:1.9;color:var(--ink)}
+.ax-nowb{display:flex;gap:8px;flex-wrap:wrap}
+.ax-nowb .btn{flex:1 1 140px}
+.ax-ram{display:grid;gap:10px;padding:14px 16px;border-radius:var(--r-lg);margin:12px 0;background:var(--surface);border:1px solid var(--gold)}
+.ax-ram.in{background:linear-gradient(135deg,var(--surface),var(--gold-soft))}
+.ax-ramt{display:flex;gap:12px;align-items:flex-start}
+.ax-ramt>svg{width:28px;height:28px;color:var(--gold);flex:none}
+.ax-ramt b{display:block;font-size:var(--fs-lg)}
+.ax-ramt span{color:var(--muted);line-height:1.8}
+.ax-qd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--line)}
+.ax-qdb{display:flex;gap:6px}
+.ax-qdb .chip svg{width:15px;height:15px}
+.ax-ramgo{justify-self:start}
+.ax-lay{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 6px;color:var(--muted)}
+.ax-lay .seg{margin:0}
+/* المبسّط: يخفي ما سوى الأساسيات */
+.fc.lay-simple .ax-hv,.fc.lay-simple .fc-three,.fc.lay-simple .th-quick{display:none}
+.fc.lay-simple [data-hb]{display:none}
+/* البطاقات: المجموعات بطاقات أوسع */
+.fc.lay-cards .ax-head,.fc.lay-cards .ax-nowc,.fc.lay-cards .ax-ram{box-shadow:var(--sh-2)}
+.fc.lay-cards .ax-nowc{background:var(--card,var(--surface))}
+.ax-say h2{display:flex;gap:8px;align-items:center;margin:0 0 6px}
+.ax-say input{width:100%;margin:8px 0}
+.ax-sayl{display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow:auto;padding:2px}
+#saOut .adk{margin-top:12px}
+.ax-calh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px;text-align:center}
+.ax-calh b{display:block}
+.ax-calh small{color:var(--muted)}
+.ax-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ax-cal>span{text-align:center;font-size:var(--fs-xs);color:var(--muted);padding:4px 0}
+.ax-cd{display:grid;place-items:center;padding:6px 2px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);min-height:48px}
+.ax-cd b{font-size:var(--fs-md,15px)}
+.ax-cd small{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
+.ax-cd.tod{outline:2px solid var(--accent)}
+.ax-cd.occ{background:var(--gold-soft);border-color:var(--gold)}
+.ax-cd.wh{background:var(--accent-soft)}
+.ax-cd.ram{border-color:var(--accent)}
+.ax-key{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ax-key .k{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
+.ax-key .k.occ{background:var(--gold-soft);border-color:var(--gold)}
+.ax-key .k.wh{background:var(--accent-soft)}
+.ax-key .k.ram{border-color:var(--accent)}
+.ax-cv{color:var(--accent);font-weight:700}
+.ax-tbw{overflow-x:auto;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r-md)}
+.ax-tb{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ax-tb th,.ax-tb td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.ax-tb th{background:var(--sunk);position:sticky;top:0}
+.ax-tb tr.fri td{background:var(--accent-soft)}
+.ax-tb tr.tod td{background:var(--gold-soft);font-weight:700}
+.ax-tb small{color:var(--muted)}
+@media print{ #axPrint .ax-tb{font-size:11px} #axPrint .ax-tb th,#axPrint .ax-tb td{padding:3px;border:1px solid #999} }

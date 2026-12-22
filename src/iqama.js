@@ -1,7 +1,8 @@
 /* iqama: minutes after each adhan (editable per prayer), shown under each time and in the next-prayer card */
-const IQ_DEF = {fajr:25, dhuhr:20, asr:20, maghrib:10, isha:20};
+const IQ_DEF = {fajr:20, dhuhr:15, asr:15, maghrib:10, isha:15};
 const IQ_P = ["fajr","dhuhr","asr","maghrib","isha"];
-function IQ(){ const p = PP(); if (!p.iq) p.iq = {}; for (const k of IQ_P) if (!(k in p.iq)) p.iq[k] = IQ_DEF[k]; return p.iq; }
+function IQ(){ const p = PP(); if (!p.iq) p.iq = {};
+  if (p.iqV !== 2){ p.iqV = 2; Object.assign(p.iq, IQ_DEF); try { save(); } catch(e){} }  /* 2026-12-22: user asked fajr 20, dhuhr/asr/isha 15, maghrib 10 (applied once; later edits in the sheet are kept) */ for (const k of IQ_P) if (!(k in p.iq)) p.iq[k] = IQ_DEF[k]; return p.iq; }
 function iqAt(k, t){ const m = IQ()[k]; if (!m || !t[k] || isNaN(t[k])) return null; return new Date(+t[k] + m*60000); }
 const iqRemOn = () => PP().remIqama !== false;
 const iqFri = (k, d) => k==="dhuhr" && d.getDay()===5;

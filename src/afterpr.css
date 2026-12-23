@@ -1,0 +1,54 @@
+/* شاشة «بعد الصلاة» */
+#apOv{position:fixed;inset:0;z-index:9000;background:linear-gradient(170deg,var(--hero-1) 0%,var(--hero-2) 100%);color:var(--hero-ink);opacity:0;transform:translateY(16px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease);overflow:auto;-webkit-overflow-scrolling:touch}
+#apOv::before{content:"";position:fixed;inset:0;background:var(--arabesque);opacity:.08;pointer-events:none}
+#apOv.on{opacity:1;transform:none}
+body.ap-open{overflow:hidden}
+.ap-in{position:relative;max-width:560px;min-height:100%;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:14px}
+.ap-h{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;text-align:center}
+.ap-h b{display:block;font-size:var(--fs-lg);font-family:var(--f-d)}
+.ap-h small{color:var(--hero-muted);font-size:var(--fs-xs)}
+.ap-h .btn{color:var(--hero-ink)}
+.ap-step{min-width:44px;font-size:var(--fs-sm);color:var(--gold-300)}
+.ap-bar{height:5px;border-radius:var(--r-pill);background:rgb(255 255 255 / .15);overflow:hidden}
+.ap-bar i{display:block;height:100%;background:var(--gold-400);border-radius:inherit;transition:width var(--dur-2) var(--ease)}
+.ap-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 18px;border-radius:var(--r-lg);background:var(--quran-page);color:var(--quran-ink);box-shadow:var(--sh-3);border:1px solid var(--gold-400);text-align:center;min-height:170px}
+.ap-card h3{margin:0;font-size:var(--fs-md);color:var(--gold-700);font-family:var(--f-d)}
+.ap-t{font-family:var(--f-q);font-size:1.65rem;line-height:2.1}
+.ap-q{font-family:var(--f-q);font-size:var(--qsize);line-height:var(--q-lh)}
+.ap-pre{font-size:var(--fs-sm);color:var(--muted)}
+.ap-s{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
+.ap-tap{position:relative;align-self:center;width:min(58vw,220px);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:rgb(255 255 255 / .08);color:var(--hero-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12)}
+.ap-tap:focus-visible{outline:none;box-shadow:var(--ring-focus)}
+.ap-tap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ap-tap circle{fill:none;stroke-width:10}
+.ap-tr{stroke:rgb(255 255 255 / .14)}
+.ap-pr{stroke:var(--gold-400);stroke-linecap:round;transition:stroke-dashoffset var(--dur-2) var(--ease)}
+.ap-tap span{position:relative;display:grid;justify-items:center;gap:2px}
+.ap-tap b{font-size:3.4rem;line-height:1;font-family:var(--f-d);color:#fff}
+.ap-tap small{font-size:var(--fs-sm);color:var(--hero-muted)}
+.ap-tap.hit{animation:apHit .18s var(--ease)}
+@keyframes apHit{50%{transform:scale(.95)}}
+.ap-nav{display:flex;justify-content:space-between}
+.ap-nav .btn{color:var(--hero-ink);min-height:44px}
+.ap-nav .btn[disabled]{opacity:.35}
+.ap-fin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.ap-fin h2{margin:0 0 6px;line-height:1.7;font-family:var(--f-q);font-size:2rem;color:var(--gold-300)}
+.ap-fin p{margin:0;max-width:440px;line-height:1.8;color:var(--hero-ink)}
+.ap-fin .muted{color:var(--hero-muted)}
+.ap-ok{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--gold-500);color:var(--gold-ink);animation:apPop .5s var(--ease)}
+.ap-ok svg{width:42px;height:42px}
+@keyframes apPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.ap-five{display:flex;gap:10px;margin-top:6px}
+.ap-five span{display:grid;justify-items:center;gap:4px;width:52px;padding-top:4px}
+.ap-five span svg{width:20px;height:20px}
+.ap-five span{min-height:56px;border-radius:14px;border:1px solid rgb(255 255 255 / .2);padding:6px 0;align-content:end}
+.ap-five span.on{background:rgb(255 255 255 / .12);border-color:var(--gold-400);color:var(--gold-300)}
+.ap-five small{font-size:11px;color:var(--hero-muted)}
+.ap-end .btn.primary{align-self:stretch;min-height:52px;background:var(--gold-500);color:var(--gold-ink);border:0;font-size:var(--fs-lg)}
+.ap-auto{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:var(--fs-sm);color:var(--hero-muted)}
+/* الزر في قسم «بعد الصلاة» */
+.ap-go{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--gold-400);background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:var(--hero-ink);font:inherit;text-align:start;cursor:pointer}
+.ap-go>svg{width:26px;height:26px;color:var(--gold-300);flex:none}
+.ap-go b{display:block;font-size:var(--fs-md)}
+.ap-go small{color:var(--hero-muted);font-size:var(--fs-xs)}
+@media (prefers-reduced-motion:reduce){#apOv,.ap-bar i,.ap-pr{transition:none}.ap-tap.hit,.ap-ok{animation:none}}

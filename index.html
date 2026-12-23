@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-RodVxmRe+256+U9rPXnn8QJZL3fjQPlVqEm1CgVJCPE=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-jCYx3KDX12BVFjIlI86H45VzhubyYmY4KMUkHl/Obws=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-RodVxmRe+256+U9rPXnn8QJZL3fjQPlVqEm1CgVJCPE=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-tuHOY9ikDtxDn4wl5BNT62GyGtq+5htnr4GKDCoQwJI=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -2322,6 +2322,62 @@ input[type=text],input[type=search],input[type=number],input:not([type]),select,
 .ax5-sub .chip small{color:var(--muted)}
 #ax5Out:empty{display:none}
 /*<</athkar5-css>>*/
+/*<<afterpr-css>>*/
+/* شاشة «بعد الصلاة» */
+#apOv{position:fixed;inset:0;z-index:9000;background:linear-gradient(170deg,var(--hero-1) 0%,var(--hero-2) 100%);color:var(--hero-ink);opacity:0;transform:translateY(16px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease);overflow:auto;-webkit-overflow-scrolling:touch}
+#apOv::before{content:"";position:fixed;inset:0;background:var(--arabesque);opacity:.08;pointer-events:none}
+#apOv.on{opacity:1;transform:none}
+body.ap-open{overflow:hidden}
+.ap-in{position:relative;max-width:560px;min-height:100%;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:14px}
+.ap-h{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;text-align:center}
+.ap-h b{display:block;font-size:var(--fs-lg);font-family:var(--f-d)}
+.ap-h small{color:var(--hero-muted);font-size:var(--fs-xs)}
+.ap-h .btn{color:var(--hero-ink)}
+.ap-step{min-width:44px;font-size:var(--fs-sm);color:var(--gold-300)}
+.ap-bar{height:5px;border-radius:var(--r-pill);background:rgb(255 255 255 / .15);overflow:hidden}
+.ap-bar i{display:block;height:100%;background:var(--gold-400);border-radius:inherit;transition:width var(--dur-2) var(--ease)}
+.ap-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 18px;border-radius:var(--r-lg);background:var(--quran-page);color:var(--quran-ink);box-shadow:var(--sh-3);border:1px solid var(--gold-400);text-align:center;min-height:170px}
+.ap-card h3{margin:0;font-size:var(--fs-md);color:var(--gold-700);font-family:var(--f-d)}
+.ap-t{font-family:var(--f-q);font-size:1.65rem;line-height:2.1}
+.ap-q{font-family:var(--f-q);font-size:var(--qsize);line-height:var(--q-lh)}
+.ap-pre{font-size:var(--fs-sm);color:var(--muted)}
+.ap-s{margin:0;font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
+.ap-tap{position:relative;align-self:center;width:min(58vw,220px);aspect-ratio:1;border:0;padding:0;border-radius:50%;background:rgb(255 255 255 / .08);color:var(--hero-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12)}
+.ap-tap:focus-visible{outline:none;box-shadow:var(--ring-focus)}
+.ap-tap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ap-tap circle{fill:none;stroke-width:10}
+.ap-tr{stroke:rgb(255 255 255 / .14)}
+.ap-pr{stroke:var(--gold-400);stroke-linecap:round;transition:stroke-dashoffset var(--dur-2) var(--ease)}
+.ap-tap span{position:relative;display:grid;justify-items:center;gap:2px}
+.ap-tap b{font-size:3.4rem;line-height:1;font-family:var(--f-d);color:#fff}
+.ap-tap small{font-size:var(--fs-sm);color:var(--hero-muted)}
+.ap-tap.hit{animation:apHit .18s var(--ease)}
+@keyframes apHit{50%{transform:scale(.95)}}
+.ap-nav{display:flex;justify-content:space-between}
+.ap-nav .btn{color:var(--hero-ink);min-height:44px}
+.ap-nav .btn[disabled]{opacity:.35}
+.ap-fin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.ap-fin h2{margin:0 0 6px;line-height:1.7;font-family:var(--f-q);font-size:2rem;color:var(--gold-300)}
+.ap-fin p{margin:0;max-width:440px;line-height:1.8;color:var(--hero-ink)}
+.ap-fin .muted{color:var(--hero-muted)}
+.ap-ok{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--gold-500);color:var(--gold-ink);animation:apPop .5s var(--ease)}
+.ap-ok svg{width:42px;height:42px}
+@keyframes apPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.ap-five{display:flex;gap:10px;margin-top:6px}
+.ap-five span{display:grid;justify-items:center;gap:4px;width:52px;padding-top:4px}
+.ap-five span svg{width:20px;height:20px}
+.ap-five span{min-height:56px;border-radius:14px;border:1px solid rgb(255 255 255 / .2);padding:6px 0;align-content:end}
+.ap-five span.on{background:rgb(255 255 255 / .12);border-color:var(--gold-400);color:var(--gold-300)}
+.ap-five small{font-size:11px;color:var(--hero-muted)}
+.ap-end .btn.primary{align-self:stretch;min-height:52px;background:var(--gold-500);color:var(--gold-ink);border:0;font-size:var(--fs-lg)}
+.ap-auto{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:var(--fs-sm);color:var(--hero-muted)}
+/* الزر في قسم «بعد الصلاة» */
+.ap-go{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--gold-400);background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:var(--hero-ink);font:inherit;text-align:start;cursor:pointer}
+.ap-go>svg{width:26px;height:26px;color:var(--gold-300);flex:none}
+.ap-go b{display:block;font-size:var(--fs-md)}
+.ap-go small{color:var(--hero-muted);font-size:var(--fs-xs)}
+@media (prefers-reduced-motion:reduce){#apOv,.ap-bar i,.ap-pr{transition:none}.ap-tap.hit,.ap-ok{animation:none}}
+/*<</afterpr-css>>*/
 </style>
 
 <div class="wrap">
@@ -5440,6 +5496,128 @@ renderPrayer = function(){
 // home quick links to sections that now sit inside collapsible panels
 const _openPanel = id => { const x = $(id); if (!x) return; const d = x.querySelector("details.accd"); if (d) d.open = true; x.scrollIntoView({behavior:"smooth", block:"start"}); };
 document.addEventListener("click", e=>{ const b = e.target.closest('[data-hgo="fast"]'); if (b) setTimeout(()=>_openPanel("#fastPanel"), 120); }, true);
+/*<<afterpr>>*/
+/* afterpr: شاشة «بعد الصلاة» — تظهر وحدها بعد كل فريضة (بعد الإقامة بوقت الصلاة):
+   أذكار ما بعد الصلاة ذكراً ذكراً، بدائرة كبيرة تُضغط للعدّ، وتنتقل وحدها إلى الذكر التالي، ثم «تقبّل الله». */
+const AP_P = ["fajr","dhuhr","asr","maghrib","isha"];
+const AP_LEN = 8;        /* دقائق تقريبية لأداء الفريضة بعد الإقامة */
+const AP_WIN = 40;       /* تظهر الشاشة إن فُتح البرنامج خلال هذه الدقائق بعد انتهاء الصلاة */
+const apOn = () => PP().apAuto !== false;
+/* متى تنتهي الفريضة تقريباً: الإقامة + مدة الصلاة؛ الجمعة: الأذان + ٤٥ دقيقة (الخطبة والصلاة) */
+function apEnd(k, t, d){
+  if (!t[k] || isNaN(t[k])) return null;
+  if (k==="dhuhr" && d.getDay()===5) return new Date(+t[k] + 45*60000);
+  const iq = typeof iqAt==="function" ? iqAt(k, t) : null;
+  return new Date(+(iq || new Date(+t[k] + 15*60000)) + AP_LEN*60000);
+}
+function apNow(now){
+  now = now || new Date(); const t = dayTimes(now);
+  for (const k of AP_P){ const e = apEnd(k, t, now); if (e && now >= e && now - e < AP_WIN*60000) return {k, at:e}; }
+  return null;
+}
+/* قائمة الأذكار من بيانات «بعد الصلاة» نفسها؛ الاستغفار ثلاثاً يُفصل عن «اللهم أنت السلام» ليُعدّ */
+function apList(){
+  const L = [];
+  (ADHKAR.p||[]).forEach((x, i)=>{
+    if (i===0 && x.t && /\(ثلاثاً\)/.test(x.t)){
+      const [a, b] = x.t.split(/\s*\(ثلاثاً\)،?\s*/);
+      L.push({n:"الاستغفار", t:a, c:3, s:x.s}); if (b) L.push({n:"", t:b, c:1, s:x.s}); return; }
+    L.push(x);
+  });
+  L.forEach(x=>(x.q||[]).forEach(r=>{ if (EXTRA[r]) return; const [s, a] = r.replace("*","").split(":"); const v = QALL && QALL.surahs[s] && QALL.surahs[s].verses[a-1]; if (v) EXTRA[r] = {w:v.w}; }));
+  return L;
+}
+function apLog(k){ S.apd = S.apd || {}; const d = todayStr(); S.apd = {[d]: S.apd[d] || {}}; if (k) S.apd[d][k] = 1; return S.apd[d]; }
+let APR = null;
+function apOpen(k){
+  k = k || (apNow() || {}).k || "";
+  APR = {k, L:apList(), i:0, n:0};
+  let ov = $("#apOv"); if (!ov){ ov = document.createElement("div"); ov.id = "apOv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); document.body.appendChild(ov); }
+  ov.hidden = false; document.body.classList.add("ap-open"); apDraw();
+  requestAnimationFrame(()=>ov.classList.add("on"));
+}
+function apClose(){ const ov = $("#apOv"); if (!ov) return; ov.classList.remove("on"); document.body.classList.remove("ap-open"); setTimeout(()=>{ ov.hidden = true; }, 250); APR = null; }
+const AP_R = 88, AP_C = 2*Math.PI*AP_R;
+function apDraw(){
+  const ov = $("#apOv"); if (!ov || !APR) return;
+  const L = APR.L, title = APR.k ? `بعد صلاة ${PNAMES[APR.k]}` : "أذكار بعد الصلاة";
+  if (APR.i >= L.length){ apDone(ov, title); return; }
+  const x = L[APR.i], left = x.c - APR.n, frac = APR.n / x.c;
+  const vv = x.q && x.q.map(r=>r.split(":")[1].replace("*",""));
+  const src = x.q ? `${x.n} · سورة ${SURAH_NAMES[x.q[0].split(":")[0]]}${vv.length===1?"، الآية "+AR(vv[0]):"، الآيات "+AR(vv[0])+"–"+AR(vv[vv.length-1])}` : (x.s||"");
+  ov.innerHTML = `<div class="ap-in">
+    <header class="ap-h"><button class="btn icon ghost" id="apX" aria-label="إغلاق">${ic("x")}</button>
+      <div><b>${title}</b><small>تقبّل الله منا ومنكم</small></div><span class="ap-step num">${AR(APR.i+1)} من ${AR(L.length)}</span></header>
+    <div class="ap-bar"><i style="width:${(APR.i + frac)/L.length*100}%"></i></div>
+    <section class="ap-card">${x.n ? `<h3>${x.n}</h3>` : ""}
+      ${x.q ? `${x.pre?`<div class="ap-pre">${x.pre}</div>`:""}<div class="ap-q">${quranHTML(x.q)}</div>` : `<div class="ap-t">${x.t}</div>`}
+      ${src ? `<p class="ap-s">${src}</p>` : ""}</section>
+    <button class="ap-tap" id="apTap" aria-label="${left>1 ? "اضغط للعدّ، بقي "+left : "تمّ، التالي"}">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ap-tr" cx="100" cy="100" r="${AP_R}"/><circle class="ap-pr" cx="100" cy="100" r="${AP_R}" style="stroke-dasharray:${AP_C};stroke-dashoffset:${AP_C*(1-frac)}"/></svg>
+      <span><b class="num">${x.c>1 ? AR(left) : "✓"}</b><small>${x.c>1 ? `من ${AR(x.c)} · اضغط` : "قلتُه، التالي"}</small></span></button>
+    <nav class="ap-nav"><button class="btn ghost" id="apPrev" ${APR.i?"":"disabled"}>${ic("next")}السابق</button>
+      <button class="btn ghost" id="apSkip">تخطَّ${ic("prev")}</button></nav></div>`;
+  $("#apX").onclick = apClose;
+  $("#apTap").onclick = apTap;
+  $("#apPrev").onclick = ()=>{ if (APR.i){ APR.i--; APR.n = 0; apDraw(); } };
+  $("#apSkip").onclick = ()=>{ APR.i++; APR.n = 0; apDraw(); };
+}
+function apTap(){
+  if (!APR) return; const x = APR.L[APR.i]; APR.n++;
+  if (APR.n >= x.c){ buzz(APR.i === APR.L.length-1 ? [30,60,30] : 35); apDraw(); const i = APR.i; setTimeout(()=>{ if (APR && APR.i===i){ APR.i++; APR.n = 0; apDraw(); } }, 380); return; }
+  buzz(12);
+  const pr = document.querySelector("#apOv .ap-pr"), b = document.querySelector("#apOv .ap-tap b"), bar = document.querySelector("#apOv .ap-bar i"), frac = APR.n/x.c;
+  if (pr) pr.style.strokeDashoffset = AP_C*(1-frac);
+  if (b) b.textContent = AR(x.c - APR.n);
+  if (bar) bar.style.width = (APR.i + frac)/APR.L.length*100 + "%";
+  const t = $("#apTap"); if (t){ t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit"); t.setAttribute("aria-label", "بقي " + (x.c - APR.n)); }
+}
+function apDone(ov, title){
+  if (APR.k) apLog(APR.k); try { save(); } catch(e){}
+  const d = apLog(), n = AP_P.filter(k=>d[k]).length;
+  ov.innerHTML = `<div class="ap-in ap-end">
+    <header class="ap-h"><button class="btn icon ghost" id="apX" aria-label="إغلاق">${ic("x")}</button><div><b>${title}</b></div><span></span></header>
+    <div class="ap-fin"><span class="ap-ok">${ic("check")}</span><h2>تقبّل الله منا ومنكم</h2>
+      <p>أتممتَ أذكار ما بعد الصلاة. «من سبّح الله في دبر كل صلاة ثلاثاً وثلاثين… غُفرت خطاياه وإن كانت مثل زبد البحر». رواه مسلم (597)</p>
+      <div class="ap-five">${AP_P.map(k=>`<span class="${d[k]?"on":""}">${d[k]?ic("check"):""}<small>${PNAMES[k]}</small></span>`).join("")}</div>
+      <p class="small muted num">اليوم: ${AR(n)} من ٥ صلوات</p></div>
+    <button class="btn primary" id="apOk">الحمد لله</button>
+    <label class="ap-auto"><input type="checkbox" id="apAuto" ${apOn()?"checked":""}> افتح هذه الشاشة وحدها بعد كل صلاة</label></div>`;
+  $("#apX").onclick = apClose; $("#apOk").onclick = apClose;
+  $("#apAuto").onchange = e=>{ PP().apAuto = e.target.checked; save(); try { nativeSchedule(true); } catch(er){} toast(e.target.checked ? "ستظهر بعد كل صلاة" : "لن تظهر وحدها، وتجدها في الأذكار"); };
+}
+
+/* تظهر وحدها والبرنامج مفتوح، مرة لكل صلاة */
+const _wtAp = worshipTick;
+worshipTick = function(now){
+  _wtAp.apply(this, arguments);
+  if (!apOn() || APR || document.hidden) return;
+  const w = apNow(now); if (!w || wasFired("ap_"+w.k) || apLog()[w.k]) return;
+  markFired("ap_"+w.k); apOpen(w.k);
+};
+/* وفي تطبيق الهاتف: إشعار بعد كل صلاة يفتح البرنامج على الشاشة */
+const _reAp = reminderEvents;
+reminderEvents = function(days){
+  const ev = _reAp.apply(this, arguments); if (!apOn()) return ev;
+  const now = new Date();
+  for (let i=0; i<days; i++){ const d = shiftDay(now, i); d.setHours(12,0,0,0); const t = dayTimes(d);
+    for (const k of AP_P){ const at = apEnd(k, t, d);
+      if (at && at >= now) ev.push({key:"afterpr-"+k, group:"adhkar", at, mins:AP_WIN, title:`تقبّل الله · أذكار بعد صلاة ${PNAMES[k]}`, desc:"أستغفر الله ثلاثاً، اللهم أنت السلام، والتسبيح ٣٣ والتحميد ٣٣ والتكبير ٣٣. افتح لتعدّها", pre:0}); } }
+  return ev.sort((a,b)=>a.at-b.at);
+};
+/* زر في قسم «بعد الصلاة» من الأذكار يفتح الشاشة نفسها */
+const _raAp = renderAdhkar;
+renderAdhkar = function(){
+  _raAp.apply(this, arguments);
+  if (adkTab !== "p" || $("#apGo")) return;
+  const v = $("#view .wrap") || $("#view"); if (!v) return;
+  const first = v.querySelector("article.adk");
+  const html = `<button class="ap-go" id="apGo">${ic("check")}<span><b>ابدأ الأذكار بالعدّاد</b><small>ذكراً ذكراً، اضغط الدائرة للعدّ</small></span></button>`;
+  if (first) first.insertAdjacentHTML("beforebegin", html); else v.insertAdjacentHTML("afterbegin", html);
+  $("#apGo").onclick = ()=>{ buzz(); apOpen((apNow()||{}).k); };
+};
+document.addEventListener("keydown", e=>{ if (!APR) return; if (e.key==="Escape") apClose(); else if (e.key===" " || e.key==="Enter"){ if (document.activeElement && document.activeElement.id && document.activeElement.id!=="apTap") return; e.preventDefault(); apTap(); } });
+/*<</afterpr>>*/
 /*<<mazen>>*/
 /* ----- الأذكار بصوت مازن: تسجيلات واضحة جاهزة (vidIQ) بدل صوت الجهاز، وصوت الجهاز للباقي ----- */
 // each recorded du'a is audio/mazen/<hash>.mp3, hash = FNV-1a (32-bit) of the text without tags, trimmed

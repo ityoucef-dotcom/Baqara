@@ -38,40 +38,58 @@ function apOpen(k){
   requestAnimationFrame(()=>ov.classList.add("on"));
 }
 function apClose(){ const ov = $("#apOv"); if (!ov) return; ov.classList.remove("on"); document.body.classList.remove("ap-open"); setTimeout(()=>{ ov.hidden = true; }, 250); APR = null; }
-const AP_R = 88, AP_C = 2*Math.PI*AP_R;
+const AP_SHORT = {"الاستغفار":"أستغفر الله", "التسبيح":"سبحان الله", "التحميد":"الحمد لله", "التكبير":"الله أكبر", "تمام المائة":"التهليل"};
+const AP_CHIPS = ["التسبيح","التحميد","التكبير","تمام المائة"];
+/* حلقة حبّات المسبحة: حبّة لكل عدّة (٣٣ للتسبيح)، تمتلئ بالضغط */
+function apBeads(c, n){
+  const R = 80, m = Math.max(c, 1), r = c > 20 ? 5.2 : c > 3 ? 8 : 11;
+  let h = `<circle class="ap-o" cx="100" cy="100" r="96"/>`;
+  for (let i=0; i<m; i++){ const a = -Math.PI/2 + i/m*2*Math.PI, x = 100 + R*Math.cos(a), y = 100 + R*Math.sin(a);
+    h += `<circle class="ap-bd${i<n?" on":""}${i===n?" cur":""}" data-b="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===n? r*1.35 : r}"/>`; }
+  return h;
+}
+function apChips(){
+  const L = APR.L, idx = AP_CHIPS.map(n=>L.findIndex(x=>x.n===n)).filter(i=>i>=0);
+  if (idx.length < 2) return "";
+  return `<div class="ap-chips">${idx.map(i=>{ const x = L[i], st = i < APR.i ? "done" : i === APR.i ? "cur" : "";
+    return `<button class="ap-chip ${st}" data-go="${i}"><b class="num">${AR(x.c)}</b><small>${AP_SHORT[x.n]}</small></button>`; }).join("")}</div>`;
+}
 function apDraw(){
   const ov = $("#apOv"); if (!ov || !APR) return;
   const L = APR.L, title = APR.k ? `بعد صلاة ${PNAMES[APR.k]}` : "أذكار بعد الصلاة";
   if (APR.i >= L.length){ apDone(ov, title); return; }
-  const x = L[APR.i], left = x.c - APR.n, frac = APR.n / x.c;
+  const x = L[APR.i], frac = APR.n / x.c, lbl = AP_SHORT[x.n] || (x.q ? x.n : x.c > 1 ? "اضغط للعدّ" : "اضغط بعد قوله");
   const vv = x.q && x.q.map(r=>r.split(":")[1].replace("*",""));
   const src = x.q ? `${x.n} · سورة ${SURAH_NAMES[x.q[0].split(":")[0]]}${vv.length===1?"، الآية "+AR(vv[0]):"، الآيات "+AR(vv[0])+"–"+AR(vv[vv.length-1])}` : (x.s||"");
   ov.innerHTML = `<div class="ap-in">
     <header class="ap-h"><button class="btn icon ghost" id="apX" aria-label="إغلاق">${ic("x")}</button>
-      <div><b>${title}</b><small>تقبّل الله منا ومنكم</small></div><span class="ap-step num">${AR(APR.i+1)} من ${AR(L.length)}</span></header>
+      <span class="ap-pill">${title}</span><span class="ap-step num">${AR(APR.i+1)} من ${AR(L.length)}</span></header>
     <div class="ap-bar"><i style="width:${(APR.i + frac)/L.length*100}%"></i></div>
-    <section class="ap-card">${x.n ? `<h3>${x.n}</h3>` : ""}
-      ${x.q ? `${x.pre?`<div class="ap-pre">${x.pre}</div>`:""}<div class="ap-q">${quranHTML(x.q)}</div>` : `<div class="ap-t">${x.t}</div>`}
+    <h2 class="ap-ttl">الذِّكر بعد الصلاة</h2>
+    <button class="ap-tap${x.q || (x.t||"").length > 140 ? " sm" : ""}" id="apTap" aria-label="اضغط للعدّ: ${APR.n} من ${x.c}">
+      <svg viewBox="0 0 200 200" aria-hidden="true">${apBeads(x.c, APR.n)}</svg>
+      <span><b class="num">${AR(APR.n)}</b><small>${lbl}</small></span></button>
+    ${apChips()}
+    <section class="ap-card"><small class="ap-k">${x.q ? (x.pre||"") : x.n && !AP_SHORT[x.n] ? x.n : "قال رسول الله ﷺ"}</small>
+      ${x.q ? `<div class="ap-q">${quranHTML(x.q)}</div>` : `<div class="ap-t">${x.t}</div>`}
       ${src ? `<p class="ap-s">${src}</p>` : ""}</section>
-    <button class="ap-tap" id="apTap" aria-label="${left>1 ? "اضغط للعدّ، بقي "+left : "تمّ، التالي"}">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ap-tr" cx="100" cy="100" r="${AP_R}"/><circle class="ap-pr" cx="100" cy="100" r="${AP_R}" style="stroke-dasharray:${AP_C};stroke-dashoffset:${AP_C*(1-frac)}"/></svg>
-      <span><b class="num">${x.c>1 ? AR(left) : "✓"}</b><small>${x.c>1 ? `من ${AR(x.c)} · اضغط` : "قلتُه، التالي"}</small></span></button>
     <nav class="ap-nav"><button class="btn ghost" id="apPrev" ${APR.i?"":"disabled"}>${ic("next")}السابق</button>
       <button class="btn ghost" id="apSkip">تخطَّ${ic("prev")}</button></nav></div>`;
   $("#apX").onclick = apClose;
   $("#apTap").onclick = apTap;
+  ov.querySelectorAll("[data-go]").forEach(b=>b.onclick = ()=>{ APR.i = +b.dataset.go; APR.n = 0; apDraw(); });
   $("#apPrev").onclick = ()=>{ if (APR.i){ APR.i--; APR.n = 0; apDraw(); } };
   $("#apSkip").onclick = ()=>{ APR.i++; APR.n = 0; apDraw(); };
 }
 function apTap(){
   if (!APR) return; const x = APR.L[APR.i]; APR.n++;
-  if (APR.n >= x.c){ buzz(APR.i === APR.L.length-1 ? [30,60,30] : 35); apDraw(); const i = APR.i; setTimeout(()=>{ if (APR && APR.i===i){ APR.i++; APR.n = 0; apDraw(); } }, 380); return; }
+  if (APR.n >= x.c){ buzz(APR.i === APR.L.length-1 ? [30,60,30] : 35); apDraw(); const i = APR.i; setTimeout(()=>{ if (APR && APR.i===i){ APR.i++; APR.n = 0; apDraw(); } }, 420); return; }
   buzz(12);
-  const pr = document.querySelector("#apOv .ap-pr"), b = document.querySelector("#apOv .ap-tap b"), bar = document.querySelector("#apOv .ap-bar i"), frac = APR.n/x.c;
-  if (pr) pr.style.strokeDashoffset = AP_C*(1-frac);
-  if (b) b.textContent = AR(x.c - APR.n);
+  const ov = $("#apOv"), b = ov.querySelector(".ap-tap b"), bar = ov.querySelector(".ap-bar i"), frac = APR.n/x.c;
+  const svg = ov.querySelector(".ap-tap svg"); if (svg) svg.innerHTML = apBeads(x.c, APR.n);
+  if (b) b.textContent = AR(APR.n);
   if (bar) bar.style.width = (APR.i + frac)/APR.L.length*100 + "%";
-  const t = $("#apTap"); if (t){ t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit"); t.setAttribute("aria-label", "بقي " + (x.c - APR.n)); }
+  const t = $("#apTap"); if (t){ t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit"); t.setAttribute("aria-label", `اضغط للعدّ: ${APR.n} من ${x.c}`); }
 }
 function apDone(ov, title){
   if (APR.k) apLog(APR.k); try { save(); } catch(e){}

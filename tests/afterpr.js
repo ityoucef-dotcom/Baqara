@@ -21,16 +21,17 @@ const west = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
     ok(/الظهر/.test(await p.$eval('#apOv .ap-h', e => e.textContent)), 'title names dhuhr');
     const first = await p.$eval('#apOv .ap-t', e => e.textContent);
     ok(/أَسْتَغْفِرُ اللَّهَ/.test(first) && !/ثلاثاً/.test(first), 'first: istighfar alone');
-    ok(west(await p.$eval('#apTap b', e => e.textContent)) === '3', 'istighfar counter 3');
+    ok(west(await p.$eval('#apTap b', e => e.textContent)) === '0', 'istighfar counter starts at 0');
     if (SHOTS && name==='phone') await p.screenshot({path: SHOTS + '/1-istighfar.png'});
     for (let i=0;i<3;i++){ await p.click('#apTap'); await p.waitForTimeout(80); }
     await p.waitForTimeout(600);
     ok(/السَّلاَمُ/.test(await p.$eval('#apOv .ap-t', e => e.textContent)), 'auto-advanced to «اللهم أنت السلام»');
     // go to tasbih (33)
-    for (let k=0;k<10;k++){ const c33 = await p.$eval('#apTap b', e => e.textContent); if (west(c33)==='33') break; await p.click('#apSkip'); await p.waitForTimeout(80); }
-    ok(/سُبْحَانَ اللَّهِ/.test(await p.$eval('#apOv .ap-card', e => e.textContent)), 'reached tasbih 33');
+    for (let k=0;k<10;k++){ if (/سبحان الله/.test(await p.$eval('#apOv .ap-chip.cur', e => e.textContent).catch(()=>''))) break; await p.click('#apSkip'); await p.waitForTimeout(80); }
+    ok(/سُبْحَانَ اللَّهِ/.test(await p.$eval('#apOv .ap-card', e => e.textContent)) && (await p.$$eval('#apOv .ap-bd', a => a.length)) === 33, 'reached tasbih: 33 beads');
+    ok((await p.$$eval('#apOv .ap-chip', a => a.length)) === 4, 'four chips سبحان الله/الحمد لله/الله أكبر/التهليل');
     for (let i=0;i<10;i++){ await p.click('#apTap'); await p.waitForTimeout(30); }
-    ok(west(await p.$eval('#apTap b', e => e.textContent)) === '23', 'counter shows 23 after 10 taps');
+    ok(west(await p.$eval('#apTap b', e => e.textContent)) === '10' && (await p.$$eval('#apOv .ap-bd.on', a => a.length)) === 10, 'counter 10 and 10 beads filled after 10 taps');
     if (SHOTS && name==='phone') await p.screenshot({path: SHOTS + '/2-tasbih.png'});
     for (let k=0;k<12;k++){ const q = await p.$('#apOv .ap-q'); if (q) break; await p.click('#apSkip'); await p.waitForTimeout(80); }
     ok(await p.$('#apOv .ap-q .am') !== null, 'ayat al-kursi shows verse text');

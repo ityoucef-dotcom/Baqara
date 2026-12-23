@@ -14,8 +14,8 @@ const west = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
     await p.goto(BASE); await p.waitForTimeout(1600);
     ok(!(await p.$('#apOv:not([hidden])')), 'no after-prayer screen in the morning');
     const dh = west(await p.$eval('#hbPr .hb-t:nth-child(3) b', e => e.textContent)).trim();
-    // dhuhr + 15 min iqama + 8 min prayer + 2 min
-    await p.clock.setFixedTime(new Date(`2027-01-20T${dh}:00`).getTime() + 25*60000);
+    // dhuhr + 15 min iqama + 5 min + 2 min
+    await p.clock.setFixedTime(new Date(`2027-01-20T${dh}:00`).getTime() + 22*60000);
     await p.reload(); await p.waitForTimeout(2200);
     ok(await p.$('#apOv.on') !== null, 'screen opens by itself after dhuhr');
     ok(/الظهر/.test(await p.$eval('#apOv .ap-h', e => e.textContent)), 'title names dhuhr');

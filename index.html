@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-RodVxmRe+256+U9rPXnn8QJZL3fjQPlVqEm1CgVJCPE=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-sUubEa8EyipNlZhTc+5qZeDHerb1OLLjKFFTLDPtXfw=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OF6r+N9lC1T2ZunF3q6A9FJD+/i3Tgt2yX7aXg2lqIY=' 'sha256-RodVxmRe+256+U9rPXnn8QJZL3fjQPlVqEm1CgVJCPE=' 'sha256-wpxvp3fAbCjFe6hEjjn4C4sx4JboNk8HF812w3BFqZg=' 'sha256-JgaFGwWrXqFj3Hc5G/Ofw/jCKl0pNl3W3Zj4tfTYkec=' 'sha256-/8fKSNRc/d/26a1HyoK6Un/tM18UZfZMLf28QP98PcY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' data: blob: https://raw.githubusercontent.com https://everyayah.com; connect-src 'self' https://raw.githubusercontent.com https://ityoucef-dotcom.github.io; frame-src https://www.youtube-nocookie.com; font-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.OFFLINE=true;</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="حفظ القرآن"><meta name="theme-color" content="#0b4d3b"><title>رفيق حفظ القرآن</title>
@@ -2392,6 +2392,82 @@ body.ap-open{overflow:hidden}
 .ap-tap.sm b{font-size:2.4rem}
 .ap-tap.sm small{font-size:11px;max-width:96px}
 /*<</afterpr-css>>*/
+/*<<fahm-css>>*/
+/* افهم ثم احفظ + الخريطة الذهنية */
+.fhm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.fhm-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:14px;border:1px solid var(--pline);background:var(--card);color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.fhm-tabs svg{width:17px;height:17px}
+.fhm-tabs .on{background:var(--fg1);border-color:var(--fg1);color:var(--on-fg1,#fff);font-weight:700}
+.fhm-wait{text-align:center;opacity:.7;padding:30px 10px}
+.fhm-jump{position:sticky;top:-6px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px 6px;background:var(--paper);scrollbar-width:none}
+.fhm-jump::-webkit-scrollbar{display:none}
+.fhm-jump button{flex:none;min-width:40px;height:36px;border-radius:999px;border:1.5px solid var(--gold2);background:var(--card);color:var(--gold2);font:inherit;font-weight:700;cursor:pointer}
+.fhm-v{background:var(--card);border:1px solid var(--pline);border-radius:22px;padding:14px 14px 10px;margin-bottom:14px;box-shadow:0 12px 26px -24px #0a4a40;scroll-margin-top:52px}
+.fhm-q{--qsize:1.55rem;text-align:center;text-align-last:center;padding:4px 2px 10px;border-bottom:1px dashed var(--pline);margin-bottom:8px}
+.fhm-s{margin:10px 0 4px}
+.fhm-s h4,.fhm-d summary{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px;color:var(--fg1)}
+.fhm-s h4 svg,.fhm-d summary svg{width:16px;height:16px;flex:none}
+.fhm-m{margin:0;font-family:var(--f-nas,"Amiri",serif);font-size:1.08rem;line-height:1.95}
+.fhm-g{margin:0;display:flex;flex-direction:column;gap:6px}
+.fhm-g>div{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:6px 10px;border-radius:12px;background:var(--soft)}
+.fhm-g dt{font-family:var(--f-q);font-size:1.15rem;color:var(--fg1);font-weight:400}
+.fhm-g dt::before{content:"﴿"}.fhm-g dt::after{content:"﴾"}
+.fhm-g dd{margin:0;line-height:1.8;flex:1 1 60%}
+.fhm-t{display:flex;flex-wrap:wrap;gap:8px}
+.fhm-w{display:inline-flex;gap:2px;padding:3px;border-radius:14px;border:1px solid var(--pline);background:var(--paper)}
+.fhm-p{display:flex;flex-direction:column;align-items:center;min-width:46px;max-width:150px;padding:4px 6px;border-radius:10px;background:var(--card);text-align:center}
+.fhm-p b{font-family:var(--f-q);font-weight:400;font-size:1.3rem;line-height:1.6;color:var(--ink2)}
+.fhm-p small{font-size:11.5px;line-height:1.45;opacity:.8}
+.fhm-w .fhm-p+.fhm-p{border-inline-start:1px dashed var(--pline)}
+.fhm-d{margin:8px 0 2px;border-radius:14px;background:var(--soft);padding:2px 12px}
+.fhm-d summary{cursor:pointer;min-height:42px;margin:0;list-style:none}
+.fhm-d summary::-webkit-details-marker{display:none}
+.fhm-d summary::after{content:"+";margin-inline-start:auto;font-size:18px;opacity:.6}
+.fhm-d[open] summary::after{content:"−"}
+.fhm-d .fhm-g>div{background:var(--card)}
+.fhm-sa{padding-bottom:8px}
+.fhm-sa p{margin:0 0 8px;font-family:var(--f-nas,"Amiri",serif);font-size:1.05rem;line-height:1.95}
+.fhm-an{display:inline-grid;place-items:center;min-width:1.7em;padding:0 .3em;height:1.7em;border-radius:999px;border:1.5px solid var(--gold2);color:var(--gold2);font-size:.8em;margin-inline-end:4px;font-family:var(--f-ui,inherit)}
+.fhm-qq{font-family:var(--f-q);color:var(--fg1)}
+.fhm-src{font-size:12px;opacity:.65;line-height:1.7;margin:10px 4px 4px}
+/* hifz page entries */
+.fhm-entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
+.fhm-entry button{display:flex;align-items:center;gap:10px;text-align:start;padding:10px 12px;min-height:58px;border-radius:18px;border:1px solid var(--pline,var(--line));background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.fhm-entry svg{width:22px;height:22px;flex:none;color:var(--gold2,var(--gold))}
+.fhm-entry span{display:flex;flex-direction:column;line-height:1.35}
+.fhm-entry b{font-size:14.5px}.fhm-entry small{font-size:12px;opacity:.72}
+.fhm-sheet h3{margin:0 0 6px;font-size:16px}
+.fhm-sheet .fhm-q{--qsize:1.5rem}
+/* the mind map */
+.mm{--c:#0f6b5c;position:relative;padding:4px 0 10px}
+.mm-root{position:relative;z-index:1;margin:6px auto 18px;width:max-content;max-width:90%;display:flex;flex-direction:column;align-items:center;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,var(--fg1),var(--fg2,#0a4a40));color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 45%,transparent),0 16px 30px -18px #0a4a40}
+.mm-root b{font-size:20px;font-family:var(--f-q);font-weight:400}
+.mm-root small{font-size:12.5px;opacity:.85}
+.mm-list{list-style:none;margin:0;padding:0 0 0 0;padding-inline-start:26px;position:relative}
+.mm-list::before{content:"";position:absolute;inset-inline-start:11px;top:-18px;bottom:22px;width:3px;border-radius:3px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 30%,transparent))}
+.mm-br{position:relative;margin:0 0 12px}
+.mm-br.c0{--c:#0f7a66}.mm-br.c1{--c:#b0762a}.mm-br.c2{--c:#3a5cc8}.mm-br.c3{--c:#a8457a}.mm-br.c4{--c:#2f8f9d}.mm-br.c5{--c:#6b7a1f}
+:root[data-theme=dark] .mm-br.c0{--c:#3fc4a6}:root[data-theme=dark] .mm-br.c1{--c:#e2a652}:root[data-theme=dark] .mm-br.c2{--c:#8ea6ff}:root[data-theme=dark] .mm-br.c3{--c:#e98bbd}:root[data-theme=dark] .mm-br.c4{--c:#6fd3e0}:root[data-theme=dark] .mm-br.c5{--c:#b8c95a}
+.mm-br::before{content:"";position:absolute;inset-inline-start:-15px;top:-4px;width:15px;height:30px;border-bottom:3px solid var(--c);border-inline-start:3px solid var(--c);border-end-start-radius:14px;opacity:.9}
+.mm-node{width:100%;display:flex;align-items:center;gap:10px;text-align:start;padding:10px 12px;border-radius:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));color:inherit;font:inherit;cursor:pointer}
+.mm-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:14px}
+.mm-tt{flex:1;display:flex;flex-direction:column;line-height:1.45}
+.mm-tt b{font-size:15px}.mm-tt small{font-size:12px;opacity:.75}
+.mm-ch{width:18px;height:18px;flex:none;transform:rotate(-90deg);transition:transform .2s;opacity:.6}
+.mm-br.open .mm-ch{transform:rotate(90deg)}
+.mm-br.cur .mm-node{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 40%,transparent)}
+.mm-br.cur .mm-tt small{color:var(--gold2,var(--gold));opacity:1;font-weight:700}
+.mm-leaves{position:relative;margin:8px 0 2px;padding-inline-start:30px;display:flex;flex-direction:column;gap:6px;animation:mmIn .25s ease}
+.mm-leaves::before{content:"";position:absolute;inset-inline-start:14px;top:-8px;bottom:18px;width:2px;background:var(--c);opacity:.55}
+.mm-leaf{position:relative;display:flex;align-items:center;gap:8px;text-align:start;padding:7px 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--pline,var(--line)));background:var(--card);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.mm-leaf::before{content:"";position:absolute;inset-inline-start:-16px;top:50%;width:16px;height:2px;background:var(--c);opacity:.55}
+.mm-leaf i{flex:none;font-style:normal;display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);font-size:12px;font-weight:700}
+.mm-leaf span{font-family:var(--f-q);font-size:1.12rem;line-height:1.7}
+.mm-leaf span b{font-weight:400;color:var(--c)}
+.mm-link{display:block;width:max-content;margin:6px auto 0;font-size:11px;opacity:.55}
+@keyframes mmIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (min-width:700px){.mm-leaves{display:grid;grid-template-columns:1fr 1fr}.mm-leaves::before{bottom:10px}}
+/*<</fahm-css>>*/
 </style>
 
 <div class="wrap">
@@ -10391,6 +10467,178 @@ function ax5HomeTiles(){
 const _renderHifzAX5 = renderHifz;
 renderHifz = function(){ try { ax5HomeTiles(); } catch(e){} return _renderHifzAX5.apply(this, arguments); };
 /*<</athkar5>>*/
+/*<<fahm>>*/
+/* ----- افهم ثم احفظ: التفسير ومعاني الكلمات والحروف قبل الحفظ، والخريطة الذهنية لكل سورة -----
+   Data: fahm/NNN.json (tools/build_fahm.py). The verse meaning comes from tafsir/NNN.json (Al-Mukhtasar), as in the verse tools.
+   Adds a first step «افهم» to the guided session for new portions (S.prefs.fahm, on by default),
+   and a full-screen mind map of the surah (#fhmOv). */
+const FHM = {c:{}, v:"taf", open:new Set(), shut:new Set(), all:false};
+const FHM_SRC = `المعنى: المختصر في تفسير القرآن الكريم (مركز تفسير). معاني الكلمات: الميسّر في غريب القرآن. كل كلمة وحرف: تحليل كلمات القرآن. الإعراب: الإعراب الميسّر. التفسير المفصّل: تفسير السعدي (تيسير الكريم الرحمن). نُقلت النصوص كما هي من منشورات Quran.com. عناوين الخريطة تلخيص لموضوعات الآيات وليست تفسيراً.`;
+function fhmLoad(s){
+  if (!FHM.c[s]) FHM.c[s] = fetch(`fahm/${pad3(s)}.json`).then(r=>{ if (!r.ok) throw 0; return r.json(); }).catch(e=>{ delete FHM.c[s]; throw e; });
+  return FHM.c[s];
+}
+const fhmOn = () => S.prefs.fahm !== false;
+function fhmDone(){ return S.fhmDone || (S.fhmDone = {}); }
+const fhmKey = p => SUR + ":" + (fsVerses(p)[0]||0) + "-" + (fsVerses(p).slice(-1)[0]||0);
+const fhmRange = (a, b) => a===b ? `الآية ${AR(a)}` : `الآيات ${AR(a)}–${AR(b)}`;
+/* Saadi writes verse numbers as {6} or {8 ـ 9} and quotes the Quran in {…} */
+function fhmSaadi(t){
+  return t.split(/\n\s*\n/).map(par=>`<p>${esc(par.trim()).replace(/\{(\d+(?:\s*[ـ-]\s*\d+)?)\}/g, (m,n)=>`<span class="fhm-an">${AR(n.replace(/\s+/g,""))}</span>`).replace(/\{([^{}]+)\}/g, (m,q)=>`<span class="fhm-qq">﴿${q}﴾</span>`)}</p>`).join("");
+}
+function fhmWords(a){ const w = V[a-1].w.filter(x=>!isMark(x)).map(fsPlain); return w; }
+function fhmLeaf(a){ const w = fhmWords(a), head = w.slice(0, Math.min(3, w.length)).join(" "), tail = w.length > 4 ? w[w.length-1] : "";
+  return `<button class="mm-leaf" data-mma="${a}"><i>${AR(a)}</i><span>﴿${head}${tail ? ` … <b>${tail}</b>` : ""}﴾</span></button>`; }
+
+/* ---- one verse: meaning, words, every word and letter, i'rab, detailed tafsir ---- */
+function fhmVerse(a, d, muk, saadiShown){
+  const g = d.g[a-1], t = d.t[a-1], ir = d.i[a-1];
+  const sa = d.s.find(x=>a>=x[0] && a<=x[1]);
+  let saHTML = "";
+  if (sa && !saadiShown.has(sa)){ saadiShown.add(sa);
+    saHTML = `<details class="fhm-d"><summary>${ic("book")}التفسير المفصّل (السعدي) · ${fhmRange(sa[0], sa[1])}</summary><div class="fhm-sa">${fhmSaadi(sa[2])}</div></details>`; }
+  return `<article class="fhm-v" id="fhmV${a}">
+    <div class="fhm-q qtext">${fsVerseHTML(a)}</div>
+    ${muk ? `<section class="fhm-s"><h4>${ic("book")}المعنى</h4><p class="fhm-m">${esc(muk)}</p></section>` : ""}
+    ${g ? `<section class="fhm-s"><h4>${ic("key")}معاني الكلمات</h4><dl class="fhm-g">${g.map(([w,m])=>`<div>${w ? `<dt>${esc(w)}</dt>` : ""}<dd>${esc(m)}</dd></div>`).join("")}</dl></section>` : ""}
+    ${t ? `<section class="fhm-s"><h4>${ic("eye")}كل كلمة وحرف</h4><div class="fhm-t">${t.map(wd=>`<span class="fhm-w">${wd.map(([p,w])=>`<span class="fhm-p"><b>${esc(p)}</b><small>${esc(w)}</small></span>`).join("")}</span>`).join("")}</div></section>` : ""}
+    ${ir ? `<details class="fhm-d"><summary>${ic("quote")}الإعراب</summary><dl class="fhm-g fhm-i">${ir.map(([w,m])=>`<div>${w ? `<dt>${esc(w)}</dt>` : ""}<dd>${esc(m)}</dd></div>`).join("")}</dl></details>` : ""}
+    ${saHTML}
+  </article>`;
+}
+async function fhmTafsir(vs){
+  const d = await fhmLoad(SUR);
+  const muk = await Promise.all(vs.map(a=>tafsirOf(SUR, a).catch(()=>"")));
+  const shown = new Set();
+  return `<nav class="fhm-jump">${vs.map(a=>`<button data-fhj="${a}">${AR(a)}</button>`).join("")}</nav>`
+    + vs.map((a,i)=>fhmVerse(a, d, muk[i], shown)).join("") + `<p class="fhm-src">${FHM_SRC}</p>`;
+}
+
+/* ---- the mind map: the surah in the middle, its topics as branches, every verse as a leaf (how it starts … how it ends) ---- */
+function fhmMap(d, lo, hi, full){
+  const n = V.length, th = d.th;
+  return `<div class="mm">
+    <div class="mm-root"><b>سورة ${DATA.name}</b><small>${AR(n)} آية · ${AR(th.length)} ${th.length>2&&th.length<11?"موضوعات":"موضوعاً"}</small></div>
+    <ol class="mm-list">${th.map(([a,b,title],k)=>{
+      const cur = lo && a<=hi && b>=lo, open = FHM.all || FHM.open.has(k) || (cur && !FHM.shut.has(k));
+      const leaves = []; for (let x=a; x<=b; x++) leaves.push(fhmLeaf(x));
+      return `<li class="mm-br c${k%6}${cur?" cur":""}${open?" open":""}" data-mmk="${k}">
+        <button class="mm-node" data-mmt="${k}" aria-expanded="${open}"><span class="mm-n">${AR(k+1)}</span><span class="mm-tt"><b>${esc(title)}</b><small>${fhmRange(a,b)}${cur?" · ورد اليوم":""}</small></span>${ic("next","mm-ch")}</button>
+        ${open ? `<div class="mm-leaves">${leaves.join("")}</div>` : ""}
+        ${k < th.length-1 ? `<span class="mm-link" aria-hidden="true">ثم</span>` : ""}
+      </li>`; }).join("")}</ol>
+    <p class="fhm-src">الأغصان موضوعات السورة بالترتيب، والأوراق آياتها: بداية كل آية ونهايتها. اربط كل آية بما بعدها، وكل موضوع بالذي يليه، فيسهل استحضار الترتيب. المس آية لتقرأ معناها.</p>
+  </div>`;
+}
+function fhmBindMap(box, d, lo, hi, full, rerender){
+  box.querySelectorAll("[data-mmt]").forEach(b=>b.onclick = ()=>{ buzz(); const k = +b.dataset.mmt, li = b.closest(".mm-br");
+    if (li.classList.contains("open")){ FHM.open.delete(k); FHM.shut.add(k); if (FHM.all){ FHM.all = false; box.querySelectorAll(".mm-br.open").forEach(x=>{ if (+x.dataset.mmk!==k) FHM.open.add(+x.dataset.mmk); }); } } else { FHM.open.add(k); FHM.shut.delete(k); }
+    rerender(); });
+  box.querySelectorAll("[data-mma]").forEach(b=>b.onclick = ()=>{ buzz(); fhmVerseSheet(+b.dataset.mma); });
+}
+async function fhmVerseSheet(a){
+  openSheet(`<div class="fhm-sheet"><h3>سورة ${DATA.name} · ${fhmRange(a,a)}</h3><div class="fhm-q qtext">${fsVerseHTML(a)}</div><div id="fhmSh"><p class="small muted">جارٍ التحميل…</p></div></div>`);
+  try { const d = await fhmLoad(SUR), m = await tafsirOf(SUR, a).catch(()=>""), g = d.g[a-1];
+    const e = $("#fhmSh"); if (e) e.innerHTML = `${m ? `<section class="fhm-s"><h4>${ic("book")}المعنى</h4><p class="fhm-m">${esc(m)}</p></section>` : ""}
+      ${g ? `<section class="fhm-s"><h4>${ic("key")}معاني الكلمات</h4><dl class="fhm-g">${g.map(([w,mm])=>`<div>${w ? `<dt>${esc(w)}</dt>` : ""}<dd>${esc(mm)}</dd></div>`).join("")}</dl></section>` : ""}`;
+  } catch(err){ const e = $("#fhmSh"); if (e) e.innerHTML = `<p class="small muted">يحتاج اتصالاً بالإنترنت أول مرة.</p>`; }
+}
+
+/* ---- the «افهم» step of the guided session ---- */
+FS_STEPS.fahm = ["افهم", "book"];
+function fhmBody(){
+  return `<div class="fhm-tabs" role="tablist"><button class="${FHM.v==="taf"?"on":""}" data-fhv="taf">${ic("book")}التفسير والكلمات</button><button class="${FHM.v==="map"?"on":""}" data-fhv="map">${ic("compass")}الخريطة الذهنية</button></div>
+    <p class="fs-hint">${FHM.v==="taf" ? "قبل أن تحفظ: اقرأ معنى كل آية ومعاني كلماتها وما تدلّ عليه حروفها. ما تفهمه يثبت في حفظك." : "هذه خريطة السورة: موضوعاتها بالترتيب وآيات كل موضوع. موضوع ورد اليوم مفتوح."}</p>
+    <div id="fhmBox" class="fhm-box"><p class="fhm-wait">جارٍ تحميل التفسير…</p></div>`;
+}
+async function fhmFill(){
+  const box = $("#fhmBox"); if (!box || FS.steps[FS.step]!=="fahm") return;
+  const vs = fsVerses(FS.p), want = FHM.v;
+  try {
+    if (want==="taf"){ const h = await fhmTafsir(vs); if (FHM.v!==want || !$("#fhmBox")) return; box.innerHTML = h;
+      box.querySelectorAll("[data-fhj]").forEach(b=>b.onclick = ()=>{ buzz(); const e = $("#fhmV"+b.dataset.fhj); if (e) e.scrollIntoView({behavior:"smooth", block:"start"}); }); }
+    else { const d = await fhmLoad(SUR); if (FHM.v!==want || !$("#fhmBox")) return;
+      const draw = ()=>{ box.innerHTML = fhmMap(d, vs[0], vs[vs.length-1], false); fhmBindMap(box, d, vs[0], vs[vs.length-1], false, draw); };
+      draw(); const c = box.querySelector(".mm-br.cur"); if (c) setTimeout(()=>c.scrollIntoView({block:"center"}), 60); }
+  } catch(err){ if ($("#fhmBox")) box.innerHTML = `<p class="fhm-wait">تعذّر تحميل التفسير. يحتاج اتصالاً بالإنترنت أول مرة، ثم يبقى محفوظاً.</p>`; }
+}
+const _fhmBody = fsBody;
+fsBody = function(){ return FS.steps[FS.step]==="fahm" ? fhmBody() : _fhmBody.apply(this, arguments); };
+const _fhmFoot = fsFoot;
+fsFoot = function(){
+  if (FS.steps[FS.step]!=="fahm") return _fhmFoot.apply(this, arguments);
+  return `<div class="fs-opts"><button class="fs-chip ${fhmOn()?"on":""}" id="fhmPref" aria-pressed="${fhmOn()}">${ic("book")}«افهم» قبل كل ورد</button></div>
+    <div class="fs-ctl"><span></span><span class="fs-cnt">${AR(fsVerses(FS.p).length)} ${fsVerses(FS.p).length>2&&fsVerses(FS.p).length<11?"آيات":"آية"}</span><button class="fs-pri" id="fhmGo">فهمت، احفظ ›</button></div>`;
+};
+const _fhmBindFoot = fsBindFoot;
+fsBindFoot = function(){ _fhmBindFoot.apply(this, arguments);
+  const go = $("#fhmGo"); if (go) go.onclick = ()=>{ buzz(); fhmDone()[fhmKey(FS.p)] = todayStr(); save(); fsGo(FS.step+1); };
+  const pf = $("#fhmPref"); if (pf) pf.onclick = ()=>{ buzz(); S.prefs.fahm = !fhmOn(); save(); toast(fhmOn() ? "ستبدأ كل ورد جديد بقراءة تفسيره" : "لن تظهر خطوة «افهم» تلقائياً. تجدها في أعلى الجلسة"); fsUI(); };
+};
+const _fhmBind = fsBind;
+fsBind = function(){ _fhmBind.apply(this, arguments);
+  if (FS.steps[FS.step]!=="fahm") return;
+  document.querySelectorAll("#fcS [data-fhv]").forEach(b=>b.onclick = ()=>{ buzz(); FHM.v = b.dataset.fhv; fsRender(); });
+  fhmFill();
+};
+const _fhmSave = fsSave;
+fsSave = function(){ _fhmSave.apply(this, arguments); if (S.fsess) { S.fsess.f = FS.steps[0]==="fahm" ? 1 : 0; save(); } };
+/* the session: «افهم» comes first for a new portion (always in the list, opened first until you have read it) */
+openSession = function(start){
+  if (!S.start){ S.start = todayStr(); save(); }
+  const day = currentDay(), p = PLAN[day-1]; if (!p) return setTab("today");
+  viewDay = day;
+  FS.p = p;
+  const base = p.type==="new" ? ["listen","repeat","test","review"] : ["listen","test","review"];
+  FS.steps = p.type==="new" ? ["fahm", ...base] : base;
+  const has = FS.steps[0]==="fahm", read = has && fhmDone()[fhmKey(p)];
+  const r = S.fsess && S.fsess.s===SUR && S.fsess.day===day ? S.fsess : null;
+  const rstep = r ? (r.step||0) + (has && !r.f ? 1 : 0) : 0;
+  let step = start ? Math.max(0, FS.steps.indexOf(start)) : r ? Math.min(rstep, FS.steps.length-1) : 0;
+  if (has && !start && !r && (read || !fhmOn())) step = 1;              // already read it, or chose not to see it first
+  if (has && fhmOn() && !read && (start==="repeat" || start==="listen")) step = 0;   // the meaning before the memorising
+  FS.step = step;
+  FS.i = r && !start ? Math.min(r.i||0, fsVerses(p).length-1) : 0; FS.lvl = (r && r.lvl) || FS.lvl;
+  FS.k = 0; FS.mode = ""; FS.seen = new Set(); FS.rv = new Set(); FHM.v = "taf"; FHM.open = new Set(); FHM.shut = new Set(); FHM.all = false;
+  fsSave(); fsRender();
+  document.addEventListener("keydown", fsKeys);
+};
+
+/* ---- the mind map on its own (from the memorising page) ---- */
+function fhmOpenMap(){
+  FHM.open = new Set(); FHM.shut = new Set(); FHM.all = false;
+  let o = $("#fhmOv");
+  if (!o){ document.body.insertAdjacentHTML("beforeend", `<div id="fhmOv" class="fs fhm-ov" role="dialog" aria-modal="true" aria-labelledby="fhmTitle"></div>`); o = $("#fhmOv"); }
+  const p = S.start ? PLAN[currentDay()-1] : null, vs = p && p.type==="new" ? fsVerses(p) : [];
+  const lo = vs[0] || 0, hi = vs[vs.length-1] || 0;
+  o.innerHTML = `<header class="fs-h"><button class="fs-x" id="fhmX" aria-label="إغلاق">${ic("x")}</button>
+      <div class="fs-tt"><b id="fhmTitle">الخريطة الذهنية</b><small>سورة ${DATA.name}</small></div>
+      <div class="fs-sz"><button id="fhmAll" aria-label="افتح الكل">${ic("eye")}</button></div></header>
+    <main class="fs-b" id="fhmMB"><p class="fhm-wait">جارٍ تحميل الخريطة…</p></main>`;
+  document.body.classList.add("fs-open");
+  const close = ()=>{ o.remove(); document.body.classList.remove("fs-open"); document.removeEventListener("keydown", key); };
+  const key = e=>{ if (e.key==="Escape" && (!$("#sheet") || $("#sheet").hidden)) close(); };
+  document.addEventListener("keydown", key);
+  $("#fhmX").onclick = ()=>{ buzz(); close(); };
+  fhmLoad(SUR).then(d=>{
+    const box = $("#fhmMB"); if (!box) return;
+    const draw = ()=>{ box.innerHTML = fhmMap(d, lo, hi, true); fhmBindMap(box, d, lo, hi, true, draw); };
+    $("#fhmAll").onclick = ()=>{ buzz(); FHM.all = !FHM.all; if (!FHM.all){ FHM.open = new Set(); d.th.forEach((x,k)=>FHM.shut.add(k)); } else FHM.shut = new Set(); draw(); };
+    draw(); const c = box.querySelector(".mm-br.cur"); if (c) setTimeout(()=>c.scrollIntoView({block:"center"}), 60);
+  }).catch(()=>{ const box = $("#fhmMB"); if (box) box.innerHTML = `<p class="fhm-wait">تعذّر تحميل الخريطة. تحتاج اتصالاً بالإنترنت أول مرة.</p>`; });
+}
+const _rhFhm = renderHifz;
+renderHifz = function(){ const r = _rhFhm.apply(this, arguments);
+  try { const go = $("#fcGo"); if (go && !$("#fhmEntry")){
+    const p = S.start ? PLAN[currentDay()-1] : null, isNew = !p || p.type==="new";
+    go.insertAdjacentHTML("afterend", `<div class="fhm-entry" id="fhmEntry">
+      ${isNew ? `<button id="fhmUnd">${ic("book")}<span><b>افهم قبل أن تحفظ</b><small>تفسير ورد اليوم ومعاني كلماته وحروفه</small></span></button>` : ""}
+      <button id="fhmMapB">${ic("compass")}<span><b>الخريطة الذهنية</b><small>موضوعات سورة ${DATA.name} وآياتها</small></span></button></div>`);
+    const u = $("#fhmUnd"); if (u) u.onclick = ()=>{ buzz(); openSession("fahm"); };
+    $("#fhmMapB").onclick = ()=>{ buzz(); fhmOpenMap(); };
+  } } catch(e){ console.error(e); }
+  return r; };
+/*<</fahm>>*/
 buildTestOrder(PLAN[viewDay-1]);
 render();
 })();
